@@ -1,0 +1,31 @@
+system,scenario_idx,scenario_label,scenario_name,workflow_type,success,final_decision,execution_time_ms,total_tokens,ai_requests,agent_activations,retry_count,human_review,early_terminated,duplicate_ai_calls
+Baseline,1,S01 Resume Upload,BL_01_Resume_Upload,Applicant,True,Continue,148.156,670,1,3,0,False,False,0
+Baseline,2,S02 Resume Update (Dedup),BL_02_Resume_Update_No_Change,Applicant,True,Continue,131.921,670,1,2,0,False,False,0
+Baseline,3,S03 Strong Candidate,BL_03_Strong_Candidate_Auto_Apply,Applicant,True,Continue,129.273,900,1,3,0,False,False,0
+Baseline,4,S04 Weak Candidate,BL_04_Weak_Candidate_Skip,Applicant,True,Continue,104.306,900,1,3,0,False,False,0
+Baseline,5,S05 Borderline Candidate,BL_05_Borderline_Candidate,Applicant,True,Continue,166.579,900,1,3,0,False,False,0
+Baseline,6,S06 Duplicate Application,BL_06_Duplicate_Application,Applicant,True,Continue,113.5,900,1,3,0,False,False,1
+Baseline,7,S07 Low Confidence Match,BL_07_Low_Confidence_Match,Applicant,True,Continue,122.723,900,1,3,0,False,False,1
+Baseline,8,S08 Recruiter Bulk Eval,BL_08_Recruiter_Bulk_Resume_Evaluation,Recruiter,True,Continue,453.809,3420,1,2,0,False,False,0
+Baseline,9,S09 Candidate Recommendation,BL_09_Candidate_Recommendation,Recruiter,True,Continue,149.541,900,1,2,0,False,False,0
+Baseline,10,S10 Budget Threshold,BL_10_Budget_Threshold_Reached,Platform,True,Continue,121.042,670,1,2,0,False,False,0
+Baseline,11,S11 AI Failure/Fallback,BL_11_Temporary_AI_Failure_Fallback,Applicant,False,Continue,10.961,0,0,2,0,False,False,0
+Baseline,12,S12 Retry Recovery,BL_12_Retry_Recovery,Applicant,False,Continue,8.457,0,0,2,0,False,False,0
+Baseline,13,S13 Human Review,BL_13_Human_Review_Trigger,Applicant,False,Continue,0.032,0,0,1,0,False,False,0
+Baseline,14,S14 Dormant Job Reroute,BL_14_Workflow_Reroute_Dormant_Job,Applicant,True,Continue,124.198,900,1,3,0,False,False,1
+Baseline,15,S15 Token Limit Reject,BL_15_Workflow_Rejection_Token_Limit,Platform,False,Continue,0.051,0,0,1,0,False,False,0
+FAOM,1,S01 Resume Upload,01_Resume_Upload,Applicant,True,Continue,153.434,670,1,3,0,False,False,0
+FAOM,2,S02 Resume Update (Dedup),02_Resume_Update_No_Change,Applicant,True,Sleep,21.02,0,0,2,0,False,True,0
+FAOM,3,S03 Strong Candidate,03_Strong_Candidate_Auto_Apply,Applicant,True,Continue,123.198,900,1,3,0,False,False,0
+FAOM,4,S04 Weak Candidate,04_Weak_Candidate_Skip,Applicant,True,Sleep,142.007,900,1,2,0,False,True,0
+FAOM,5,S05 Borderline Candidate,05_Borderline_Candidate,Applicant,True,Sleep,122.833,900,1,2,0,False,True,0
+FAOM,6,S06 Duplicate Application,06_Duplicate_Application,Applicant,True,Sleep,6.254,0,0,1,0,False,True,0
+FAOM,7,S07 Low Confidence Match,07_Low_Confidence_Match,Applicant,True,Sleep,128.651,900,1,2,0,False,True,0
+FAOM,8,S08 Recruiter Bulk Eval,08_Recruiter_Bulk_Resume_Evaluation,Recruiter,True,Continue,213.824,2280,1,2,0,False,False,0
+FAOM,9,S09 Candidate Recommendation,09_Candidate_Recommendation,Recruiter,True,Continue,144.435,900,1,2,0,False,False,0
+FAOM,10,S10 Budget Threshold,10_Budget_Threshold_Reached,Platform,True,Continue,170.005,670,1,2,0,False,False,0
+FAOM,11,S11 AI Failure/Fallback,11_Temporary_AI_Failure_Fallback,Applicant,True,Re-route,7.28,0,0,2,0,False,True,0
+FAOM,12,S12 Retry Recovery,12_Retry_Recovery,Applicant,True,Continue,0.039,0,0,3,2,False,False,0
+FAOM,13,S13 Human Review,13_Human_Review_Trigger,Applicant,False,Human Review,0.069,0,0,6,5,True,False,0
+FAOM,14,S14 Dormant Job Reroute,14_Workflow_Reroute_Dormant_Job,Applicant,True,Re-route,7.875,0,0,2,0,False,True,0
+FAOM,15,S15 Token Limit Reject,15_Workflow_Rejection_Token_Limit,Platform,False,Reject,0.033,0,0,1,0,False,True,0

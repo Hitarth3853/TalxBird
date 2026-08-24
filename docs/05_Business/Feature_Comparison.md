@@ -1,0 +1,24 @@
+# Feature Comparison Matrix: TalxBird Platform
+**Date:** July 17, 2026  
+**Authors:** Senior Product Manager & Software Architect  
+
+This document presents a **Comparison Matrix** of the core features of the TalxBird platform. It outlines their purpose, business value, target users, AI components, competitive advantages, implementation states, and roadmap plans.
+
+---
+
+## 1. Feature Comparison Matrix
+
+| TalxBird Feature | Purpose | Business Value | Target User | AI Used | Competitive Advantage | Implemented | Future Roadmap |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Career DNA Indexing** | Maps raw profiles into a structured database format. | Eliminates keyword mismatches; enables accurate candidate mapping. | Applicants | Text embeddings & `applicant_portfolio_agent` LLM summaries. | Focuses on multi-dimensional candidate competence rather than static text. | **Yes** | Add direct vector database storage for faster indexing. |
+| **AI Resume Parser** | Extracts text from PDF resumes into profile categories. | Saves candidates time during onboarding. | Applicants & Recruiters | structured JSON prompt evaluations (with regex fallbacks). | Includes regex-based text extraction fallbacks when LLM APIs are offline. | **Yes** | Support parsing of multi-page resumes and porting profiles from LinkedIn. |
+| **Workspace Persona Isolation** | Separates independent recruiter profiles from corporate workspaces. | Retains relational database integrity while simplifying the freelancer UI. | Independent Recruiters | None. | Provides an isolated freelancer environment without enterprise noise. | **Yes** | Add permission controls to block corporate route configurations. |
+| **Multi-Factor Semantic Matching** | Compares job specs against portfolios to calculate scores. | Speeds up candidate screening for hiring teams. | Recruiters | Text embeddings & LLM-generated match explanations. | Evaluates fit across skills, experience, education, availability, and timezone. | **Yes** | Cache match calculations to avoid redundant evaluations. |
+| **AI Hiring Sheets** | Generates candidate pros, cons, and recommendations. | Speeds up bulk screening and candidate evaluation. | Recruiters | LLM-generated screening feedback (`resume_selection` agent). | Combines semantic scores with text reviews, backed by offline fallback stubs. | **Yes** | Enable candidate batching to reduce token costs. |
+| **Autonomous Apply** | Submits job applications automatically on behalf of candidates. | Increases application rates and improves candidate experience. | Applicants | Uses matching scores and explanation weights. | Automatically applies to matching jobs when score thresholds are met. | **Yes** | Allow candidates to set domain exclusions (e.g. "exclude tech consulting"). |
+| **Project Gig Sourcing** | Connects recruiters with contractors for short-term projects. | Streamlines contractor sourcing and hiring workflows. | Recruiters & Applicants | None. | Dispatches project invites in timed waves, limiting active invitations. | **Yes** | Use AI to review candidate pitches and portfolios. |
+| **Targeted Ad Campaigns** | Delivers sponsored jobs and banners to targeted segments. | Monetizes the platform through targeted advertising campaigns. | Advertisers | LLM-based ad copy auditing (grammar, safety, CTR). | Audits campaign safety and estimates CTRs before launching ads. | **Yes** | Support tracking pixels to monitor campaign performance. |
+| **AI Budget Engine** | Governs platform API traffic to control costs. | Prevents unexpected API expenses from high-volume operations. | Platform Admins & Recruiter Admins | Pre-execution estimation checks. | Implements shadow accounting to track usage without modifying balances. | **Partially** (Active blocking is planned) | Enable active enforcement to block actions when budgets are exhausted. |
+| **WebSocket Alerts** | Delivers real-time system notifications to active users. | Removes page load delays and keeps users updated. | All Users | None. | Broadcasts alerts immediately across the frontend client. | **Yes** | Implement offline caching to deliver missed alerts on reconnect. |
+| **Stripe Billing** | Manages plan subscriptions and credit wallet top-ups. | Automates platform monetization and credit purchases. | Recruiters & Advertisers | None. | Integrates mock billing fallbacks if Stripe keys are missing. | **Yes** (Mock fallbacks active) | Integrate enterprise billing contracts and automatic top-up thresholds. |
+| **ATS Pipelines** | Tracks candidates through stages with collaborative notes. | Eliminates feedback silos within hiring teams. | Recruiters | None. | Provides an interactive board to update candidate stages and share notes. | **Yes** | Support customizable recruitment pipeline stages. |

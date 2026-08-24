@@ -1,0 +1,6 @@
+decision,count,percentage
+Continue,30,40.0
+Sleep,25,33.33
+Re-route,10,13.33
+Human Review,5,6.67
+Reject,5,6.67

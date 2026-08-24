@@ -1,0 +1,10 @@
+{
+  "python.terminal.useEnvFile": true,
+  "python.terminal.executeInFileDir": true,
+  "python.linting.enabled": true,
+  "python.linting.pylintEnabled": false,
+  "[python]": {
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "ms-python.python"
+  }
+}

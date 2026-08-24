@@ -1,0 +1,5977 @@
+[
+  {
+    "workflow_id": "9c921142-a4d8-4a08-81b4-4c49def2704e",
+    "scenario_name": "01_Resume_Upload",
+    "workflow_type": "Applicant",
+    "trigger_event": "POST /api/storage/upload-resume",
+    "start_ts": 1785745428.5980687,
+    "end_ts": 1785745428.7345965,
+    "total_execution_time_ms": 136.52777671813965,
+    "agent_sequence": [
+      "resume_upload_handler",
+      "portfolio_agent",
+      "lifecycle_worker"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "resume_upload_handler",
+        "start_ts": 1785745428.5980773,
+        "end_ts": 1785745428.6134512,
+        "latency_ms": 15.374,
+        "decision": "Continue",
+        "decision_latency_ms": 2.306,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "resume_stored": true,
+          "extracted_text_chars": 3500,
+          "s3_key": "resumes/usr-strong-001.pdf"
+        },
+        "notes": "S3 upload and PDF text extraction completed [SIMULATED]"
+      },
+      {
+        "agent_name": "portfolio_agent",
+        "start_ts": 1785745428.61353,
+        "end_ts": 1785745428.7289317,
+        "latency_ms": 115.402,
+        "decision": "Continue",
+        "decision_latency_ms": 17.31,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "openai [SIMULATED]",
+        "tokens_consumed": 670,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "portfolio_version": 1,
+          "source_hash": "fbda92b77c3fd3a7ac94e5f9066cbbfd0103f32638654497372759eca12e2ad0",
+          "budget_decision": "APPROVED",
+          "estimated_cost_usd": 0.008215
+        },
+        "notes": "Portfolio generated. Budget: APPROVED. Tokens: 670"
+      },
+      {
+        "agent_name": "lifecycle_worker",
+        "start_ts": 1785745428.7290916,
+        "end_ts": 1785745428.7344892,
+        "latency_ms": 5.398,
+        "decision": "Sleep",
+        "decision_latency_ms": 0.81,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "lifecycle_state": "Sleeping",
+          "last_event": "resume_upload"
+        },
+        "notes": "Lifecycle state returned to Sleeping after portfolio update"
+      }
+    ],
+    "final_decision": "Continue",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 670,
+    "ai_requests_count": 1,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Success",
+    "simulated_components": [
+      "AWS_S3_Upload [SIMULATED]",
+      "pypdf_text_extraction [SIMULATED]",
+      "portfolio_agent LLM call [SIMULATED]",
+      "PostgreSQL write [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "fd24a573-aa79-42f4-b5b2-0a593bd4d326",
+    "scenario_name": "01_Resume_Upload",
+    "workflow_type": "Applicant",
+    "trigger_event": "POST /api/storage/upload-resume",
+    "start_ts": 1785745428.7347283,
+    "end_ts": 1785745428.8859653,
+    "total_execution_time_ms": 151.23701095581055,
+    "agent_sequence": [
+      "resume_upload_handler",
+      "portfolio_agent",
+      "lifecycle_worker"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "resume_upload_handler",
+        "start_ts": 1785745428.7347455,
+        "end_ts": 1785745428.7500982,
+        "latency_ms": 15.353,
+        "decision": "Continue",
+        "decision_latency_ms": 2.303,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "resume_stored": true,
+          "extracted_text_chars": 3500,
+          "s3_key": "resumes/usr-strong-001.pdf"
+        },
+        "notes": "S3 upload and PDF text extraction completed [SIMULATED]"
+      },
+      {
+        "agent_name": "portfolio_agent",
+        "start_ts": 1785745428.7502072,
+        "end_ts": 1785745428.880483,
+        "latency_ms": 130.276,
+        "decision": "Continue",
+        "decision_latency_ms": 19.541,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "openai [SIMULATED]",
+        "tokens_consumed": 670,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "portfolio_version": 1,
+          "source_hash": "fbda92b77c3fd3a7ac94e5f9066cbbfd0103f32638654497372759eca12e2ad0",
+          "budget_decision": "APPROVED",
+          "estimated_cost_usd": 0.008215
+        },
+        "notes": "Portfolio generated. Budget: APPROVED. Tokens: 670"
+      },
+      {
+        "agent_name": "lifecycle_worker",
+        "start_ts": 1785745428.8805847,
+        "end_ts": 1785745428.8858545,
+        "latency_ms": 5.27,
+        "decision": "Sleep",
+        "decision_latency_ms": 0.79,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "lifecycle_state": "Sleeping",
+          "last_event": "resume_upload"
+        },
+        "notes": "Lifecycle state returned to Sleeping after portfolio update"
+      }
+    ],
+    "final_decision": "Continue",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 670,
+    "ai_requests_count": 1,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Success",
+    "simulated_components": [
+      "AWS_S3_Upload [SIMULATED]",
+      "pypdf_text_extraction [SIMULATED]",
+      "portfolio_agent LLM call [SIMULATED]",
+      "PostgreSQL write [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "1608e43a-8b4e-42e0-895b-c5c33b332265",
+    "scenario_name": "01_Resume_Upload",
+    "workflow_type": "Applicant",
+    "trigger_event": "POST /api/storage/upload-resume",
+    "start_ts": 1785745428.8861003,
+    "end_ts": 1785745429.040509,
+    "total_execution_time_ms": 154.40869331359863,
+    "agent_sequence": [
+      "resume_upload_handler",
+      "portfolio_agent",
+      "lifecycle_worker"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "resume_upload_handler",
+        "start_ts": 1785745428.8861132,
+        "end_ts": 1785745428.9014952,
+        "latency_ms": 15.382,
+        "decision": "Continue",
+        "decision_latency_ms": 2.307,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "resume_stored": true,
+          "extracted_text_chars": 3500,
+          "s3_key": "resumes/usr-strong-001.pdf"
+        },
+        "notes": "S3 upload and PDF text extraction completed [SIMULATED]"
+      },
+      {
+        "agent_name": "portfolio_agent",
+        "start_ts": 1785745428.9016414,
+        "end_ts": 1785745429.0348732,
+        "latency_ms": 133.232,
+        "decision": "Continue",
+        "decision_latency_ms": 19.985,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "openai [SIMULATED]",
+        "tokens_consumed": 670,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "portfolio_version": 1,
+          "source_hash": "fbda92b77c3fd3a7ac94e5f9066cbbfd0103f32638654497372759eca12e2ad0",
+          "budget_decision": "APPROVED",
+          "estimated_cost_usd": 0.008215
+        },
+        "notes": "Portfolio generated. Budget: APPROVED. Tokens: 670"
+      },
+      {
+        "agent_name": "lifecycle_worker",
+        "start_ts": 1785745429.034973,
+        "end_ts": 1785745429.0404148,
+        "latency_ms": 5.442,
+        "decision": "Sleep",
+        "decision_latency_ms": 0.816,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "lifecycle_state": "Sleeping",
+          "last_event": "resume_upload"
+        },
+        "notes": "Lifecycle state returned to Sleeping after portfolio update"
+      }
+    ],
+    "final_decision": "Continue",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 670,
+    "ai_requests_count": 1,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Success",
+    "simulated_components": [
+      "AWS_S3_Upload [SIMULATED]",
+      "pypdf_text_extraction [SIMULATED]",
+      "portfolio_agent LLM call [SIMULATED]",
+      "PostgreSQL write [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "c00470db-ae70-443f-91de-68bafe15c620",
+    "scenario_name": "01_Resume_Upload",
+    "workflow_type": "Applicant",
+    "trigger_event": "POST /api/storage/upload-resume",
+    "start_ts": 1785745429.040604,
+    "end_ts": 1785745429.1968157,
+    "total_execution_time_ms": 156.21161460876465,
+    "agent_sequence": [
+      "resume_upload_handler",
+      "portfolio_agent",
+      "lifecycle_worker"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "resume_upload_handler",
+        "start_ts": 1785745429.0406168,
+        "end_ts": 1785745429.0559828,
+        "latency_ms": 15.366,
+        "decision": "Continue",
+        "decision_latency_ms": 2.305,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "resume_stored": true,
+          "extracted_text_chars": 3500,
+          "s3_key": "resumes/usr-strong-001.pdf"
+        },
+        "notes": "S3 upload and PDF text extraction completed [SIMULATED]"
+      },
+      {
+        "agent_name": "portfolio_agent",
+        "start_ts": 1785745429.0560937,
+        "end_ts": 1785745429.1914628,
+        "latency_ms": 135.369,
+        "decision": "Continue",
+        "decision_latency_ms": 20.305,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "openai [SIMULATED]",
+        "tokens_consumed": 670,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "portfolio_version": 1,
+          "source_hash": "fbda92b77c3fd3a7ac94e5f9066cbbfd0103f32638654497372759eca12e2ad0",
+          "budget_decision": "APPROVED",
+          "estimated_cost_usd": 0.008215
+        },
+        "notes": "Portfolio generated. Budget: APPROVED. Tokens: 670"
+      },
+      {
+        "agent_name": "lifecycle_worker",
+        "start_ts": 1785745429.1915326,
+        "end_ts": 1785745429.1967573,
+        "latency_ms": 5.225,
+        "decision": "Sleep",
+        "decision_latency_ms": 0.784,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "lifecycle_state": "Sleeping",
+          "last_event": "resume_upload"
+        },
+        "notes": "Lifecycle state returned to Sleeping after portfolio update"
+      }
+    ],
+    "final_decision": "Continue",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 670,
+    "ai_requests_count": 1,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Success",
+    "simulated_components": [
+      "AWS_S3_Upload [SIMULATED]",
+      "pypdf_text_extraction [SIMULATED]",
+      "portfolio_agent LLM call [SIMULATED]",
+      "PostgreSQL write [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "245e4850-0650-4ca1-87b4-9e11e1fed66b",
+    "scenario_name": "01_Resume_Upload",
+    "workflow_type": "Applicant",
+    "trigger_event": "POST /api/storage/upload-resume",
+    "start_ts": 1785745429.1968794,
+    "end_ts": 1785745429.366345,
+    "total_execution_time_ms": 169.4655418395996,
+    "agent_sequence": [
+      "resume_upload_handler",
+      "portfolio_agent",
+      "lifecycle_worker"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "resume_upload_handler",
+        "start_ts": 1785745429.196886,
+        "end_ts": 1785745429.2123823,
+        "latency_ms": 15.496,
+        "decision": "Continue",
+        "decision_latency_ms": 2.324,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "resume_stored": true,
+          "extracted_text_chars": 3500,
+          "s3_key": "resumes/usr-strong-001.pdf"
+        },
+        "notes": "S3 upload and PDF text extraction completed [SIMULATED]"
+      },
+      {
+        "agent_name": "portfolio_agent",
+        "start_ts": 1785745429.2124512,
+        "end_ts": 1785745429.360807,
+        "latency_ms": 148.356,
+        "decision": "Continue",
+        "decision_latency_ms": 22.253,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "openai [SIMULATED]",
+        "tokens_consumed": 670,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "portfolio_version": 1,
+          "source_hash": "fbda92b77c3fd3a7ac94e5f9066cbbfd0103f32638654497372759eca12e2ad0",
+          "budget_decision": "APPROVED",
+          "estimated_cost_usd": 0.008215
+        },
+        "notes": "Portfolio generated. Budget: APPROVED. Tokens: 670"
+      },
+      {
+        "agent_name": "lifecycle_worker",
+        "start_ts": 1785745429.3608494,
+        "end_ts": 1785745429.366298,
+        "latency_ms": 5.449,
+        "decision": "Sleep",
+        "decision_latency_ms": 0.817,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "lifecycle_state": "Sleeping",
+          "last_event": "resume_upload"
+        },
+        "notes": "Lifecycle state returned to Sleeping after portfolio update"
+      }
+    ],
+    "final_decision": "Continue",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 670,
+    "ai_requests_count": 1,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Success",
+    "simulated_components": [
+      "AWS_S3_Upload [SIMULATED]",
+      "pypdf_text_extraction [SIMULATED]",
+      "portfolio_agent LLM call [SIMULATED]",
+      "PostgreSQL write [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "6ad7551b-b704-42b5-8f0d-463cd1b3e0c1",
+    "scenario_name": "02_Resume_Update_No_Change",
+    "workflow_type": "Applicant",
+    "trigger_event": "POST /api/storage/upload-resume (same content)",
+    "start_ts": 1785745429.3664095,
+    "end_ts": 1785745429.3875415,
+    "total_execution_time_ms": 21.13199234008789,
+    "agent_sequence": [
+      "resume_upload_handler",
+      "portfolio_agent"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "resume_upload_handler",
+        "start_ts": 1785745429.3664155,
+        "end_ts": 1785745429.3789253,
+        "latency_ms": 12.51,
+        "decision": "Continue",
+        "decision_latency_ms": 1.876,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "resume_stored": true,
+          "extracted_text_chars": 3500
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "portfolio_agent",
+        "start_ts": 1785745429.3790023,
+        "end_ts": 1785745429.387484,
+        "latency_ms": 8.482,
+        "decision": "Sleep",
+        "decision_latency_ms": 1.272,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "source_hash_changed": false,
+          "action": "skipped_no_change"
+        },
+        "notes": "Source hash unchanged \u2014 portfolio regeneration skipped. No LLM call made."
+      }
+    ],
+    "final_decision": "Sleep",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 0,
+    "ai_requests_count": 0,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Success",
+    "simulated_components": [
+      "AWS_S3_Upload [SIMULATED]",
+      "hash_dedup_check [SIMULATED]",
+      "PostgreSQL read [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "b178649f-7dcb-47d2-9b70-556d60c51d2b",
+    "scenario_name": "02_Resume_Update_No_Change",
+    "workflow_type": "Applicant",
+    "trigger_event": "POST /api/storage/upload-resume (same content)",
+    "start_ts": 1785745429.3875868,
+    "end_ts": 1785745429.40866,
+    "total_execution_time_ms": 21.073102951049805,
+    "agent_sequence": [
+      "resume_upload_handler",
+      "portfolio_agent"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "resume_upload_handler",
+        "start_ts": 1785745429.3875916,
+        "end_ts": 1785745429.400001,
+        "latency_ms": 12.409,
+        "decision": "Continue",
+        "decision_latency_ms": 1.861,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "resume_stored": true,
+          "extracted_text_chars": 3500
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "portfolio_agent",
+        "start_ts": 1785745429.4000502,
+        "end_ts": 1785745429.4085824,
+        "latency_ms": 8.532,
+        "decision": "Sleep",
+        "decision_latency_ms": 1.28,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "source_hash_changed": false,
+          "action": "skipped_no_change"
+        },
+        "notes": "Source hash unchanged \u2014 portfolio regeneration skipped. No LLM call made."
+      }
+    ],
+    "final_decision": "Sleep",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 0,
+    "ai_requests_count": 0,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Success",
+    "simulated_components": [
+      "AWS_S3_Upload [SIMULATED]",
+      "hash_dedup_check [SIMULATED]",
+      "PostgreSQL read [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "2570b528-22d9-4f7a-877a-72f04cd34525",
+    "scenario_name": "02_Resume_Update_No_Change",
+    "workflow_type": "Applicant",
+    "trigger_event": "POST /api/storage/upload-resume (same content)",
+    "start_ts": 1785745429.4087212,
+    "end_ts": 1785745429.429569,
+    "total_execution_time_ms": 20.847797393798828,
+    "agent_sequence": [
+      "resume_upload_handler",
+      "portfolio_agent"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "resume_upload_handler",
+        "start_ts": 1785745429.4087274,
+        "end_ts": 1785745429.4210217,
+        "latency_ms": 12.294,
+        "decision": "Continue",
+        "decision_latency_ms": 1.844,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "resume_stored": true,
+          "extracted_text_chars": 3500
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "portfolio_agent",
+        "start_ts": 1785745429.4210696,
+        "end_ts": 1785745429.4295247,
+        "latency_ms": 8.455,
+        "decision": "Sleep",
+        "decision_latency_ms": 1.268,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "source_hash_changed": false,
+          "action": "skipped_no_change"
+        },
+        "notes": "Source hash unchanged \u2014 portfolio regeneration skipped. No LLM call made."
+      }
+    ],
+    "final_decision": "Sleep",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 0,
+    "ai_requests_count": 0,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Success",
+    "simulated_components": [
+      "AWS_S3_Upload [SIMULATED]",
+      "hash_dedup_check [SIMULATED]",
+      "PostgreSQL read [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "830c01a9-fd70-413a-808c-21ea75e2b7bc",
+    "scenario_name": "02_Resume_Update_No_Change",
+    "workflow_type": "Applicant",
+    "trigger_event": "POST /api/storage/upload-resume (same content)",
+    "start_ts": 1785745429.4296165,
+    "end_ts": 1785745429.4506493,
+    "total_execution_time_ms": 21.03281021118164,
+    "agent_sequence": [
+      "resume_upload_handler",
+      "portfolio_agent"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "resume_upload_handler",
+        "start_ts": 1785745429.429621,
+        "end_ts": 1785745429.4421458,
+        "latency_ms": 12.525,
+        "decision": "Continue",
+        "decision_latency_ms": 1.879,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "resume_stored": true,
+          "extracted_text_chars": 3500
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "portfolio_agent",
+        "start_ts": 1785745429.4422164,
+        "end_ts": 1785745429.4506023,
+        "latency_ms": 8.386,
+        "decision": "Sleep",
+        "decision_latency_ms": 1.258,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "source_hash_changed": false,
+          "action": "skipped_no_change"
+        },
+        "notes": "Source hash unchanged \u2014 portfolio regeneration skipped. No LLM call made."
+      }
+    ],
+    "final_decision": "Sleep",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 0,
+    "ai_requests_count": 0,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Success",
+    "simulated_components": [
+      "AWS_S3_Upload [SIMULATED]",
+      "hash_dedup_check [SIMULATED]",
+      "PostgreSQL read [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "223ecb6f-c0db-47b0-b0cf-65cb66003ccc",
+    "scenario_name": "02_Resume_Update_No_Change",
+    "workflow_type": "Applicant",
+    "trigger_event": "POST /api/storage/upload-resume (same content)",
+    "start_ts": 1785745429.450697,
+    "end_ts": 1785745429.471879,
+    "total_execution_time_ms": 21.18206024169922,
+    "agent_sequence": [
+      "resume_upload_handler",
+      "portfolio_agent"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "resume_upload_handler",
+        "start_ts": 1785745429.4507017,
+        "end_ts": 1785745429.463242,
+        "latency_ms": 12.54,
+        "decision": "Continue",
+        "decision_latency_ms": 1.881,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "resume_stored": true,
+          "extracted_text_chars": 3500
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "portfolio_agent",
+        "start_ts": 1785745429.463289,
+        "end_ts": 1785745429.471833,
+        "latency_ms": 8.544,
+        "decision": "Sleep",
+        "decision_latency_ms": 1.282,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "source_hash_changed": false,
+          "action": "skipped_no_change"
+        },
+        "notes": "Source hash unchanged \u2014 portfolio regeneration skipped. No LLM call made."
+      }
+    ],
+    "final_decision": "Sleep",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 0,
+    "ai_requests_count": 0,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Success",
+    "simulated_components": [
+      "AWS_S3_Upload [SIMULATED]",
+      "hash_dedup_check [SIMULATED]",
+      "PostgreSQL read [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "bfcbf815-a031-43e8-ac48-ffa9c290b556",
+    "scenario_name": "03_Strong_Candidate_Auto_Apply",
+    "workflow_type": "Applicant",
+    "trigger_event": "Job published \u2192 handle_new_job_event Celery task",
+    "start_ts": 1785745429.4719336,
+    "end_ts": 1785745429.6299176,
+    "total_execution_time_ms": 157.98401832580566,
+    "agent_sequence": [
+      "agent_orchestrator",
+      "matching_engine",
+      "application_engine"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "agent_orchestrator",
+        "start_ts": 1785745429.4719388,
+        "end_ts": 1785745429.481316,
+        "latency_ms": 9.377,
+        "decision": "Sleep",
+        "decision_latency_ms": 1.407,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "pre_filter_pass": false,
+          "duplicate": false,
+          "agent_enabled": true,
+          "has_portfolio": false,
+          "action": "SCAN"
+        },
+        "notes": "Pre-filter result: SKIP"
+      },
+      {
+        "agent_name": "matching_engine",
+        "start_ts": 1785745429.481371,
+        "end_ts": 1785745429.618165,
+        "latency_ms": 136.794,
+        "decision": "Continue",
+        "decision_latency_ms": 20.519,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "openai [SIMULATED]",
+        "tokens_consumed": 900,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "exact_skills": 1.0,
+          "semantic_skills": 0.88,
+          "experience": 1.0,
+          "domain": 1.0,
+          "final_score": 0.964,
+          "final_score_pct": 96.4,
+          "confidence": 92.8,
+          "auto_apply_threshold": 85.0,
+          "action": "MATCH",
+          "job_engagement_state": "Actively Hiring"
+        },
+        "notes": "Score 96.4% | Confidence 92.8 | Apply=True"
+      },
+      {
+        "agent_name": "application_engine",
+        "start_ts": 1785745429.618275,
+        "end_ts": 1785745429.6298048,
+        "latency_ms": 11.53,
+        "decision": "Continue",
+        "decision_latency_ms": 1.729,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "application_status": "applied",
+          "score": 96.4,
+          "notification_sent": true,
+          "ws_broadcast": "[SIMULATED]"
+        },
+        "notes": "Application submitted autonomously"
+      }
+    ],
+    "final_decision": "Continue",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 900,
+    "ai_requests_count": 1,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Success",
+    "simulated_components": [
+      "Celery task dispatch [SIMULATED]",
+      "match_explanation LLM call [SIMULATED]",
+      "PostgreSQL write [SIMULATED]",
+      "WebSocket broadcast [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "c2281575-2af4-456e-bb77-5e377f1ceaa8",
+    "scenario_name": "03_Strong_Candidate_Auto_Apply",
+    "workflow_type": "Applicant",
+    "trigger_event": "Job published \u2192 handle_new_job_event Celery task",
+    "start_ts": 1785745429.6300163,
+    "end_ts": 1785745429.7829115,
+    "total_execution_time_ms": 152.8952121734619,
+    "agent_sequence": [
+      "agent_orchestrator",
+      "matching_engine",
+      "application_engine"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "agent_orchestrator",
+        "start_ts": 1785745429.6300309,
+        "end_ts": 1785745429.6394331,
+        "latency_ms": 9.402,
+        "decision": "Sleep",
+        "decision_latency_ms": 1.41,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "pre_filter_pass": false,
+          "duplicate": false,
+          "agent_enabled": true,
+          "has_portfolio": false,
+          "action": "SCAN"
+        },
+        "notes": "Pre-filter result: SKIP"
+      },
+      {
+        "agent_name": "matching_engine",
+        "start_ts": 1785745429.6395295,
+        "end_ts": 1785745429.7711492,
+        "latency_ms": 131.62,
+        "decision": "Continue",
+        "decision_latency_ms": 19.743,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "openai [SIMULATED]",
+        "tokens_consumed": 900,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "exact_skills": 1.0,
+          "semantic_skills": 0.88,
+          "experience": 1.0,
+          "domain": 1.0,
+          "final_score": 0.964,
+          "final_score_pct": 96.4,
+          "confidence": 95.9,
+          "auto_apply_threshold": 85.0,
+          "action": "MATCH",
+          "job_engagement_state": "Actively Hiring"
+        },
+        "notes": "Score 96.4% | Confidence 95.9 | Apply=True"
+      },
+      {
+        "agent_name": "application_engine",
+        "start_ts": 1785745429.7712371,
+        "end_ts": 1785745429.7828045,
+        "latency_ms": 11.567,
+        "decision": "Continue",
+        "decision_latency_ms": 1.735,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "application_status": "applied",
+          "score": 96.4,
+          "notification_sent": true,
+          "ws_broadcast": "[SIMULATED]"
+        },
+        "notes": "Application submitted autonomously"
+      }
+    ],
+    "final_decision": "Continue",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 900,
+    "ai_requests_count": 1,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Success",
+    "simulated_components": [
+      "Celery task dispatch [SIMULATED]",
+      "match_explanation LLM call [SIMULATED]",
+      "PostgreSQL write [SIMULATED]",
+      "WebSocket broadcast [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "ef4d42ca-db30-4c68-b8c8-7cd546f16646",
+    "scenario_name": "03_Strong_Candidate_Auto_Apply",
+    "workflow_type": "Applicant",
+    "trigger_event": "Job published \u2192 handle_new_job_event Celery task",
+    "start_ts": 1785745429.783022,
+    "end_ts": 1785745429.913984,
+    "total_execution_time_ms": 130.96213340759277,
+    "agent_sequence": [
+      "agent_orchestrator",
+      "matching_engine",
+      "application_engine"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "agent_orchestrator",
+        "start_ts": 1785745429.7830346,
+        "end_ts": 1785745429.7924802,
+        "latency_ms": 9.446,
+        "decision": "Sleep",
+        "decision_latency_ms": 1.417,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "pre_filter_pass": false,
+          "duplicate": false,
+          "agent_enabled": true,
+          "has_portfolio": false,
+          "action": "SCAN"
+        },
+        "notes": "Pre-filter result: SKIP"
+      },
+      {
+        "agent_name": "matching_engine",
+        "start_ts": 1785745429.7925258,
+        "end_ts": 1785745429.902135,
+        "latency_ms": 109.609,
+        "decision": "Continue",
+        "decision_latency_ms": 16.441,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "openai [SIMULATED]",
+        "tokens_consumed": 900,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "exact_skills": 1.0,
+          "semantic_skills": 0.88,
+          "experience": 1.0,
+          "domain": 1.0,
+          "final_score": 0.964,
+          "final_score_pct": 96.4,
+          "confidence": 95.1,
+          "auto_apply_threshold": 85.0,
+          "action": "MATCH",
+          "job_engagement_state": "Actively Hiring"
+        },
+        "notes": "Score 96.4% | Confidence 95.1 | Apply=True"
+      },
+      {
+        "agent_name": "application_engine",
+        "start_ts": 1785745429.9022217,
+        "end_ts": 1785745429.9138706,
+        "latency_ms": 11.649,
+        "decision": "Continue",
+        "decision_latency_ms": 1.747,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "application_status": "applied",
+          "score": 96.4,
+          "notification_sent": true,
+          "ws_broadcast": "[SIMULATED]"
+        },
+        "notes": "Application submitted autonomously"
+      }
+    ],
+    "final_decision": "Continue",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 900,
+    "ai_requests_count": 1,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Success",
+    "simulated_components": [
+      "Celery task dispatch [SIMULATED]",
+      "match_explanation LLM call [SIMULATED]",
+      "PostgreSQL write [SIMULATED]",
+      "WebSocket broadcast [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "4c98db91-1152-4f54-be3b-09782a0d4072",
+    "scenario_name": "03_Strong_Candidate_Auto_Apply",
+    "workflow_type": "Applicant",
+    "trigger_event": "Job published \u2192 handle_new_job_event Celery task",
+    "start_ts": 1785745429.9140916,
+    "end_ts": 1785745430.0699506,
+    "total_execution_time_ms": 155.85899353027344,
+    "agent_sequence": [
+      "agent_orchestrator",
+      "matching_engine",
+      "application_engine"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "agent_orchestrator",
+        "start_ts": 1785745429.9141037,
+        "end_ts": 1785745429.9234495,
+        "latency_ms": 9.346,
+        "decision": "Sleep",
+        "decision_latency_ms": 1.402,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "pre_filter_pass": false,
+          "duplicate": false,
+          "agent_enabled": true,
+          "has_portfolio": false,
+          "action": "SCAN"
+        },
+        "notes": "Pre-filter result: SKIP"
+      },
+      {
+        "agent_name": "matching_engine",
+        "start_ts": 1785745429.9235463,
+        "end_ts": 1785745430.0583322,
+        "latency_ms": 134.786,
+        "decision": "Continue",
+        "decision_latency_ms": 20.218,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "openai [SIMULATED]",
+        "tokens_consumed": 900,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "exact_skills": 1.0,
+          "semantic_skills": 0.88,
+          "experience": 1.0,
+          "domain": 1.0,
+          "final_score": 0.964,
+          "final_score_pct": 96.4,
+          "confidence": 93.6,
+          "auto_apply_threshold": 85.0,
+          "action": "MATCH",
+          "job_engagement_state": "Actively Hiring"
+        },
+        "notes": "Score 96.4% | Confidence 93.6 | Apply=True"
+      },
+      {
+        "agent_name": "application_engine",
+        "start_ts": 1785745430.0584226,
+        "end_ts": 1785745430.0698364,
+        "latency_ms": 11.414,
+        "decision": "Continue",
+        "decision_latency_ms": 1.712,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "application_status": "applied",
+          "score": 96.4,
+          "notification_sent": true,
+          "ws_broadcast": "[SIMULATED]"
+        },
+        "notes": "Application submitted autonomously"
+      }
+    ],
+    "final_decision": "Continue",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 900,
+    "ai_requests_count": 1,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Success",
+    "simulated_components": [
+      "Celery task dispatch [SIMULATED]",
+      "match_explanation LLM call [SIMULATED]",
+      "PostgreSQL write [SIMULATED]",
+      "WebSocket broadcast [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "0fe42a6c-a4a9-4e6d-851d-a71921dc531b",
+    "scenario_name": "03_Strong_Candidate_Auto_Apply",
+    "workflow_type": "Applicant",
+    "trigger_event": "Job published \u2192 handle_new_job_event Celery task",
+    "start_ts": 1785745430.070064,
+    "end_ts": 1785745430.1935978,
+    "total_execution_time_ms": 123.53372573852539,
+    "agent_sequence": [
+      "agent_orchestrator",
+      "matching_engine",
+      "application_engine"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "agent_orchestrator",
+        "start_ts": 1785745430.0700777,
+        "end_ts": 1785745430.0795956,
+        "latency_ms": 9.518,
+        "decision": "Sleep",
+        "decision_latency_ms": 1.428,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "pre_filter_pass": false,
+          "duplicate": false,
+          "agent_enabled": true,
+          "has_portfolio": false,
+          "action": "SCAN"
+        },
+        "notes": "Pre-filter result: SKIP"
+      },
+      {
+        "agent_name": "matching_engine",
+        "start_ts": 1785745430.0797038,
+        "end_ts": 1785745430.1818628,
+        "latency_ms": 102.159,
+        "decision": "Continue",
+        "decision_latency_ms": 15.324,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "openai [SIMULATED]",
+        "tokens_consumed": 900,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "exact_skills": 1.0,
+          "semantic_skills": 0.88,
+          "experience": 1.0,
+          "domain": 1.0,
+          "final_score": 0.964,
+          "final_score_pct": 96.4,
+          "confidence": 92.8,
+          "auto_apply_threshold": 85.0,
+          "action": "MATCH",
+          "job_engagement_state": "Actively Hiring"
+        },
+        "notes": "Score 96.4% | Confidence 92.8 | Apply=True"
+      },
+      {
+        "agent_name": "application_engine",
+        "start_ts": 1785745430.181944,
+        "end_ts": 1785745430.1934788,
+        "latency_ms": 11.535,
+        "decision": "Continue",
+        "decision_latency_ms": 1.73,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "application_status": "applied",
+          "score": 96.4,
+          "notification_sent": true,
+          "ws_broadcast": "[SIMULATED]"
+        },
+        "notes": "Application submitted autonomously"
+      }
+    ],
+    "final_decision": "Continue",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 900,
+    "ai_requests_count": 1,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Success",
+    "simulated_components": [
+      "Celery task dispatch [SIMULATED]",
+      "match_explanation LLM call [SIMULATED]",
+      "PostgreSQL write [SIMULATED]",
+      "WebSocket broadcast [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "30ead879-8d77-44ef-a829-f4ec16a4289f",
+    "scenario_name": "04_Weak_Candidate_Skip",
+    "workflow_type": "Applicant",
+    "trigger_event": "Job published \u2192 handle_new_job_event Celery task",
+    "start_ts": 1785745430.1937304,
+    "end_ts": 1785745430.3619127,
+    "total_execution_time_ms": 168.182373046875,
+    "agent_sequence": [
+      "agent_orchestrator",
+      "matching_engine"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "agent_orchestrator",
+        "start_ts": 1785745430.1937451,
+        "end_ts": 1785745430.2011924,
+        "latency_ms": 7.447,
+        "decision": "Continue",
+        "decision_latency_ms": 1.117,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "pre_filter_pass": true,
+          "action": "SCAN"
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "matching_engine",
+        "start_ts": 1785745430.201305,
+        "end_ts": 1785745430.3618538,
+        "latency_ms": 160.549,
+        "decision": "Sleep",
+        "decision_latency_ms": 24.082,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "openai [SIMULATED]",
+        "tokens_consumed": 900,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "exact_skills": 0.0,
+          "semantic_skills": 0.22,
+          "experience": 0.2,
+          "domain": 0.5,
+          "final_score": 0.171,
+          "final_score_pct": 17.1,
+          "confidence": 19.3,
+          "auto_apply_threshold": 85.0,
+          "action": "SKIP"
+        },
+        "notes": "Score 17.1% \u2014 below threshold 85.0%. No application submitted."
+      }
+    ],
+    "final_decision": "Sleep",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 900,
+    "ai_requests_count": 1,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Success",
+    "simulated_components": [
+      "Celery task dispatch [SIMULATED]",
+      "match_explanation LLM call [SIMULATED]",
+      "PostgreSQL write [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "5d405eab-befa-40ec-86bd-2c8aa65ea83b",
+    "scenario_name": "04_Weak_Candidate_Skip",
+    "workflow_type": "Applicant",
+    "trigger_event": "Job published \u2192 handle_new_job_event Celery task",
+    "start_ts": 1785745430.3619838,
+    "end_ts": 1785745430.5250328,
+    "total_execution_time_ms": 163.04898262023926,
+    "agent_sequence": [
+      "agent_orchestrator",
+      "matching_engine"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "agent_orchestrator",
+        "start_ts": 1785745430.361992,
+        "end_ts": 1785745430.3693047,
+        "latency_ms": 7.313,
+        "decision": "Continue",
+        "decision_latency_ms": 1.097,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "pre_filter_pass": true,
+          "action": "SCAN"
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "matching_engine",
+        "start_ts": 1785745430.3693469,
+        "end_ts": 1785745430.5249875,
+        "latency_ms": 155.641,
+        "decision": "Sleep",
+        "decision_latency_ms": 23.346,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "openai [SIMULATED]",
+        "tokens_consumed": 900,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "exact_skills": 0.0,
+          "semantic_skills": 0.22,
+          "experience": 0.2,
+          "domain": 0.5,
+          "final_score": 0.171,
+          "final_score_pct": 17.1,
+          "confidence": 19.5,
+          "auto_apply_threshold": 85.0,
+          "action": "SKIP"
+        },
+        "notes": "Score 17.1% \u2014 below threshold 85.0%. No application submitted."
+      }
+    ],
+    "final_decision": "Sleep",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 900,
+    "ai_requests_count": 1,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Success",
+    "simulated_components": [
+      "Celery task dispatch [SIMULATED]",
+      "match_explanation LLM call [SIMULATED]",
+      "PostgreSQL write [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "b2b491ca-e22d-48fd-8fcc-c05d8855afab",
+    "scenario_name": "04_Weak_Candidate_Skip",
+    "workflow_type": "Applicant",
+    "trigger_event": "Job published \u2192 handle_new_job_event Celery task",
+    "start_ts": 1785745430.5250833,
+    "end_ts": 1785745430.6841748,
+    "total_execution_time_ms": 159.09147262573242,
+    "agent_sequence": [
+      "agent_orchestrator",
+      "matching_engine"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "agent_orchestrator",
+        "start_ts": 1785745430.5250895,
+        "end_ts": 1785745430.532734,
+        "latency_ms": 7.644,
+        "decision": "Continue",
+        "decision_latency_ms": 1.147,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "pre_filter_pass": true,
+          "action": "SCAN"
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "matching_engine",
+        "start_ts": 1785745430.5328214,
+        "end_ts": 1785745430.684085,
+        "latency_ms": 151.263,
+        "decision": "Sleep",
+        "decision_latency_ms": 22.69,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "openai [SIMULATED]",
+        "tokens_consumed": 900,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "exact_skills": 0.0,
+          "semantic_skills": 0.22,
+          "experience": 0.2,
+          "domain": 0.5,
+          "final_score": 0.171,
+          "final_score_pct": 17.1,
+          "confidence": 14.1,
+          "auto_apply_threshold": 85.0,
+          "action": "SKIP"
+        },
+        "notes": "Score 17.1% \u2014 below threshold 85.0%. No application submitted."
+      }
+    ],
+    "final_decision": "Sleep",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 900,
+    "ai_requests_count": 1,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Success",
+    "simulated_components": [
+      "Celery task dispatch [SIMULATED]",
+      "match_explanation LLM call [SIMULATED]",
+      "PostgreSQL write [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "43effbe1-3084-4ae1-ac5c-faa16cb23636",
+    "scenario_name": "04_Weak_Candidate_Skip",
+    "workflow_type": "Applicant",
+    "trigger_event": "Job published \u2192 handle_new_job_event Celery task",
+    "start_ts": 1785745430.6842687,
+    "end_ts": 1785745430.7871938,
+    "total_execution_time_ms": 102.92506217956543,
+    "agent_sequence": [
+      "agent_orchestrator",
+      "matching_engine"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "agent_orchestrator",
+        "start_ts": 1785745430.6842816,
+        "end_ts": 1785745430.691679,
+        "latency_ms": 7.397,
+        "decision": "Continue",
+        "decision_latency_ms": 1.11,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "pre_filter_pass": true,
+          "action": "SCAN"
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "matching_engine",
+        "start_ts": 1785745430.691786,
+        "end_ts": 1785745430.787104,
+        "latency_ms": 95.318,
+        "decision": "Sleep",
+        "decision_latency_ms": 14.298,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "openai [SIMULATED]",
+        "tokens_consumed": 900,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "exact_skills": 0.0,
+          "semantic_skills": 0.22,
+          "experience": 0.2,
+          "domain": 0.5,
+          "final_score": 0.171,
+          "final_score_pct": 17.1,
+          "confidence": 12.6,
+          "auto_apply_threshold": 85.0,
+          "action": "SKIP"
+        },
+        "notes": "Score 17.1% \u2014 below threshold 85.0%. No application submitted."
+      }
+    ],
+    "final_decision": "Sleep",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 900,
+    "ai_requests_count": 1,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Success",
+    "simulated_components": [
+      "Celery task dispatch [SIMULATED]",
+      "match_explanation LLM call [SIMULATED]",
+      "PostgreSQL write [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "72c45b0e-9046-4304-b601-85c3a6daadca",
+    "scenario_name": "04_Weak_Candidate_Skip",
+    "workflow_type": "Applicant",
+    "trigger_event": "Job published \u2192 handle_new_job_event Celery task",
+    "start_ts": 1785745430.7872903,
+    "end_ts": 1785745430.9350235,
+    "total_execution_time_ms": 147.73321151733398,
+    "agent_sequence": [
+      "agent_orchestrator",
+      "matching_engine"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "agent_orchestrator",
+        "start_ts": 1785745430.7873032,
+        "end_ts": 1785745430.7948124,
+        "latency_ms": 7.509,
+        "decision": "Continue",
+        "decision_latency_ms": 1.126,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "pre_filter_pass": true,
+          "action": "SCAN"
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "matching_engine",
+        "start_ts": 1785745430.7949169,
+        "end_ts": 1785745430.934913,
+        "latency_ms": 139.996,
+        "decision": "Sleep",
+        "decision_latency_ms": 20.999,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "openai [SIMULATED]",
+        "tokens_consumed": 900,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "exact_skills": 0.0,
+          "semantic_skills": 0.22,
+          "experience": 0.2,
+          "domain": 0.5,
+          "final_score": 0.171,
+          "final_score_pct": 17.1,
+          "confidence": 21.2,
+          "auto_apply_threshold": 85.0,
+          "action": "SKIP"
+        },
+        "notes": "Score 17.1% \u2014 below threshold 85.0%. No application submitted."
+      }
+    ],
+    "final_decision": "Sleep",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 900,
+    "ai_requests_count": 1,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Success",
+    "simulated_components": [
+      "Celery task dispatch [SIMULATED]",
+      "match_explanation LLM call [SIMULATED]",
+      "PostgreSQL write [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "7e4f6522-93ba-4c76-a411-32ba3e0b9a41",
+    "scenario_name": "05_Borderline_Candidate",
+    "workflow_type": "Applicant",
+    "trigger_event": "Job published \u2192 handle_new_job_event Celery task",
+    "start_ts": 1785745430.935136,
+    "end_ts": 1785745431.0442927,
+    "total_execution_time_ms": 109.15660858154297,
+    "agent_sequence": [
+      "agent_orchestrator",
+      "matching_engine"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "agent_orchestrator",
+        "start_ts": 1785745430.9351501,
+        "end_ts": 1785745430.9433737,
+        "latency_ms": 8.224,
+        "decision": "Continue",
+        "decision_latency_ms": 1.234,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "pre_filter_pass": true,
+          "action": "SCAN"
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "matching_engine",
+        "start_ts": 1785745430.9434767,
+        "end_ts": 1785745431.0442002,
+        "latency_ms": 100.724,
+        "decision": "Sleep",
+        "decision_latency_ms": 15.109,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "openai [SIMULATED]",
+        "tokens_consumed": 900,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "exact_skills": 0.25,
+          "semantic_skills": 0.62,
+          "experience": 0.6,
+          "domain": 1.0,
+          "final_score": 0.526,
+          "final_score_pct": 52.6,
+          "confidence": 71.0,
+          "reason": "confidence < 80 threshold",
+          "action": "SKIP"
+        },
+        "notes": "Score 52.6% but confidence 71.0 < 80. Skipped."
+      }
+    ],
+    "final_decision": "Sleep",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 900,
+    "ai_requests_count": 1,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Success",
+    "simulated_components": [
+      "Celery task [SIMULATED]",
+      "match_explanation LLM call [SIMULATED]",
+      "PostgreSQL [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "c907cc88-4361-421d-bea5-a79ec3c73935",
+    "scenario_name": "05_Borderline_Candidate",
+    "workflow_type": "Applicant",
+    "trigger_event": "Job published \u2192 handle_new_job_event Celery task",
+    "start_ts": 1785745431.0443957,
+    "end_ts": 1785745431.152865,
+    "total_execution_time_ms": 108.46924781799316,
+    "agent_sequence": [
+      "agent_orchestrator",
+      "matching_engine"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "agent_orchestrator",
+        "start_ts": 1785745431.0444105,
+        "end_ts": 1785745431.052804,
+        "latency_ms": 8.394,
+        "decision": "Continue",
+        "decision_latency_ms": 1.259,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "pre_filter_pass": true,
+          "action": "SCAN"
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "matching_engine",
+        "start_ts": 1785745431.0529099,
+        "end_ts": 1785745431.152773,
+        "latency_ms": 99.863,
+        "decision": "Sleep",
+        "decision_latency_ms": 14.979,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "openai [SIMULATED]",
+        "tokens_consumed": 900,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "exact_skills": 0.25,
+          "semantic_skills": 0.62,
+          "experience": 0.6,
+          "domain": 1.0,
+          "final_score": 0.526,
+          "final_score_pct": 52.6,
+          "confidence": 71.0,
+          "reason": "confidence < 80 threshold",
+          "action": "SKIP"
+        },
+        "notes": "Score 52.6% but confidence 71.0 < 80. Skipped."
+      }
+    ],
+    "final_decision": "Sleep",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 900,
+    "ai_requests_count": 1,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Success",
+    "simulated_components": [
+      "Celery task [SIMULATED]",
+      "match_explanation LLM call [SIMULATED]",
+      "PostgreSQL [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "a264e843-98a2-44c1-a186-ba23097b8038",
+    "scenario_name": "05_Borderline_Candidate",
+    "workflow_type": "Applicant",
+    "trigger_event": "Job published \u2192 handle_new_job_event Celery task",
+    "start_ts": 1785745431.1529632,
+    "end_ts": 1785745431.3192391,
+    "total_execution_time_ms": 166.2759780883789,
+    "agent_sequence": [
+      "agent_orchestrator",
+      "matching_engine"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "agent_orchestrator",
+        "start_ts": 1785745431.1529763,
+        "end_ts": 1785745431.1612294,
+        "latency_ms": 8.253,
+        "decision": "Continue",
+        "decision_latency_ms": 1.238,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "pre_filter_pass": true,
+          "action": "SCAN"
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "matching_engine",
+        "start_ts": 1785745431.1613235,
+        "end_ts": 1785745431.319149,
+        "latency_ms": 157.825,
+        "decision": "Sleep",
+        "decision_latency_ms": 23.674,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "openai [SIMULATED]",
+        "tokens_consumed": 900,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "exact_skills": 0.25,
+          "semantic_skills": 0.62,
+          "experience": 0.6,
+          "domain": 1.0,
+          "final_score": 0.526,
+          "final_score_pct": 52.6,
+          "confidence": 71.0,
+          "reason": "confidence < 80 threshold",
+          "action": "SKIP"
+        },
+        "notes": "Score 52.6% but confidence 71.0 < 80. Skipped."
+      }
+    ],
+    "final_decision": "Sleep",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 900,
+    "ai_requests_count": 1,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Success",
+    "simulated_components": [
+      "Celery task [SIMULATED]",
+      "match_explanation LLM call [SIMULATED]",
+      "PostgreSQL [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "fcf7ffb3-a045-41d8-9aa4-ab536b40dbb7",
+    "scenario_name": "05_Borderline_Candidate",
+    "workflow_type": "Applicant",
+    "trigger_event": "Job published \u2192 handle_new_job_event Celery task",
+    "start_ts": 1785745431.3193352,
+    "end_ts": 1785745431.4455597,
+    "total_execution_time_ms": 126.22451782226562,
+    "agent_sequence": [
+      "agent_orchestrator",
+      "matching_engine"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "agent_orchestrator",
+        "start_ts": 1785745431.3193479,
+        "end_ts": 1785745431.3277001,
+        "latency_ms": 8.352,
+        "decision": "Continue",
+        "decision_latency_ms": 1.253,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "pre_filter_pass": true,
+          "action": "SCAN"
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "matching_engine",
+        "start_ts": 1785745431.3278134,
+        "end_ts": 1785745431.4455113,
+        "latency_ms": 117.698,
+        "decision": "Sleep",
+        "decision_latency_ms": 17.655,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "openai [SIMULATED]",
+        "tokens_consumed": 900,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "exact_skills": 0.25,
+          "semantic_skills": 0.62,
+          "experience": 0.6,
+          "domain": 1.0,
+          "final_score": 0.526,
+          "final_score_pct": 52.6,
+          "confidence": 71.0,
+          "reason": "confidence < 80 threshold",
+          "action": "SKIP"
+        },
+        "notes": "Score 52.6% but confidence 71.0 < 80. Skipped."
+      }
+    ],
+    "final_decision": "Sleep",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 900,
+    "ai_requests_count": 1,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Success",
+    "simulated_components": [
+      "Celery task [SIMULATED]",
+      "match_explanation LLM call [SIMULATED]",
+      "PostgreSQL [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "91c2d8f8-545c-4423-9f89-05f5da4703c0",
+    "scenario_name": "05_Borderline_Candidate",
+    "workflow_type": "Applicant",
+    "trigger_event": "Job published \u2192 handle_new_job_event Celery task",
+    "start_ts": 1785745431.44562,
+    "end_ts": 1785745431.5767953,
+    "total_execution_time_ms": 131.17527961730957,
+    "agent_sequence": [
+      "agent_orchestrator",
+      "matching_engine"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "agent_orchestrator",
+        "start_ts": 1785745431.4456258,
+        "end_ts": 1785745431.4542346,
+        "latency_ms": 8.609,
+        "decision": "Continue",
+        "decision_latency_ms": 1.291,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "pre_filter_pass": true,
+          "action": "SCAN"
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "matching_engine",
+        "start_ts": 1785745431.4542906,
+        "end_ts": 1785745431.57675,
+        "latency_ms": 122.459,
+        "decision": "Sleep",
+        "decision_latency_ms": 18.369,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "openai [SIMULATED]",
+        "tokens_consumed": 900,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "exact_skills": 0.25,
+          "semantic_skills": 0.62,
+          "experience": 0.6,
+          "domain": 1.0,
+          "final_score": 0.526,
+          "final_score_pct": 52.6,
+          "confidence": 71.0,
+          "reason": "confidence < 80 threshold",
+          "action": "SKIP"
+        },
+        "notes": "Score 52.6% but confidence 71.0 < 80. Skipped."
+      }
+    ],
+    "final_decision": "Sleep",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 900,
+    "ai_requests_count": 1,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Success",
+    "simulated_components": [
+      "Celery task [SIMULATED]",
+      "match_explanation LLM call [SIMULATED]",
+      "PostgreSQL [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "af884b22-e670-4f6f-8bae-082f2c8bb913",
+    "scenario_name": "06_Duplicate_Application",
+    "workflow_type": "Applicant",
+    "trigger_event": "autonomous_apply Celery task (job already applied)",
+    "start_ts": 1785745431.5768666,
+    "end_ts": 1785745431.5840514,
+    "total_execution_time_ms": 7.184743881225586,
+    "agent_sequence": [
+      "agent_orchestrator"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "agent_orchestrator",
+        "start_ts": 1785745431.5768752,
+        "end_ts": 1785745431.5839934,
+        "latency_ms": 7.118,
+        "decision": "Sleep",
+        "decision_latency_ms": 1.068,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "pre_filter_pass": false,
+          "duplicate": true,
+          "action": "SKIP"
+        },
+        "notes": "Duplicate application detected at pre-filter stage. Workflow terminated early."
+      }
+    ],
+    "final_decision": "Sleep",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 0,
+    "ai_requests_count": 0,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Success",
+    "simulated_components": [
+      "PostgreSQL duplicate check [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "9c446baa-0815-4353-b672-1ec6cd61b258",
+    "scenario_name": "06_Duplicate_Application",
+    "workflow_type": "Applicant",
+    "trigger_event": "autonomous_apply Celery task (job already applied)",
+    "start_ts": 1785745431.5841136,
+    "end_ts": 1785745431.5911524,
+    "total_execution_time_ms": 7.03883171081543,
+    "agent_sequence": [
+      "agent_orchestrator"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "agent_orchestrator",
+        "start_ts": 1785745431.584123,
+        "end_ts": 1785745431.591087,
+        "latency_ms": 6.964,
+        "decision": "Sleep",
+        "decision_latency_ms": 1.045,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "pre_filter_pass": false,
+          "duplicate": true,
+          "action": "SKIP"
+        },
+        "notes": "Duplicate application detected at pre-filter stage. Workflow terminated early."
+      }
+    ],
+    "final_decision": "Sleep",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 0,
+    "ai_requests_count": 0,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Success",
+    "simulated_components": [
+      "PostgreSQL duplicate check [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "237e38e5-6d2e-4b3b-a441-947f1587748b",
+    "scenario_name": "06_Duplicate_Application",
+    "workflow_type": "Applicant",
+    "trigger_event": "autonomous_apply Celery task (job already applied)",
+    "start_ts": 1785745431.5912232,
+    "end_ts": 1785745431.5989678,
+    "total_execution_time_ms": 7.744550704956055,
+    "agent_sequence": [
+      "agent_orchestrator"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "agent_orchestrator",
+        "start_ts": 1785745431.5912318,
+        "end_ts": 1785745431.598903,
+        "latency_ms": 7.671,
+        "decision": "Sleep",
+        "decision_latency_ms": 1.151,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "pre_filter_pass": false,
+          "duplicate": true,
+          "action": "SKIP"
+        },
+        "notes": "Duplicate application detected at pre-filter stage. Workflow terminated early."
+      }
+    ],
+    "final_decision": "Sleep",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 0,
+    "ai_requests_count": 0,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Success",
+    "simulated_components": [
+      "PostgreSQL duplicate check [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "a69f56e6-eb5e-40e4-b228-9ef6befc76b0",
+    "scenario_name": "06_Duplicate_Application",
+    "workflow_type": "Applicant",
+    "trigger_event": "autonomous_apply Celery task (job already applied)",
+    "start_ts": 1785745431.59904,
+    "end_ts": 1785745431.6056828,
+    "total_execution_time_ms": 6.642818450927734,
+    "agent_sequence": [
+      "agent_orchestrator"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "agent_orchestrator",
+        "start_ts": 1785745431.5990496,
+        "end_ts": 1785745431.6056287,
+        "latency_ms": 6.579,
+        "decision": "Sleep",
+        "decision_latency_ms": 0.987,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "pre_filter_pass": false,
+          "duplicate": true,
+          "action": "SKIP"
+        },
+        "notes": "Duplicate application detected at pre-filter stage. Workflow terminated early."
+      }
+    ],
+    "final_decision": "Sleep",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 0,
+    "ai_requests_count": 0,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Success",
+    "simulated_components": [
+      "PostgreSQL duplicate check [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "5f543a0f-e74d-4da7-aab7-0323af99aa6e",
+    "scenario_name": "06_Duplicate_Application",
+    "workflow_type": "Applicant",
+    "trigger_event": "autonomous_apply Celery task (job already applied)",
+    "start_ts": 1785745431.6057427,
+    "end_ts": 1785745431.6124544,
+    "total_execution_time_ms": 6.711721420288086,
+    "agent_sequence": [
+      "agent_orchestrator"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "agent_orchestrator",
+        "start_ts": 1785745431.60575,
+        "end_ts": 1785745431.6123993,
+        "latency_ms": 6.649,
+        "decision": "Sleep",
+        "decision_latency_ms": 0.997,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "pre_filter_pass": false,
+          "duplicate": true,
+          "action": "SKIP"
+        },
+        "notes": "Duplicate application detected at pre-filter stage. Workflow terminated early."
+      }
+    ],
+    "final_decision": "Sleep",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 0,
+    "ai_requests_count": 0,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Success",
+    "simulated_components": [
+      "PostgreSQL duplicate check [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "80a2c5b0-06e6-4f92-ba36-654533a947d3",
+    "scenario_name": "07_Low_Confidence_Match",
+    "workflow_type": "Applicant",
+    "trigger_event": "Job published \u2192 evaluate_job_for_user",
+    "start_ts": 1785745431.6125267,
+    "end_ts": 1785745431.773618,
+    "total_execution_time_ms": 161.09132766723633,
+    "agent_sequence": [
+      "agent_orchestrator",
+      "matching_engine"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "agent_orchestrator",
+        "start_ts": 1785745431.612536,
+        "end_ts": 1785745431.6204746,
+        "latency_ms": 7.939,
+        "decision": "Continue",
+        "decision_latency_ms": 1.191,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "pre_filter_pass": true,
+          "action": "SCAN"
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "matching_engine",
+        "start_ts": 1785745431.6205294,
+        "end_ts": 1785745431.7735639,
+        "latency_ms": 153.034,
+        "decision": "Sleep",
+        "decision_latency_ms": 22.955,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "openai [SIMULATED]",
+        "tokens_consumed": 900,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "exact_skills": 1.0,
+          "semantic_skills": 0.88,
+          "experience": 1.0,
+          "domain": 1.0,
+          "final_score": 0.964,
+          "final_score_pct": 96.4,
+          "confidence": 62.0,
+          "action": "SKIP",
+          "reason": "AI confidence score below threshold (62 < 80)"
+        },
+        "notes": "Score adequate but LLM confidence below 80. Autonomous application blocked."
+      }
+    ],
+    "final_decision": "Sleep",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 900,
+    "ai_requests_count": 1,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Success",
+    "simulated_components": [
+      "match_explanation LLM call [SIMULATED]",
+      "Celery dispatch [SIMULATED]",
+      "PostgreSQL [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "feedf569-ab3b-4bd9-b951-76daf7785ac5",
+    "scenario_name": "07_Low_Confidence_Match",
+    "workflow_type": "Applicant",
+    "trigger_event": "Job published \u2192 evaluate_job_for_user",
+    "start_ts": 1785745431.7736785,
+    "end_ts": 1785745431.8842409,
+    "total_execution_time_ms": 110.56232452392578,
+    "agent_sequence": [
+      "agent_orchestrator",
+      "matching_engine"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "agent_orchestrator",
+        "start_ts": 1785745431.773687,
+        "end_ts": 1785745431.7838173,
+        "latency_ms": 10.13,
+        "decision": "Continue",
+        "decision_latency_ms": 1.52,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "pre_filter_pass": true,
+          "action": "SCAN"
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "matching_engine",
+        "start_ts": 1785745431.7838738,
+        "end_ts": 1785745431.8841968,
+        "latency_ms": 100.323,
+        "decision": "Sleep",
+        "decision_latency_ms": 15.048,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "openai [SIMULATED]",
+        "tokens_consumed": 900,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "exact_skills": 1.0,
+          "semantic_skills": 0.88,
+          "experience": 1.0,
+          "domain": 1.0,
+          "final_score": 0.964,
+          "final_score_pct": 96.4,
+          "confidence": 62.0,
+          "action": "SKIP",
+          "reason": "AI confidence score below threshold (62 < 80)"
+        },
+        "notes": "Score adequate but LLM confidence below 80. Autonomous application blocked."
+      }
+    ],
+    "final_decision": "Sleep",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 900,
+    "ai_requests_count": 1,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Success",
+    "simulated_components": [
+      "match_explanation LLM call [SIMULATED]",
+      "Celery dispatch [SIMULATED]",
+      "PostgreSQL [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "294e680f-02fb-433c-8f08-813c7e4ffb1c",
+    "scenario_name": "07_Low_Confidence_Match",
+    "workflow_type": "Applicant",
+    "trigger_event": "Job published \u2192 evaluate_job_for_user",
+    "start_ts": 1785745431.8842967,
+    "end_ts": 1785745431.9872215,
+    "total_execution_time_ms": 102.92482376098633,
+    "agent_sequence": [
+      "agent_orchestrator",
+      "matching_engine"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "agent_orchestrator",
+        "start_ts": 1785745431.8843033,
+        "end_ts": 1785745431.8919861,
+        "latency_ms": 7.683,
+        "decision": "Continue",
+        "decision_latency_ms": 1.152,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "pre_filter_pass": true,
+          "action": "SCAN"
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "matching_engine",
+        "start_ts": 1785745431.892041,
+        "end_ts": 1785745431.9871798,
+        "latency_ms": 95.139,
+        "decision": "Sleep",
+        "decision_latency_ms": 14.271,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "openai [SIMULATED]",
+        "tokens_consumed": 900,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "exact_skills": 1.0,
+          "semantic_skills": 0.88,
+          "experience": 1.0,
+          "domain": 1.0,
+          "final_score": 0.964,
+          "final_score_pct": 96.4,
+          "confidence": 62.0,
+          "action": "SKIP",
+          "reason": "AI confidence score below threshold (62 < 80)"
+        },
+        "notes": "Score adequate but LLM confidence below 80. Autonomous application blocked."
+      }
+    ],
+    "final_decision": "Sleep",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 900,
+    "ai_requests_count": 1,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Success",
+    "simulated_components": [
+      "match_explanation LLM call [SIMULATED]",
+      "Celery dispatch [SIMULATED]",
+      "PostgreSQL [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "15a6123d-c51f-434a-9278-ab0ce40a6dc4",
+    "scenario_name": "07_Low_Confidence_Match",
+    "workflow_type": "Applicant",
+    "trigger_event": "Job published \u2192 evaluate_job_for_user",
+    "start_ts": 1785745431.9872708,
+    "end_ts": 1785745432.0777042,
+    "total_execution_time_ms": 90.43335914611816,
+    "agent_sequence": [
+      "agent_orchestrator",
+      "matching_engine"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "agent_orchestrator",
+        "start_ts": 1785745431.9872773,
+        "end_ts": 1785745431.9949067,
+        "latency_ms": 7.629,
+        "decision": "Continue",
+        "decision_latency_ms": 1.144,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "pre_filter_pass": true,
+          "action": "SCAN"
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "matching_engine",
+        "start_ts": 1785745431.99496,
+        "end_ts": 1785745432.07766,
+        "latency_ms": 82.7,
+        "decision": "Sleep",
+        "decision_latency_ms": 12.405,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "openai [SIMULATED]",
+        "tokens_consumed": 900,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "exact_skills": 1.0,
+          "semantic_skills": 0.88,
+          "experience": 1.0,
+          "domain": 1.0,
+          "final_score": 0.964,
+          "final_score_pct": 96.4,
+          "confidence": 62.0,
+          "action": "SKIP",
+          "reason": "AI confidence score below threshold (62 < 80)"
+        },
+        "notes": "Score adequate but LLM confidence below 80. Autonomous application blocked."
+      }
+    ],
+    "final_decision": "Sleep",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 900,
+    "ai_requests_count": 1,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Success",
+    "simulated_components": [
+      "match_explanation LLM call [SIMULATED]",
+      "Celery dispatch [SIMULATED]",
+      "PostgreSQL [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "9511260c-f240-4b9f-9c2e-44ad1371e3a6",
+    "scenario_name": "07_Low_Confidence_Match",
+    "workflow_type": "Applicant",
+    "trigger_event": "Job published \u2192 evaluate_job_for_user",
+    "start_ts": 1785745432.0777571,
+    "end_ts": 1785745432.2329466,
+    "total_execution_time_ms": 155.18951416015625,
+    "agent_sequence": [
+      "agent_orchestrator",
+      "matching_engine"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "agent_orchestrator",
+        "start_ts": 1785745432.0777645,
+        "end_ts": 1785745432.0852687,
+        "latency_ms": 7.504,
+        "decision": "Continue",
+        "decision_latency_ms": 1.126,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "pre_filter_pass": true,
+          "action": "SCAN"
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "matching_engine",
+        "start_ts": 1785745432.0853212,
+        "end_ts": 1785745432.2329006,
+        "latency_ms": 147.579,
+        "decision": "Sleep",
+        "decision_latency_ms": 22.137,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "openai [SIMULATED]",
+        "tokens_consumed": 900,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "exact_skills": 1.0,
+          "semantic_skills": 0.88,
+          "experience": 1.0,
+          "domain": 1.0,
+          "final_score": 0.964,
+          "final_score_pct": 96.4,
+          "confidence": 62.0,
+          "action": "SKIP",
+          "reason": "AI confidence score below threshold (62 < 80)"
+        },
+        "notes": "Score adequate but LLM confidence below 80. Autonomous application blocked."
+      }
+    ],
+    "final_decision": "Sleep",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 900,
+    "ai_requests_count": 1,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Success",
+    "simulated_components": [
+      "match_explanation LLM call [SIMULATED]",
+      "Celery dispatch [SIMULATED]",
+      "PostgreSQL [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "5460abfc-b49e-4496-8066-f9ec9b72e7df",
+    "scenario_name": "08_Recruiter_Bulk_Resume_Evaluation",
+    "workflow_type": "Recruiter",
+    "trigger_event": "POST /api/ai/select-resumes",
+    "start_ts": 1785745432.2330096,
+    "end_ts": 1785745432.4866755,
+    "total_execution_time_ms": 253.66592407226562,
+    "agent_sequence": [
+      "hiring_intelligence_engine",
+      "resume_selection"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "hiring_intelligence_engine",
+        "start_ts": 1785745432.2330165,
+        "end_ts": 1785745432.2412643,
+        "latency_ms": 8.248,
+        "decision": "Continue",
+        "decision_latency_ms": 1.237,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "engagement_state": "Actively Hiring",
+          "health_score": 85,
+          "action": "viewed_applications"
+        },
+        "notes": "Hiring intelligence gate passed. Job is actively hiring."
+      },
+      {
+        "agent_name": "resume_selection",
+        "start_ts": 1785745432.241319,
+        "end_ts": 1785745432.486617,
+        "latency_ms": 245.298,
+        "decision": "Continue",
+        "decision_latency_ms": 36.795,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "openai [SIMULATED]",
+        "tokens_consumed": 2280,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "applicants_scored": 3,
+          "shortlisted": 2,
+          "limit": "all",
+          "hiring_sheets_generated": 2
+        },
+        "notes": "2/3 candidates shortlisted"
+      }
+    ],
+    "final_decision": "Continue",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 2280,
+    "ai_requests_count": 1,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Success",
+    "simulated_components": [
+      "Celery task dispatch [SIMULATED]",
+      "resume_selection LLM calls [SIMULATED]",
+      "PostgreSQL write [SIMULATED]",
+      "WebSocket broadcast [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "7f5ece96-31a6-49e6-8658-9ebf08cadba3",
+    "scenario_name": "08_Recruiter_Bulk_Resume_Evaluation",
+    "workflow_type": "Recruiter",
+    "trigger_event": "POST /api/ai/select-resumes",
+    "start_ts": 1785745432.4867396,
+    "end_ts": 1785745432.6508677,
+    "total_execution_time_ms": 164.12806510925293,
+    "agent_sequence": [
+      "hiring_intelligence_engine",
+      "resume_selection"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "hiring_intelligence_engine",
+        "start_ts": 1785745432.486748,
+        "end_ts": 1785745432.4954894,
+        "latency_ms": 8.741,
+        "decision": "Continue",
+        "decision_latency_ms": 1.311,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "engagement_state": "Actively Hiring",
+          "health_score": 85,
+          "action": "viewed_applications"
+        },
+        "notes": "Hiring intelligence gate passed. Job is actively hiring."
+      },
+      {
+        "agent_name": "resume_selection",
+        "start_ts": 1785745432.495559,
+        "end_ts": 1785745432.6508265,
+        "latency_ms": 155.267,
+        "decision": "Continue",
+        "decision_latency_ms": 23.29,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "openai [SIMULATED]",
+        "tokens_consumed": 1140,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "applicants_scored": 3,
+          "shortlisted": 1,
+          "limit": "all",
+          "hiring_sheets_generated": 1
+        },
+        "notes": "1/3 candidates shortlisted"
+      }
+    ],
+    "final_decision": "Continue",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 1140,
+    "ai_requests_count": 1,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Success",
+    "simulated_components": [
+      "Celery task dispatch [SIMULATED]",
+      "resume_selection LLM calls [SIMULATED]",
+      "PostgreSQL write [SIMULATED]",
+      "WebSocket broadcast [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "61720079-dd6c-448e-b1bf-8dd83dfab369",
+    "scenario_name": "08_Recruiter_Bulk_Resume_Evaluation",
+    "workflow_type": "Recruiter",
+    "trigger_event": "POST /api/ai/select-resumes",
+    "start_ts": 1785745432.650923,
+    "end_ts": 1785745432.9133945,
+    "total_execution_time_ms": 262.47143745422363,
+    "agent_sequence": [
+      "hiring_intelligence_engine",
+      "resume_selection"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "hiring_intelligence_engine",
+        "start_ts": 1785745432.650929,
+        "end_ts": 1785745432.65994,
+        "latency_ms": 9.011,
+        "decision": "Continue",
+        "decision_latency_ms": 1.352,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "engagement_state": "Actively Hiring",
+          "health_score": 85,
+          "action": "viewed_applications"
+        },
+        "notes": "Hiring intelligence gate passed. Job is actively hiring."
+      },
+      {
+        "agent_name": "resume_selection",
+        "start_ts": 1785745432.6599927,
+        "end_ts": 1785745432.9133418,
+        "latency_ms": 253.349,
+        "decision": "Continue",
+        "decision_latency_ms": 38.002,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "openai [SIMULATED]",
+        "tokens_consumed": 2280,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "applicants_scored": 3,
+          "shortlisted": 2,
+          "limit": "all",
+          "hiring_sheets_generated": 2
+        },
+        "notes": "2/3 candidates shortlisted"
+      }
+    ],
+    "final_decision": "Continue",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 2280,
+    "ai_requests_count": 1,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Success",
+    "simulated_components": [
+      "Celery task dispatch [SIMULATED]",
+      "resume_selection LLM calls [SIMULATED]",
+      "PostgreSQL write [SIMULATED]",
+      "WebSocket broadcast [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "662ba92f-4bf1-43ec-8604-9890990ad2d8",
+    "scenario_name": "08_Recruiter_Bulk_Resume_Evaluation",
+    "workflow_type": "Recruiter",
+    "trigger_event": "POST /api/ai/select-resumes",
+    "start_ts": 1785745432.913457,
+    "end_ts": 1785745433.1485033,
+    "total_execution_time_ms": 235.04638671875,
+    "agent_sequence": [
+      "hiring_intelligence_engine",
+      "resume_selection"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "hiring_intelligence_engine",
+        "start_ts": 1785745432.9134634,
+        "end_ts": 1785745432.9222133,
+        "latency_ms": 8.75,
+        "decision": "Continue",
+        "decision_latency_ms": 1.312,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "engagement_state": "Actively Hiring",
+          "health_score": 85,
+          "action": "viewed_applications"
+        },
+        "notes": "Hiring intelligence gate passed. Job is actively hiring."
+      },
+      {
+        "agent_name": "resume_selection",
+        "start_ts": 1785745432.9222689,
+        "end_ts": 1785745433.14844,
+        "latency_ms": 226.171,
+        "decision": "Continue",
+        "decision_latency_ms": 33.926,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "openai [SIMULATED]",
+        "tokens_consumed": 2280,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "applicants_scored": 3,
+          "shortlisted": 2,
+          "limit": "all",
+          "hiring_sheets_generated": 2
+        },
+        "notes": "2/3 candidates shortlisted"
+      }
+    ],
+    "final_decision": "Continue",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 2280,
+    "ai_requests_count": 1,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Success",
+    "simulated_components": [
+      "Celery task dispatch [SIMULATED]",
+      "resume_selection LLM calls [SIMULATED]",
+      "PostgreSQL write [SIMULATED]",
+      "WebSocket broadcast [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "7b3cae9b-6fa3-492f-b5e2-6dcb5df5b997",
+    "scenario_name": "08_Recruiter_Bulk_Resume_Evaluation",
+    "workflow_type": "Recruiter",
+    "trigger_event": "POST /api/ai/select-resumes",
+    "start_ts": 1785745433.1485803,
+    "end_ts": 1785745433.4296372,
+    "total_execution_time_ms": 281.05688095092773,
+    "agent_sequence": [
+      "hiring_intelligence_engine",
+      "resume_selection"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "hiring_intelligence_engine",
+        "start_ts": 1785745433.148587,
+        "end_ts": 1785745433.1574767,
+        "latency_ms": 8.89,
+        "decision": "Continue",
+        "decision_latency_ms": 1.333,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "engagement_state": "Actively Hiring",
+          "health_score": 85,
+          "action": "viewed_applications"
+        },
+        "notes": "Hiring intelligence gate passed. Job is actively hiring."
+      },
+      {
+        "agent_name": "resume_selection",
+        "start_ts": 1785745433.1575363,
+        "end_ts": 1785745433.4295716,
+        "latency_ms": 272.035,
+        "decision": "Continue",
+        "decision_latency_ms": 40.805,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "openai [SIMULATED]",
+        "tokens_consumed": 2280,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "applicants_scored": 3,
+          "shortlisted": 2,
+          "limit": "all",
+          "hiring_sheets_generated": 2
+        },
+        "notes": "2/3 candidates shortlisted"
+      }
+    ],
+    "final_decision": "Continue",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 2280,
+    "ai_requests_count": 1,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Success",
+    "simulated_components": [
+      "Celery task dispatch [SIMULATED]",
+      "resume_selection LLM calls [SIMULATED]",
+      "PostgreSQL write [SIMULATED]",
+      "WebSocket broadcast [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "ddd7c6d7-954d-432f-b66a-3cedc918783c",
+    "scenario_name": "09_Candidate_Recommendation",
+    "workflow_type": "Recruiter",
+    "trigger_event": "Match record generated \u2192 recruiter dashboard",
+    "start_ts": 1785745433.4297013,
+    "end_ts": 1785745433.5793366,
+    "total_execution_time_ms": 149.63531494140625,
+    "agent_sequence": [
+      "hiring_intelligence_engine",
+      "matching_engine"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "hiring_intelligence_engine",
+        "start_ts": 1785745433.4297073,
+        "end_ts": 1785745433.437173,
+        "latency_ms": 7.466,
+        "decision": "Continue",
+        "decision_latency_ms": 1.12,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "engagement_state": "Reviewing Applications",
+          "health_score": 80
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "matching_engine",
+        "start_ts": 1785745433.4372268,
+        "end_ts": 1785745433.579294,
+        "latency_ms": 142.067,
+        "decision": "Continue",
+        "decision_latency_ms": 21.31,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "openai [SIMULATED]",
+        "tokens_consumed": 900,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "exact_skills": 1.0,
+          "semantic_skills": 0.91,
+          "experience": 1.0,
+          "domain": 1.0,
+          "final_score": 0.973,
+          "final_score_pct": 97.3,
+          "recommendation": "strong_match"
+        },
+        "notes": "Strong match recommendation generated. Presented to recruiter dashboard."
+      }
+    ],
+    "final_decision": "Continue",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 900,
+    "ai_requests_count": 1,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Success",
+    "simulated_components": [
+      "match_explanation LLM call [SIMULATED]",
+      "PostgreSQL [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "139c244e-02f1-440d-bcae-a2d32b5d15fc",
+    "scenario_name": "09_Candidate_Recommendation",
+    "workflow_type": "Recruiter",
+    "trigger_event": "Match record generated \u2192 recruiter dashboard",
+    "start_ts": 1785745433.5793898,
+    "end_ts": 1785745433.7012675,
+    "total_execution_time_ms": 121.87767028808594,
+    "agent_sequence": [
+      "hiring_intelligence_engine",
+      "matching_engine"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "hiring_intelligence_engine",
+        "start_ts": 1785745433.5793955,
+        "end_ts": 1785745433.5867777,
+        "latency_ms": 7.382,
+        "decision": "Continue",
+        "decision_latency_ms": 1.107,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "engagement_state": "Reviewing Applications",
+          "health_score": 80
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "matching_engine",
+        "start_ts": 1785745433.5868313,
+        "end_ts": 1785745433.7012239,
+        "latency_ms": 114.393,
+        "decision": "Continue",
+        "decision_latency_ms": 17.159,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "openai [SIMULATED]",
+        "tokens_consumed": 900,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "exact_skills": 1.0,
+          "semantic_skills": 0.91,
+          "experience": 1.0,
+          "domain": 1.0,
+          "final_score": 0.973,
+          "final_score_pct": 97.3,
+          "recommendation": "strong_match"
+        },
+        "notes": "Strong match recommendation generated. Presented to recruiter dashboard."
+      }
+    ],
+    "final_decision": "Continue",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 900,
+    "ai_requests_count": 1,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Success",
+    "simulated_components": [
+      "match_explanation LLM call [SIMULATED]",
+      "PostgreSQL [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "a4f23007-d9f6-495e-a797-2d9563b36406",
+    "scenario_name": "09_Candidate_Recommendation",
+    "workflow_type": "Recruiter",
+    "trigger_event": "Match record generated \u2192 recruiter dashboard",
+    "start_ts": 1785745433.7013206,
+    "end_ts": 1785745433.849762,
+    "total_execution_time_ms": 148.44131469726562,
+    "agent_sequence": [
+      "hiring_intelligence_engine",
+      "matching_engine"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "hiring_intelligence_engine",
+        "start_ts": 1785745433.7013264,
+        "end_ts": 1785745433.709729,
+        "latency_ms": 8.403,
+        "decision": "Continue",
+        "decision_latency_ms": 1.26,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "engagement_state": "Reviewing Applications",
+          "health_score": 80
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "matching_engine",
+        "start_ts": 1785745433.7097838,
+        "end_ts": 1785745433.849709,
+        "latency_ms": 139.925,
+        "decision": "Continue",
+        "decision_latency_ms": 20.989,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "openai [SIMULATED]",
+        "tokens_consumed": 900,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "exact_skills": 1.0,
+          "semantic_skills": 0.91,
+          "experience": 1.0,
+          "domain": 1.0,
+          "final_score": 0.973,
+          "final_score_pct": 97.3,
+          "recommendation": "strong_match"
+        },
+        "notes": "Strong match recommendation generated. Presented to recruiter dashboard."
+      }
+    ],
+    "final_decision": "Continue",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 900,
+    "ai_requests_count": 1,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Success",
+    "simulated_components": [
+      "match_explanation LLM call [SIMULATED]",
+      "PostgreSQL [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "edca11c0-bc86-40ea-801a-d9e0de84ec42",
+    "scenario_name": "09_Candidate_Recommendation",
+    "workflow_type": "Recruiter",
+    "trigger_event": "Match record generated \u2192 recruiter dashboard",
+    "start_ts": 1785745433.8498175,
+    "end_ts": 1785745433.9454489,
+    "total_execution_time_ms": 95.63136100769043,
+    "agent_sequence": [
+      "hiring_intelligence_engine",
+      "matching_engine"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "hiring_intelligence_engine",
+        "start_ts": 1785745433.8498232,
+        "end_ts": 1785745433.8577275,
+        "latency_ms": 7.904,
+        "decision": "Continue",
+        "decision_latency_ms": 1.186,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "engagement_state": "Reviewing Applications",
+          "health_score": 80
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "matching_engine",
+        "start_ts": 1785745433.8577929,
+        "end_ts": 1785745433.945406,
+        "latency_ms": 87.613,
+        "decision": "Continue",
+        "decision_latency_ms": 13.142,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "openai [SIMULATED]",
+        "tokens_consumed": 900,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "exact_skills": 1.0,
+          "semantic_skills": 0.91,
+          "experience": 1.0,
+          "domain": 1.0,
+          "final_score": 0.973,
+          "final_score_pct": 97.3,
+          "recommendation": "strong_match"
+        },
+        "notes": "Strong match recommendation generated. Presented to recruiter dashboard."
+      }
+    ],
+    "final_decision": "Continue",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 900,
+    "ai_requests_count": 1,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Success",
+    "simulated_components": [
+      "match_explanation LLM call [SIMULATED]",
+      "PostgreSQL [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "d894b4a5-bda9-420b-9ae0-6a0ed4bcc091",
+    "scenario_name": "09_Candidate_Recommendation",
+    "workflow_type": "Recruiter",
+    "trigger_event": "Match record generated \u2192 recruiter dashboard",
+    "start_ts": 1785745433.9454982,
+    "end_ts": 1785745434.1048033,
+    "total_execution_time_ms": 159.30509567260742,
+    "agent_sequence": [
+      "hiring_intelligence_engine",
+      "matching_engine"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "hiring_intelligence_engine",
+        "start_ts": 1785745433.9455032,
+        "end_ts": 1785745433.953536,
+        "latency_ms": 8.033,
+        "decision": "Continue",
+        "decision_latency_ms": 1.205,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "engagement_state": "Reviewing Applications",
+          "health_score": 80
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "matching_engine",
+        "start_ts": 1785745433.9535859,
+        "end_ts": 1785745434.1047573,
+        "latency_ms": 151.171,
+        "decision": "Continue",
+        "decision_latency_ms": 22.676,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "openai [SIMULATED]",
+        "tokens_consumed": 900,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "exact_skills": 1.0,
+          "semantic_skills": 0.91,
+          "experience": 1.0,
+          "domain": 1.0,
+          "final_score": 0.973,
+          "final_score_pct": 97.3,
+          "recommendation": "strong_match"
+        },
+        "notes": "Strong match recommendation generated. Presented to recruiter dashboard."
+      }
+    ],
+    "final_decision": "Continue",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 900,
+    "ai_requests_count": 1,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Success",
+    "simulated_components": [
+      "match_explanation LLM call [SIMULATED]",
+      "PostgreSQL [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "eed50250-6d4a-405d-b02e-3c52a9b9847d",
+    "scenario_name": "10_Budget_Threshold_Reached",
+    "workflow_type": "Platform",
+    "trigger_event": "AIGateway.generate_structured_json() with depleted wallet",
+    "start_ts": 1785745434.1048646,
+    "end_ts": 1785745434.2489142,
+    "total_execution_time_ms": 144.04964447021484,
+    "agent_sequence": [
+      "budget_engine",
+      "portfolio_agent"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "budget_engine",
+        "start_ts": 1785745434.10487,
+        "end_ts": 1785745434.117116,
+        "latency_ms": 12.246,
+        "decision": "Continue",
+        "decision_latency_ms": 1.837,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "budget_decision": "WOULD_REJECT_WALLET",
+          "shadow_mode": true,
+          "wallet_balance": 0.0,
+          "estimated_cost_usd": 0.00634,
+          "note": "WOULD_REJECT_WALLET in shadow mode \u2192 allowed through; event logged"
+        },
+        "notes": "Shadow mode active (Phase 2A): WOULD_REJECT_WALLET logged but not enforced."
+      },
+      {
+        "agent_name": "portfolio_agent",
+        "start_ts": 1785745434.11717,
+        "end_ts": 1785745434.2488623,
+        "latency_ms": 131.692,
+        "decision": "Continue",
+        "decision_latency_ms": 19.754,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "openai [SIMULATED]",
+        "tokens_consumed": 670,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "note": "Executed despite depleted wallet due to shadow mode"
+        },
+        "notes": ""
+      }
+    ],
+    "final_decision": "Continue",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 670,
+    "ai_requests_count": 1,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Success",
+    "simulated_components": [
+      "BudgetEngine wallet check [SIMULATED]",
+      "LLM call [SIMULATED]",
+      "Wallet reservation [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "cce33856-0233-43bf-9dac-b719bd22f645",
+    "scenario_name": "10_Budget_Threshold_Reached",
+    "workflow_type": "Platform",
+    "trigger_event": "AIGateway.generate_structured_json() with depleted wallet",
+    "start_ts": 1785745434.2489738,
+    "end_ts": 1785745434.3787472,
+    "total_execution_time_ms": 129.77337837219238,
+    "agent_sequence": [
+      "budget_engine",
+      "portfolio_agent"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "budget_engine",
+        "start_ts": 1785745434.2489805,
+        "end_ts": 1785745434.2617457,
+        "latency_ms": 12.765,
+        "decision": "Continue",
+        "decision_latency_ms": 1.915,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "budget_decision": "WOULD_REJECT_WALLET",
+          "shadow_mode": true,
+          "wallet_balance": 0.0,
+          "estimated_cost_usd": 0.00634,
+          "note": "WOULD_REJECT_WALLET in shadow mode \u2192 allowed through; event logged"
+        },
+        "notes": "Shadow mode active (Phase 2A): WOULD_REJECT_WALLET logged but not enforced."
+      },
+      {
+        "agent_name": "portfolio_agent",
+        "start_ts": 1785745434.2617996,
+        "end_ts": 1785745434.3786988,
+        "latency_ms": 116.899,
+        "decision": "Continue",
+        "decision_latency_ms": 17.535,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "openai [SIMULATED]",
+        "tokens_consumed": 670,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "note": "Executed despite depleted wallet due to shadow mode"
+        },
+        "notes": ""
+      }
+    ],
+    "final_decision": "Continue",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 670,
+    "ai_requests_count": 1,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Success",
+    "simulated_components": [
+      "BudgetEngine wallet check [SIMULATED]",
+      "LLM call [SIMULATED]",
+      "Wallet reservation [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "ff557dca-1796-40d5-9fbe-4aa0e37e405c",
+    "scenario_name": "10_Budget_Threshold_Reached",
+    "workflow_type": "Platform",
+    "trigger_event": "AIGateway.generate_structured_json() with depleted wallet",
+    "start_ts": 1785745434.3788009,
+    "end_ts": 1785745434.5073445,
+    "total_execution_time_ms": 128.54361534118652,
+    "agent_sequence": [
+      "budget_engine",
+      "portfolio_agent"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "budget_engine",
+        "start_ts": 1785745434.3788064,
+        "end_ts": 1785745434.3914773,
+        "latency_ms": 12.671,
+        "decision": "Continue",
+        "decision_latency_ms": 1.901,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "budget_decision": "WOULD_REJECT_WALLET",
+          "shadow_mode": true,
+          "wallet_balance": 0.0,
+          "estimated_cost_usd": 0.00634,
+          "note": "WOULD_REJECT_WALLET in shadow mode \u2192 allowed through; event logged"
+        },
+        "notes": "Shadow mode active (Phase 2A): WOULD_REJECT_WALLET logged but not enforced."
+      },
+      {
+        "agent_name": "portfolio_agent",
+        "start_ts": 1785745434.3915327,
+        "end_ts": 1785745434.5072918,
+        "latency_ms": 115.759,
+        "decision": "Continue",
+        "decision_latency_ms": 17.364,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "openai [SIMULATED]",
+        "tokens_consumed": 670,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "note": "Executed despite depleted wallet due to shadow mode"
+        },
+        "notes": ""
+      }
+    ],
+    "final_decision": "Continue",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 670,
+    "ai_requests_count": 1,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Success",
+    "simulated_components": [
+      "BudgetEngine wallet check [SIMULATED]",
+      "LLM call [SIMULATED]",
+      "Wallet reservation [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "53c08e84-e917-4b66-8c96-075cb82ef2a0",
+    "scenario_name": "10_Budget_Threshold_Reached",
+    "workflow_type": "Platform",
+    "trigger_event": "AIGateway.generate_structured_json() with depleted wallet",
+    "start_ts": 1785745434.507403,
+    "end_ts": 1785745434.64845,
+    "total_execution_time_ms": 141.04700088500977,
+    "agent_sequence": [
+      "budget_engine",
+      "portfolio_agent"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "budget_engine",
+        "start_ts": 1785745434.507409,
+        "end_ts": 1785745434.5196276,
+        "latency_ms": 12.218,
+        "decision": "Continue",
+        "decision_latency_ms": 1.833,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "budget_decision": "WOULD_REJECT_WALLET",
+          "shadow_mode": true,
+          "wallet_balance": 0.0,
+          "estimated_cost_usd": 0.00634,
+          "note": "WOULD_REJECT_WALLET in shadow mode \u2192 allowed through; event logged"
+        },
+        "notes": "Shadow mode active (Phase 2A): WOULD_REJECT_WALLET logged but not enforced."
+      },
+      {
+        "agent_name": "portfolio_agent",
+        "start_ts": 1785745434.5196826,
+        "end_ts": 1785745434.6484003,
+        "latency_ms": 128.718,
+        "decision": "Continue",
+        "decision_latency_ms": 19.308,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "openai [SIMULATED]",
+        "tokens_consumed": 670,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "note": "Executed despite depleted wallet due to shadow mode"
+        },
+        "notes": ""
+      }
+    ],
+    "final_decision": "Continue",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 670,
+    "ai_requests_count": 1,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Success",
+    "simulated_components": [
+      "BudgetEngine wallet check [SIMULATED]",
+      "LLM call [SIMULATED]",
+      "Wallet reservation [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "cec0c0da-4901-4968-8221-6d8d1fed6bbc",
+    "scenario_name": "10_Budget_Threshold_Reached",
+    "workflow_type": "Platform",
+    "trigger_event": "AIGateway.generate_structured_json() with depleted wallet",
+    "start_ts": 1785745434.6485062,
+    "end_ts": 1785745434.741969,
+    "total_execution_time_ms": 93.46294403076172,
+    "agent_sequence": [
+      "budget_engine",
+      "portfolio_agent"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "budget_engine",
+        "start_ts": 1785745434.6485116,
+        "end_ts": 1785745434.661221,
+        "latency_ms": 12.709,
+        "decision": "Continue",
+        "decision_latency_ms": 1.906,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "budget_decision": "WOULD_REJECT_WALLET",
+          "shadow_mode": true,
+          "wallet_balance": 0.0,
+          "estimated_cost_usd": 0.00634,
+          "note": "WOULD_REJECT_WALLET in shadow mode \u2192 allowed through; event logged"
+        },
+        "notes": "Shadow mode active (Phase 2A): WOULD_REJECT_WALLET logged but not enforced."
+      },
+      {
+        "agent_name": "portfolio_agent",
+        "start_ts": 1785745434.6612742,
+        "end_ts": 1785745434.7419183,
+        "latency_ms": 80.644,
+        "decision": "Continue",
+        "decision_latency_ms": 12.097,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "openai [SIMULATED]",
+        "tokens_consumed": 670,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "note": "Executed despite depleted wallet due to shadow mode"
+        },
+        "notes": ""
+      }
+    ],
+    "final_decision": "Continue",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 670,
+    "ai_requests_count": 1,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Success",
+    "simulated_components": [
+      "BudgetEngine wallet check [SIMULATED]",
+      "LLM call [SIMULATED]",
+      "Wallet reservation [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "f8e8ac0b-69ed-4a43-a9d5-3197c869513d",
+    "scenario_name": "11_Temporary_AI_Failure_Fallback",
+    "workflow_type": "Applicant",
+    "trigger_event": "evaluate_job_for_user \u2192 LLM call \u2192 TimeoutError",
+    "start_ts": 1785745434.7420318,
+    "end_ts": 1785745434.749629,
+    "total_execution_time_ms": 7.597208023071289,
+    "agent_sequence": [
+      "agent_orchestrator",
+      "matching_engine"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "agent_orchestrator",
+        "start_ts": 1785745434.7420378,
+        "end_ts": 1785745434.749523,
+        "latency_ms": 7.485,
+        "decision": "Continue",
+        "decision_latency_ms": 1.123,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "pre_filter_pass": true
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "matching_engine",
+        "start_ts": 1785745434.7495751,
+        "end_ts": 1785745434.7496045,
+        "latency_ms": 0.029,
+        "decision": "Re-route",
+        "decision_latency_ms": 0.004,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "fallback_engine [SIMULATED]",
+        "tokens_consumed": 0,
+        "api_status": 503,
+        "success": true,
+        "failure_reason": "LLM provider timeout [SIMULATED]",
+        "runtime_state": {
+          "exact_skills": 1.0,
+          "semantic_skills": 0.82,
+          "experience": 1.0,
+          "domain": 1.0,
+          "final_score": 0.946,
+          "final_score_pct": 94.6,
+          "llm_failed": true,
+          "fallback_active": true,
+          "confidence_score": 0,
+          "action": "SKIP (confidence=0)"
+        },
+        "notes": "LLM timed out. FallbackEngine returned deterministic template. confidence=0 \u2192 no auto-apply."
+      }
+    ],
+    "final_decision": "Re-route",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 0,
+    "ai_requests_count": 0,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Re-routed",
+    "simulated_components": [
+      "LLM provider TimeoutError [SIMULATED]",
+      "FallbackEngine deterministic response [SIMULATED]",
+      "PostgreSQL write [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "0bdcf807-37dd-45e7-8a5b-53b7e27592a6",
+    "scenario_name": "11_Temporary_AI_Failure_Fallback",
+    "workflow_type": "Applicant",
+    "trigger_event": "evaluate_job_for_user \u2192 LLM call \u2192 TimeoutError",
+    "start_ts": 1785745434.7496827,
+    "end_ts": 1785745434.7572708,
+    "total_execution_time_ms": 7.58814811706543,
+    "agent_sequence": [
+      "agent_orchestrator",
+      "matching_engine"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "agent_orchestrator",
+        "start_ts": 1785745434.7496886,
+        "end_ts": 1785745434.7571623,
+        "latency_ms": 7.474,
+        "decision": "Continue",
+        "decision_latency_ms": 1.121,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "pre_filter_pass": true
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "matching_engine",
+        "start_ts": 1785745434.7572165,
+        "end_ts": 1785745434.7572472,
+        "latency_ms": 0.031,
+        "decision": "Re-route",
+        "decision_latency_ms": 0.005,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "fallback_engine [SIMULATED]",
+        "tokens_consumed": 0,
+        "api_status": 503,
+        "success": true,
+        "failure_reason": "LLM provider timeout [SIMULATED]",
+        "runtime_state": {
+          "exact_skills": 1.0,
+          "semantic_skills": 0.82,
+          "experience": 1.0,
+          "domain": 1.0,
+          "final_score": 0.946,
+          "final_score_pct": 94.6,
+          "llm_failed": true,
+          "fallback_active": true,
+          "confidence_score": 0,
+          "action": "SKIP (confidence=0)"
+        },
+        "notes": "LLM timed out. FallbackEngine returned deterministic template. confidence=0 \u2192 no auto-apply."
+      }
+    ],
+    "final_decision": "Re-route",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 0,
+    "ai_requests_count": 0,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Re-routed",
+    "simulated_components": [
+      "LLM provider TimeoutError [SIMULATED]",
+      "FallbackEngine deterministic response [SIMULATED]",
+      "PostgreSQL write [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "1c15d2af-d32f-4b65-a911-c3547e9c2f54",
+    "scenario_name": "11_Temporary_AI_Failure_Fallback",
+    "workflow_type": "Applicant",
+    "trigger_event": "evaluate_job_for_user \u2192 LLM call \u2192 TimeoutError",
+    "start_ts": 1785745434.7573254,
+    "end_ts": 1785745434.7649431,
+    "total_execution_time_ms": 7.617712020874023,
+    "agent_sequence": [
+      "agent_orchestrator",
+      "matching_engine"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "agent_orchestrator",
+        "start_ts": 1785745434.7573307,
+        "end_ts": 1785745434.7648365,
+        "latency_ms": 7.506,
+        "decision": "Continue",
+        "decision_latency_ms": 1.126,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "pre_filter_pass": true
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "matching_engine",
+        "start_ts": 1785745434.76489,
+        "end_ts": 1785745434.7649193,
+        "latency_ms": 0.029,
+        "decision": "Re-route",
+        "decision_latency_ms": 0.004,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "fallback_engine [SIMULATED]",
+        "tokens_consumed": 0,
+        "api_status": 503,
+        "success": true,
+        "failure_reason": "LLM provider timeout [SIMULATED]",
+        "runtime_state": {
+          "exact_skills": 1.0,
+          "semantic_skills": 0.82,
+          "experience": 1.0,
+          "domain": 1.0,
+          "final_score": 0.946,
+          "final_score_pct": 94.6,
+          "llm_failed": true,
+          "fallback_active": true,
+          "confidence_score": 0,
+          "action": "SKIP (confidence=0)"
+        },
+        "notes": "LLM timed out. FallbackEngine returned deterministic template. confidence=0 \u2192 no auto-apply."
+      }
+    ],
+    "final_decision": "Re-route",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 0,
+    "ai_requests_count": 0,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Re-routed",
+    "simulated_components": [
+      "LLM provider TimeoutError [SIMULATED]",
+      "FallbackEngine deterministic response [SIMULATED]",
+      "PostgreSQL write [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "a9405502-a51f-4e8e-a24c-7e69c6a5041b",
+    "scenario_name": "11_Temporary_AI_Failure_Fallback",
+    "workflow_type": "Applicant",
+    "trigger_event": "evaluate_job_for_user \u2192 LLM call \u2192 TimeoutError",
+    "start_ts": 1785745434.7650056,
+    "end_ts": 1785745434.772816,
+    "total_execution_time_ms": 7.810354232788086,
+    "agent_sequence": [
+      "agent_orchestrator",
+      "matching_engine"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "agent_orchestrator",
+        "start_ts": 1785745434.7650115,
+        "end_ts": 1785745434.772695,
+        "latency_ms": 7.684,
+        "decision": "Continue",
+        "decision_latency_ms": 1.153,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "pre_filter_pass": true
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "matching_engine",
+        "start_ts": 1785745434.7727504,
+        "end_ts": 1785745434.7727802,
+        "latency_ms": 0.03,
+        "decision": "Re-route",
+        "decision_latency_ms": 0.004,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "fallback_engine [SIMULATED]",
+        "tokens_consumed": 0,
+        "api_status": 503,
+        "success": true,
+        "failure_reason": "LLM provider timeout [SIMULATED]",
+        "runtime_state": {
+          "exact_skills": 1.0,
+          "semantic_skills": 0.82,
+          "experience": 1.0,
+          "domain": 1.0,
+          "final_score": 0.946,
+          "final_score_pct": 94.6,
+          "llm_failed": true,
+          "fallback_active": true,
+          "confidence_score": 0,
+          "action": "SKIP (confidence=0)"
+        },
+        "notes": "LLM timed out. FallbackEngine returned deterministic template. confidence=0 \u2192 no auto-apply."
+      }
+    ],
+    "final_decision": "Re-route",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 0,
+    "ai_requests_count": 0,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Re-routed",
+    "simulated_components": [
+      "LLM provider TimeoutError [SIMULATED]",
+      "FallbackEngine deterministic response [SIMULATED]",
+      "PostgreSQL write [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "340fa592-b642-4171-8858-25131dd80748",
+    "scenario_name": "11_Temporary_AI_Failure_Fallback",
+    "workflow_type": "Applicant",
+    "trigger_event": "evaluate_job_for_user \u2192 LLM call \u2192 TimeoutError",
+    "start_ts": 1785745434.772876,
+    "end_ts": 1785745434.781615,
+    "total_execution_time_ms": 8.738994598388672,
+    "agent_sequence": [
+      "agent_orchestrator",
+      "matching_engine"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "agent_orchestrator",
+        "start_ts": 1785745434.772882,
+        "end_ts": 1785745434.7815013,
+        "latency_ms": 8.619,
+        "decision": "Continue",
+        "decision_latency_ms": 1.293,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "pre_filter_pass": true
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "matching_engine",
+        "start_ts": 1785745434.7815576,
+        "end_ts": 1785745434.7815902,
+        "latency_ms": 0.033,
+        "decision": "Re-route",
+        "decision_latency_ms": 0.005,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "fallback_engine [SIMULATED]",
+        "tokens_consumed": 0,
+        "api_status": 503,
+        "success": true,
+        "failure_reason": "LLM provider timeout [SIMULATED]",
+        "runtime_state": {
+          "exact_skills": 1.0,
+          "semantic_skills": 0.82,
+          "experience": 1.0,
+          "domain": 1.0,
+          "final_score": 0.946,
+          "final_score_pct": 94.6,
+          "llm_failed": true,
+          "fallback_active": true,
+          "confidence_score": 0,
+          "action": "SKIP (confidence=0)"
+        },
+        "notes": "LLM timed out. FallbackEngine returned deterministic template. confidence=0 \u2192 no auto-apply."
+      }
+    ],
+    "final_decision": "Re-route",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 0,
+    "ai_requests_count": 0,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Re-routed",
+    "simulated_components": [
+      "LLM provider TimeoutError [SIMULATED]",
+      "FallbackEngine deterministic response [SIMULATED]",
+      "PostgreSQL write [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "a41c8d60-e674-42bd-b23a-fe9bba5e420f",
+    "scenario_name": "12_Retry_Recovery",
+    "workflow_type": "Applicant",
+    "trigger_event": "autonomous_apply Celery task \u2192 transient DB error \u2192 retry",
+    "start_ts": 1785745434.7817063,
+    "end_ts": 1785745434.7817948,
+    "total_execution_time_ms": 0.08845329284667969,
+    "agent_sequence": [
+      "application_engine",
+      "application_engine",
+      "application_engine"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "application_engine",
+        "start_ts": 1785745434.7817175,
+        "end_ts": 1785745434.781728,
+        "latency_ms": 0.01,
+        "decision": "Retry",
+        "decision_latency_ms": 0.002,
+        "retry_count": 1,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 503,
+        "success": false,
+        "failure_reason": "Transient error: connection timeout [SIMULATED] (attempt 1)",
+        "runtime_state": {
+          "attempt": 1,
+          "delay_seconds": 2.0,
+          "max_retries": 5
+        },
+        "notes": "Retry 1/6. Backoff: 2.0s (not actually slept in experiment)"
+      },
+      {
+        "agent_name": "application_engine",
+        "start_ts": 1785745434.7817516,
+        "end_ts": 1785745434.781756,
+        "latency_ms": 0.004,
+        "decision": "Retry",
+        "decision_latency_ms": 0.001,
+        "retry_count": 1,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 503,
+        "success": false,
+        "failure_reason": "Transient error: connection timeout [SIMULATED] (attempt 2)",
+        "runtime_state": {
+          "attempt": 2,
+          "delay_seconds": 4.0,
+          "max_retries": 5
+        },
+        "notes": "Retry 2/6. Backoff: 4.0s (not actually slept in experiment)"
+      },
+      {
+        "agent_name": "application_engine",
+        "start_ts": 1785745434.781773,
+        "end_ts": 1785745434.7817786,
+        "latency_ms": 0.005,
+        "decision": "Continue",
+        "decision_latency_ms": 0.001,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "attempt": 3,
+          "application_status": "applied"
+        },
+        "notes": "Recovered on attempt 3. Application submitted."
+      }
+    ],
+    "final_decision": "Continue",
+    "total_retry_count": 2,
+    "human_review_triggered": false,
+    "total_tokens": 0,
+    "ai_requests_count": 0,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Success",
+    "simulated_components": [
+      "transient DB error [SIMULATED]",
+      "exponential backoff sleep [SIMULATED]",
+      "PostgreSQL write on retry [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "7a259a62-ba30-44ac-b437-a9f3c6bb08ae",
+    "scenario_name": "12_Retry_Recovery",
+    "workflow_type": "Applicant",
+    "trigger_event": "autonomous_apply Celery task \u2192 transient DB error \u2192 retry",
+    "start_ts": 1785745434.781822,
+    "end_ts": 1785745434.7818868,
+    "total_execution_time_ms": 0.064849853515625,
+    "agent_sequence": [
+      "application_engine",
+      "application_engine",
+      "application_engine"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "application_engine",
+        "start_ts": 1785745434.781829,
+        "end_ts": 1785745434.781833,
+        "latency_ms": 0.004,
+        "decision": "Retry",
+        "decision_latency_ms": 0.001,
+        "retry_count": 1,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 503,
+        "success": false,
+        "failure_reason": "Transient error: connection timeout [SIMULATED] (attempt 1)",
+        "runtime_state": {
+          "attempt": 1,
+          "delay_seconds": 2.0,
+          "max_retries": 5
+        },
+        "notes": "Retry 1/6. Backoff: 2.0s (not actually slept in experiment)"
+      },
+      {
+        "agent_name": "application_engine",
+        "start_ts": 1785745434.7818496,
+        "end_ts": 1785745434.7818527,
+        "latency_ms": 0.003,
+        "decision": "Retry",
+        "decision_latency_ms": 0.0,
+        "retry_count": 1,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 503,
+        "success": false,
+        "failure_reason": "Transient error: connection timeout [SIMULATED] (attempt 2)",
+        "runtime_state": {
+          "attempt": 2,
+          "delay_seconds": 4.0,
+          "max_retries": 5
+        },
+        "notes": "Retry 2/6. Backoff: 4.0s (not actually slept in experiment)"
+      },
+      {
+        "agent_name": "application_engine",
+        "start_ts": 1785745434.7818668,
+        "end_ts": 1785745434.7818706,
+        "latency_ms": 0.004,
+        "decision": "Continue",
+        "decision_latency_ms": 0.001,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "attempt": 3,
+          "application_status": "applied"
+        },
+        "notes": "Recovered on attempt 3. Application submitted."
+      }
+    ],
+    "final_decision": "Continue",
+    "total_retry_count": 2,
+    "human_review_triggered": false,
+    "total_tokens": 0,
+    "ai_requests_count": 0,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Success",
+    "simulated_components": [
+      "transient DB error [SIMULATED]",
+      "exponential backoff sleep [SIMULATED]",
+      "PostgreSQL write on retry [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "0a1adb09-9cc9-4ec3-afa0-5717143c444d",
+    "scenario_name": "12_Retry_Recovery",
+    "workflow_type": "Applicant",
+    "trigger_event": "autonomous_apply Celery task \u2192 transient DB error \u2192 retry",
+    "start_ts": 1785745434.7819061,
+    "end_ts": 1785745434.781963,
+    "total_execution_time_ms": 0.05698204040527344,
+    "agent_sequence": [
+      "application_engine",
+      "application_engine",
+      "application_engine"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "application_engine",
+        "start_ts": 1785745434.781912,
+        "end_ts": 1785745434.7819154,
+        "latency_ms": 0.003,
+        "decision": "Retry",
+        "decision_latency_ms": 0.001,
+        "retry_count": 1,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 503,
+        "success": false,
+        "failure_reason": "Transient error: connection timeout [SIMULATED] (attempt 1)",
+        "runtime_state": {
+          "attempt": 1,
+          "delay_seconds": 2.0,
+          "max_retries": 5
+        },
+        "notes": "Retry 1/6. Backoff: 2.0s (not actually slept in experiment)"
+      },
+      {
+        "agent_name": "application_engine",
+        "start_ts": 1785745434.7819302,
+        "end_ts": 1785745434.7819328,
+        "latency_ms": 0.003,
+        "decision": "Retry",
+        "decision_latency_ms": 0.0,
+        "retry_count": 1,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 503,
+        "success": false,
+        "failure_reason": "Transient error: connection timeout [SIMULATED] (attempt 2)",
+        "runtime_state": {
+          "attempt": 2,
+          "delay_seconds": 4.0,
+          "max_retries": 5
+        },
+        "notes": "Retry 2/6. Backoff: 4.0s (not actually slept in experiment)"
+      },
+      {
+        "agent_name": "application_engine",
+        "start_ts": 1785745434.7819467,
+        "end_ts": 1785745434.7819493,
+        "latency_ms": 0.003,
+        "decision": "Continue",
+        "decision_latency_ms": 0.0,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "attempt": 3,
+          "application_status": "applied"
+        },
+        "notes": "Recovered on attempt 3. Application submitted."
+      }
+    ],
+    "final_decision": "Continue",
+    "total_retry_count": 2,
+    "human_review_triggered": false,
+    "total_tokens": 0,
+    "ai_requests_count": 0,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Success",
+    "simulated_components": [
+      "transient DB error [SIMULATED]",
+      "exponential backoff sleep [SIMULATED]",
+      "PostgreSQL write on retry [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "58a3be5d-1421-4359-9e68-3140b6e83f2d",
+    "scenario_name": "12_Retry_Recovery",
+    "workflow_type": "Applicant",
+    "trigger_event": "autonomous_apply Celery task \u2192 transient DB error \u2192 retry",
+    "start_ts": 1785745434.7819812,
+    "end_ts": 1785745434.7820354,
+    "total_execution_time_ms": 0.05412101745605469,
+    "agent_sequence": [
+      "application_engine",
+      "application_engine",
+      "application_engine"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "application_engine",
+        "start_ts": 1785745434.7819862,
+        "end_ts": 1785745434.7819893,
+        "latency_ms": 0.003,
+        "decision": "Retry",
+        "decision_latency_ms": 0.0,
+        "retry_count": 1,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 503,
+        "success": false,
+        "failure_reason": "Transient error: connection timeout [SIMULATED] (attempt 1)",
+        "runtime_state": {
+          "attempt": 1,
+          "delay_seconds": 2.0,
+          "max_retries": 5
+        },
+        "notes": "Retry 1/6. Backoff: 2.0s (not actually slept in experiment)"
+      },
+      {
+        "agent_name": "application_engine",
+        "start_ts": 1785745434.7820039,
+        "end_ts": 1785745434.7820065,
+        "latency_ms": 0.003,
+        "decision": "Retry",
+        "decision_latency_ms": 0.0,
+        "retry_count": 1,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 503,
+        "success": false,
+        "failure_reason": "Transient error: connection timeout [SIMULATED] (attempt 2)",
+        "runtime_state": {
+          "attempt": 2,
+          "delay_seconds": 4.0,
+          "max_retries": 5
+        },
+        "notes": "Retry 2/6. Backoff: 4.0s (not actually slept in experiment)"
+      },
+      {
+        "agent_name": "application_engine",
+        "start_ts": 1785745434.7820196,
+        "end_ts": 1785745434.782022,
+        "latency_ms": 0.002,
+        "decision": "Continue",
+        "decision_latency_ms": 0.0,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "attempt": 3,
+          "application_status": "applied"
+        },
+        "notes": "Recovered on attempt 3. Application submitted."
+      }
+    ],
+    "final_decision": "Continue",
+    "total_retry_count": 2,
+    "human_review_triggered": false,
+    "total_tokens": 0,
+    "ai_requests_count": 0,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Success",
+    "simulated_components": [
+      "transient DB error [SIMULATED]",
+      "exponential backoff sleep [SIMULATED]",
+      "PostgreSQL write on retry [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "ab974301-f71e-4e88-b2e5-97bca2baa704",
+    "scenario_name": "12_Retry_Recovery",
+    "workflow_type": "Applicant",
+    "trigger_event": "autonomous_apply Celery task \u2192 transient DB error \u2192 retry",
+    "start_ts": 1785745434.782052,
+    "end_ts": 1785745434.7821186,
+    "total_execution_time_ms": 0.06651878356933594,
+    "agent_sequence": [
+      "application_engine",
+      "application_engine",
+      "application_engine"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "application_engine",
+        "start_ts": 1785745434.782057,
+        "end_ts": 1785745434.7820673,
+        "latency_ms": 0.01,
+        "decision": "Retry",
+        "decision_latency_ms": 0.002,
+        "retry_count": 1,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 503,
+        "success": false,
+        "failure_reason": "Transient error: connection timeout [SIMULATED] (attempt 1)",
+        "runtime_state": {
+          "attempt": 1,
+          "delay_seconds": 2.0,
+          "max_retries": 5
+        },
+        "notes": "Retry 1/6. Backoff: 2.0s (not actually slept in experiment)"
+      },
+      {
+        "agent_name": "application_engine",
+        "start_ts": 1785745434.782083,
+        "end_ts": 1785745434.782086,
+        "latency_ms": 0.003,
+        "decision": "Retry",
+        "decision_latency_ms": 0.0,
+        "retry_count": 1,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 503,
+        "success": false,
+        "failure_reason": "Transient error: connection timeout [SIMULATED] (attempt 2)",
+        "runtime_state": {
+          "attempt": 2,
+          "delay_seconds": 4.0,
+          "max_retries": 5
+        },
+        "notes": "Retry 2/6. Backoff: 4.0s (not actually slept in experiment)"
+      },
+      {
+        "agent_name": "application_engine",
+        "start_ts": 1785745434.7820988,
+        "end_ts": 1785745434.7821019,
+        "latency_ms": 0.003,
+        "decision": "Continue",
+        "decision_latency_ms": 0.0,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 200,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "attempt": 3,
+          "application_status": "applied"
+        },
+        "notes": "Recovered on attempt 3. Application submitted."
+      }
+    ],
+    "final_decision": "Continue",
+    "total_retry_count": 2,
+    "human_review_triggered": false,
+    "total_tokens": 0,
+    "ai_requests_count": 0,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Success",
+    "simulated_components": [
+      "transient DB error [SIMULATED]",
+      "exponential backoff sleep [SIMULATED]",
+      "PostgreSQL write on retry [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "a0956664-a272-4af5-b022-2afaf8747f21",
+    "scenario_name": "13_Human_Review_Trigger",
+    "workflow_type": "Applicant",
+    "trigger_event": "autonomous_apply \u2192 all 5 retries exhausted \u2192 Human Review",
+    "start_ts": 1785745434.782141,
+    "end_ts": 1785745434.7822402,
+    "total_execution_time_ms": 0.09918212890625,
+    "agent_sequence": [
+      "application_engine",
+      "application_engine",
+      "application_engine",
+      "application_engine",
+      "application_engine",
+      "application_engine"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "application_engine",
+        "start_ts": 1785745434.7821448,
+        "end_ts": 1785745434.7821476,
+        "latency_ms": 0.003,
+        "decision": "Retry",
+        "decision_latency_ms": 0.0,
+        "retry_count": 1,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 500,
+        "success": false,
+        "failure_reason": "Persistent DB error [SIMULATED] (attempt 1)",
+        "runtime_state": {
+          "attempt": 1,
+          "delay_seconds": 2.0
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "application_engine",
+        "start_ts": 1785745434.7821634,
+        "end_ts": 1785745434.782166,
+        "latency_ms": 0.003,
+        "decision": "Retry",
+        "decision_latency_ms": 0.0,
+        "retry_count": 1,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 500,
+        "success": false,
+        "failure_reason": "Persistent DB error [SIMULATED] (attempt 2)",
+        "runtime_state": {
+          "attempt": 2,
+          "delay_seconds": 4.0
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "application_engine",
+        "start_ts": 1785745434.7821786,
+        "end_ts": 1785745434.78218,
+        "latency_ms": 0.001,
+        "decision": "Retry",
+        "decision_latency_ms": 0.0,
+        "retry_count": 1,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 500,
+        "success": false,
+        "failure_reason": "Persistent DB error [SIMULATED] (attempt 3)",
+        "runtime_state": {
+          "attempt": 3,
+          "delay_seconds": 8.0
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "application_engine",
+        "start_ts": 1785745434.7821925,
+        "end_ts": 1785745434.7821941,
+        "latency_ms": 0.002,
+        "decision": "Retry",
+        "decision_latency_ms": 0.0,
+        "retry_count": 1,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 500,
+        "success": false,
+        "failure_reason": "Persistent DB error [SIMULATED] (attempt 4)",
+        "runtime_state": {
+          "attempt": 4,
+          "delay_seconds": 16.0
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "application_engine",
+        "start_ts": 1785745434.7822094,
+        "end_ts": 1785745434.7822113,
+        "latency_ms": 0.002,
+        "decision": "Retry",
+        "decision_latency_ms": 0.0,
+        "retry_count": 1,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 500,
+        "success": false,
+        "failure_reason": "Persistent DB error [SIMULATED] (attempt 5)",
+        "runtime_state": {
+          "attempt": 5,
+          "delay_seconds": 32.0
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "application_engine",
+        "start_ts": 1785745434.7822237,
+        "end_ts": 1785745434.7822254,
+        "latency_ms": 0.002,
+        "decision": "Human Review",
+        "decision_latency_ms": 0.0,
+        "retry_count": 0,
+        "human_review": true,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": false,
+        "failure_reason": "All 5 retries exhausted. Manual intervention required.",
+        "runtime_state": {
+          "approval_request_created": "[SIMULATED]",
+          "escalated_to": "platform_admin",
+          "max_retries_reached": true
+        },
+        "notes": "SIMULATED: ApprovalRequest created in DB. Admin notified. [SIMULATED]"
+      }
+    ],
+    "final_decision": "Human Review",
+    "total_retry_count": 5,
+    "human_review_triggered": true,
+    "total_tokens": 0,
+    "ai_requests_count": 0,
+    "success": false,
+    "failure_reason": "All retries exhausted. Escalated to human review.",
+    "final_status": "Human Review Hold",
+    "simulated_components": [
+      "all retry attempts [SIMULATED]",
+      "automated escalation to ApprovalRequest [SIMULATED]",
+      "human_review_notification [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "15aafaff-7b33-4a4d-a8f1-39d86004b373",
+    "scenario_name": "13_Human_Review_Trigger",
+    "workflow_type": "Applicant",
+    "trigger_event": "autonomous_apply \u2192 all 5 retries exhausted \u2192 Human Review",
+    "start_ts": 1785745434.782257,
+    "end_ts": 1785745434.7823458,
+    "total_execution_time_ms": 0.08869171142578125,
+    "agent_sequence": [
+      "application_engine",
+      "application_engine",
+      "application_engine",
+      "application_engine",
+      "application_engine",
+      "application_engine"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "application_engine",
+        "start_ts": 1785745434.7822604,
+        "end_ts": 1785745434.7822623,
+        "latency_ms": 0.002,
+        "decision": "Retry",
+        "decision_latency_ms": 0.0,
+        "retry_count": 1,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 500,
+        "success": false,
+        "failure_reason": "Persistent DB error [SIMULATED] (attempt 1)",
+        "runtime_state": {
+          "attempt": 1,
+          "delay_seconds": 2.0
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "application_engine",
+        "start_ts": 1785745434.7822754,
+        "end_ts": 1785745434.7822769,
+        "latency_ms": 0.001,
+        "decision": "Retry",
+        "decision_latency_ms": 0.0,
+        "retry_count": 1,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 500,
+        "success": false,
+        "failure_reason": "Persistent DB error [SIMULATED] (attempt 2)",
+        "runtime_state": {
+          "attempt": 2,
+          "delay_seconds": 4.0
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "application_engine",
+        "start_ts": 1785745434.7822886,
+        "end_ts": 1785745434.78229,
+        "latency_ms": 0.001,
+        "decision": "Retry",
+        "decision_latency_ms": 0.0,
+        "retry_count": 1,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 500,
+        "success": false,
+        "failure_reason": "Persistent DB error [SIMULATED] (attempt 3)",
+        "runtime_state": {
+          "attempt": 3,
+          "delay_seconds": 8.0
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "application_engine",
+        "start_ts": 1785745434.7823014,
+        "end_ts": 1785745434.782303,
+        "latency_ms": 0.002,
+        "decision": "Retry",
+        "decision_latency_ms": 0.0,
+        "retry_count": 1,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 500,
+        "success": false,
+        "failure_reason": "Persistent DB error [SIMULATED] (attempt 4)",
+        "runtime_state": {
+          "attempt": 4,
+          "delay_seconds": 16.0
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "application_engine",
+        "start_ts": 1785745434.782314,
+        "end_ts": 1785745434.7823155,
+        "latency_ms": 0.001,
+        "decision": "Retry",
+        "decision_latency_ms": 0.0,
+        "retry_count": 1,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 500,
+        "success": false,
+        "failure_reason": "Persistent DB error [SIMULATED] (attempt 5)",
+        "runtime_state": {
+          "attempt": 5,
+          "delay_seconds": 32.0
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "application_engine",
+        "start_ts": 1785745434.7823303,
+        "end_ts": 1785745434.7823317,
+        "latency_ms": 0.001,
+        "decision": "Human Review",
+        "decision_latency_ms": 0.0,
+        "retry_count": 0,
+        "human_review": true,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": false,
+        "failure_reason": "All 5 retries exhausted. Manual intervention required.",
+        "runtime_state": {
+          "approval_request_created": "[SIMULATED]",
+          "escalated_to": "platform_admin",
+          "max_retries_reached": true
+        },
+        "notes": "SIMULATED: ApprovalRequest created in DB. Admin notified. [SIMULATED]"
+      }
+    ],
+    "final_decision": "Human Review",
+    "total_retry_count": 5,
+    "human_review_triggered": true,
+    "total_tokens": 0,
+    "ai_requests_count": 0,
+    "success": false,
+    "failure_reason": "All retries exhausted. Escalated to human review.",
+    "final_status": "Human Review Hold",
+    "simulated_components": [
+      "all retry attempts [SIMULATED]",
+      "automated escalation to ApprovalRequest [SIMULATED]",
+      "human_review_notification [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "67d86c30-7154-4bb8-8008-36a8448a2ea1",
+    "scenario_name": "13_Human_Review_Trigger",
+    "workflow_type": "Applicant",
+    "trigger_event": "autonomous_apply \u2192 all 5 retries exhausted \u2192 Human Review",
+    "start_ts": 1785745434.782363,
+    "end_ts": 1785745434.7824502,
+    "total_execution_time_ms": 0.08726119995117188,
+    "agent_sequence": [
+      "application_engine",
+      "application_engine",
+      "application_engine",
+      "application_engine",
+      "application_engine",
+      "application_engine"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "application_engine",
+        "start_ts": 1785745434.7823663,
+        "end_ts": 1785745434.7823677,
+        "latency_ms": 0.001,
+        "decision": "Retry",
+        "decision_latency_ms": 0.0,
+        "retry_count": 1,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 500,
+        "success": false,
+        "failure_reason": "Persistent DB error [SIMULATED] (attempt 1)",
+        "runtime_state": {
+          "attempt": 1,
+          "delay_seconds": 2.0
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "application_engine",
+        "start_ts": 1785745434.782381,
+        "end_ts": 1785745434.782383,
+        "latency_ms": 0.002,
+        "decision": "Retry",
+        "decision_latency_ms": 0.0,
+        "retry_count": 1,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 500,
+        "success": false,
+        "failure_reason": "Persistent DB error [SIMULATED] (attempt 2)",
+        "runtime_state": {
+          "attempt": 2,
+          "delay_seconds": 4.0
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "application_engine",
+        "start_ts": 1785745434.7823946,
+        "end_ts": 1785745434.7823982,
+        "latency_ms": 0.004,
+        "decision": "Retry",
+        "decision_latency_ms": 0.001,
+        "retry_count": 1,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 500,
+        "success": false,
+        "failure_reason": "Persistent DB error [SIMULATED] (attempt 3)",
+        "runtime_state": {
+          "attempt": 3,
+          "delay_seconds": 8.0
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "application_engine",
+        "start_ts": 1785745434.7824104,
+        "end_ts": 1785745434.782412,
+        "latency_ms": 0.002,
+        "decision": "Retry",
+        "decision_latency_ms": 0.0,
+        "retry_count": 1,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 500,
+        "success": false,
+        "failure_reason": "Persistent DB error [SIMULATED] (attempt 4)",
+        "runtime_state": {
+          "attempt": 4,
+          "delay_seconds": 16.0
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "application_engine",
+        "start_ts": 1785745434.7824235,
+        "end_ts": 1785745434.7824252,
+        "latency_ms": 0.002,
+        "decision": "Retry",
+        "decision_latency_ms": 0.0,
+        "retry_count": 1,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 500,
+        "success": false,
+        "failure_reason": "Persistent DB error [SIMULATED] (attempt 5)",
+        "runtime_state": {
+          "attempt": 5,
+          "delay_seconds": 32.0
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "application_engine",
+        "start_ts": 1785745434.7824364,
+        "end_ts": 1785745434.7824373,
+        "latency_ms": 0.001,
+        "decision": "Human Review",
+        "decision_latency_ms": 0.0,
+        "retry_count": 0,
+        "human_review": true,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": false,
+        "failure_reason": "All 5 retries exhausted. Manual intervention required.",
+        "runtime_state": {
+          "approval_request_created": "[SIMULATED]",
+          "escalated_to": "platform_admin",
+          "max_retries_reached": true
+        },
+        "notes": "SIMULATED: ApprovalRequest created in DB. Admin notified. [SIMULATED]"
+      }
+    ],
+    "final_decision": "Human Review",
+    "total_retry_count": 5,
+    "human_review_triggered": true,
+    "total_tokens": 0,
+    "ai_requests_count": 0,
+    "success": false,
+    "failure_reason": "All retries exhausted. Escalated to human review.",
+    "final_status": "Human Review Hold",
+    "simulated_components": [
+      "all retry attempts [SIMULATED]",
+      "automated escalation to ApprovalRequest [SIMULATED]",
+      "human_review_notification [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "fb098ac7-6f73-47b6-ba52-53619aad6fca",
+    "scenario_name": "13_Human_Review_Trigger",
+    "workflow_type": "Applicant",
+    "trigger_event": "autonomous_apply \u2192 all 5 retries exhausted \u2192 Human Review",
+    "start_ts": 1785745434.782468,
+    "end_ts": 1785745434.7825506,
+    "total_execution_time_ms": 0.08249282836914062,
+    "agent_sequence": [
+      "application_engine",
+      "application_engine",
+      "application_engine",
+      "application_engine",
+      "application_engine",
+      "application_engine"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "application_engine",
+        "start_ts": 1785745434.782471,
+        "end_ts": 1785745434.7824726,
+        "latency_ms": 0.002,
+        "decision": "Retry",
+        "decision_latency_ms": 0.0,
+        "retry_count": 1,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 500,
+        "success": false,
+        "failure_reason": "Persistent DB error [SIMULATED] (attempt 1)",
+        "runtime_state": {
+          "attempt": 1,
+          "delay_seconds": 2.0
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "application_engine",
+        "start_ts": 1785745434.7824852,
+        "end_ts": 1785745434.7824867,
+        "latency_ms": 0.001,
+        "decision": "Retry",
+        "decision_latency_ms": 0.0,
+        "retry_count": 1,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 500,
+        "success": false,
+        "failure_reason": "Persistent DB error [SIMULATED] (attempt 2)",
+        "runtime_state": {
+          "attempt": 2,
+          "delay_seconds": 4.0
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "application_engine",
+        "start_ts": 1785745434.7824984,
+        "end_ts": 1785745434.7824998,
+        "latency_ms": 0.001,
+        "decision": "Retry",
+        "decision_latency_ms": 0.0,
+        "retry_count": 1,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 500,
+        "success": false,
+        "failure_reason": "Persistent DB error [SIMULATED] (attempt 3)",
+        "runtime_state": {
+          "attempt": 3,
+          "delay_seconds": 8.0
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "application_engine",
+        "start_ts": 1785745434.7825115,
+        "end_ts": 1785745434.7825127,
+        "latency_ms": 0.001,
+        "decision": "Retry",
+        "decision_latency_ms": 0.0,
+        "retry_count": 1,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 500,
+        "success": false,
+        "failure_reason": "Persistent DB error [SIMULATED] (attempt 4)",
+        "runtime_state": {
+          "attempt": 4,
+          "delay_seconds": 16.0
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "application_engine",
+        "start_ts": 1785745434.7825239,
+        "end_ts": 1785745434.7825253,
+        "latency_ms": 0.001,
+        "decision": "Retry",
+        "decision_latency_ms": 0.0,
+        "retry_count": 1,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 500,
+        "success": false,
+        "failure_reason": "Persistent DB error [SIMULATED] (attempt 5)",
+        "runtime_state": {
+          "attempt": 5,
+          "delay_seconds": 32.0
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "application_engine",
+        "start_ts": 1785745434.782537,
+        "end_ts": 1785745434.782538,
+        "latency_ms": 0.001,
+        "decision": "Human Review",
+        "decision_latency_ms": 0.0,
+        "retry_count": 0,
+        "human_review": true,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": false,
+        "failure_reason": "All 5 retries exhausted. Manual intervention required.",
+        "runtime_state": {
+          "approval_request_created": "[SIMULATED]",
+          "escalated_to": "platform_admin",
+          "max_retries_reached": true
+        },
+        "notes": "SIMULATED: ApprovalRequest created in DB. Admin notified. [SIMULATED]"
+      }
+    ],
+    "final_decision": "Human Review",
+    "total_retry_count": 5,
+    "human_review_triggered": true,
+    "total_tokens": 0,
+    "ai_requests_count": 0,
+    "success": false,
+    "failure_reason": "All retries exhausted. Escalated to human review.",
+    "final_status": "Human Review Hold",
+    "simulated_components": [
+      "all retry attempts [SIMULATED]",
+      "automated escalation to ApprovalRequest [SIMULATED]",
+      "human_review_notification [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "d2112d36-ebf0-456f-91b5-78fffea7be0b",
+    "scenario_name": "13_Human_Review_Trigger",
+    "workflow_type": "Applicant",
+    "trigger_event": "autonomous_apply \u2192 all 5 retries exhausted \u2192 Human Review",
+    "start_ts": 1785745434.782565,
+    "end_ts": 1785745434.782654,
+    "total_execution_time_ms": 0.08893013000488281,
+    "agent_sequence": [
+      "application_engine",
+      "application_engine",
+      "application_engine",
+      "application_engine",
+      "application_engine",
+      "application_engine"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "application_engine",
+        "start_ts": 1785745434.7825682,
+        "end_ts": 1785745434.7825694,
+        "latency_ms": 0.001,
+        "decision": "Retry",
+        "decision_latency_ms": 0.0,
+        "retry_count": 1,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 500,
+        "success": false,
+        "failure_reason": "Persistent DB error [SIMULATED] (attempt 1)",
+        "runtime_state": {
+          "attempt": 1,
+          "delay_seconds": 2.0
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "application_engine",
+        "start_ts": 1785745434.7825823,
+        "end_ts": 1785745434.7825837,
+        "latency_ms": 0.001,
+        "decision": "Retry",
+        "decision_latency_ms": 0.0,
+        "retry_count": 1,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 500,
+        "success": false,
+        "failure_reason": "Persistent DB error [SIMULATED] (attempt 2)",
+        "runtime_state": {
+          "attempt": 2,
+          "delay_seconds": 4.0
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "application_engine",
+        "start_ts": 1785745434.7825985,
+        "end_ts": 1785745434.7826,
+        "latency_ms": 0.001,
+        "decision": "Retry",
+        "decision_latency_ms": 0.0,
+        "retry_count": 1,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 500,
+        "success": false,
+        "failure_reason": "Persistent DB error [SIMULATED] (attempt 3)",
+        "runtime_state": {
+          "attempt": 3,
+          "delay_seconds": 8.0
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "application_engine",
+        "start_ts": 1785745434.7826145,
+        "end_ts": 1785745434.782616,
+        "latency_ms": 0.001,
+        "decision": "Retry",
+        "decision_latency_ms": 0.0,
+        "retry_count": 1,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 500,
+        "success": false,
+        "failure_reason": "Persistent DB error [SIMULATED] (attempt 4)",
+        "runtime_state": {
+          "attempt": 4,
+          "delay_seconds": 16.0
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "application_engine",
+        "start_ts": 1785745434.7826273,
+        "end_ts": 1785745434.7826288,
+        "latency_ms": 0.001,
+        "decision": "Retry",
+        "decision_latency_ms": 0.0,
+        "retry_count": 1,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 500,
+        "success": false,
+        "failure_reason": "Persistent DB error [SIMULATED] (attempt 5)",
+        "runtime_state": {
+          "attempt": 5,
+          "delay_seconds": 32.0
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "application_engine",
+        "start_ts": 1785745434.7826402,
+        "end_ts": 1785745434.7826414,
+        "latency_ms": 0.001,
+        "decision": "Human Review",
+        "decision_latency_ms": 0.0,
+        "retry_count": 0,
+        "human_review": true,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": false,
+        "failure_reason": "All 5 retries exhausted. Manual intervention required.",
+        "runtime_state": {
+          "approval_request_created": "[SIMULATED]",
+          "escalated_to": "platform_admin",
+          "max_retries_reached": true
+        },
+        "notes": "SIMULATED: ApprovalRequest created in DB. Admin notified. [SIMULATED]"
+      }
+    ],
+    "final_decision": "Human Review",
+    "total_retry_count": 5,
+    "human_review_triggered": true,
+    "total_tokens": 0,
+    "ai_requests_count": 0,
+    "success": false,
+    "failure_reason": "All retries exhausted. Escalated to human review.",
+    "final_status": "Human Review Hold",
+    "simulated_components": [
+      "all retry attempts [SIMULATED]",
+      "automated escalation to ApprovalRequest [SIMULATED]",
+      "human_review_notification [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "8fc3e6c8-2010-4740-b391-7596fdfd0d05",
+    "scenario_name": "14_Workflow_Reroute_Dormant_Job",
+    "workflow_type": "Applicant",
+    "trigger_event": "evaluate_job_for_user \u2192 job engagement gate \u2192 Dormant",
+    "start_ts": 1785745434.7826736,
+    "end_ts": 1785745434.7902966,
+    "total_execution_time_ms": 7.622957229614258,
+    "agent_sequence": [
+      "agent_orchestrator",
+      "matching_engine"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "agent_orchestrator",
+        "start_ts": 1785745434.7826767,
+        "end_ts": 1785745434.7902062,
+        "latency_ms": 7.529,
+        "decision": "Continue",
+        "decision_latency_ms": 1.129,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "pre_filter_pass": true,
+          "action": "SCAN"
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "matching_engine",
+        "start_ts": 1785745434.7902567,
+        "end_ts": 1785745434.790262,
+        "latency_ms": 0.005,
+        "decision": "Re-route",
+        "decision_latency_ms": 0.001,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "engagement_state": "Dormant",
+          "is_dead_job": true,
+          "health_score": 15,
+          "action": "SKIP_DORMANT",
+          "ai_blocked": true
+        },
+        "notes": "Job engagement state is 'Dormant'. AI evaluation blocked (token_optimizer.py L131). Rerouted."
+      }
+    ],
+    "final_decision": "Re-route",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 0,
+    "ai_requests_count": 0,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Re-routed",
+    "simulated_components": [
+      "job engagement DB read [SIMULATED]",
+      "Celery task [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "66a51f19-8892-4f9f-99f9-6217cf8b285f",
+    "scenario_name": "14_Workflow_Reroute_Dormant_Job",
+    "workflow_type": "Applicant",
+    "trigger_event": "evaluate_job_for_user \u2192 job engagement gate \u2192 Dormant",
+    "start_ts": 1785745434.7903533,
+    "end_ts": 1785745434.7979288,
+    "total_execution_time_ms": 7.575511932373047,
+    "agent_sequence": [
+      "agent_orchestrator",
+      "matching_engine"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "agent_orchestrator",
+        "start_ts": 1785745434.7903593,
+        "end_ts": 1785745434.7978406,
+        "latency_ms": 7.481,
+        "decision": "Continue",
+        "decision_latency_ms": 1.122,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "pre_filter_pass": true,
+          "action": "SCAN"
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "matching_engine",
+        "start_ts": 1785745434.7978923,
+        "end_ts": 1785745434.7978978,
+        "latency_ms": 0.005,
+        "decision": "Re-route",
+        "decision_latency_ms": 0.001,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "engagement_state": "Dormant",
+          "is_dead_job": true,
+          "health_score": 15,
+          "action": "SKIP_DORMANT",
+          "ai_blocked": true
+        },
+        "notes": "Job engagement state is 'Dormant'. AI evaluation blocked (token_optimizer.py L131). Rerouted."
+      }
+    ],
+    "final_decision": "Re-route",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 0,
+    "ai_requests_count": 0,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Re-routed",
+    "simulated_components": [
+      "job engagement DB read [SIMULATED]",
+      "Celery task [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "359be239-9187-4e8f-860b-61315b6f99d0",
+    "scenario_name": "14_Workflow_Reroute_Dormant_Job",
+    "workflow_type": "Applicant",
+    "trigger_event": "evaluate_job_for_user \u2192 job engagement gate \u2192 Dormant",
+    "start_ts": 1785745434.7979865,
+    "end_ts": 1785745434.805896,
+    "total_execution_time_ms": 7.909536361694336,
+    "agent_sequence": [
+      "agent_orchestrator",
+      "matching_engine"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "agent_orchestrator",
+        "start_ts": 1785745434.7979913,
+        "end_ts": 1785745434.8058136,
+        "latency_ms": 7.822,
+        "decision": "Continue",
+        "decision_latency_ms": 1.173,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "pre_filter_pass": true,
+          "action": "SCAN"
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "matching_engine",
+        "start_ts": 1785745434.8058672,
+        "end_ts": 1785745434.8058724,
+        "latency_ms": 0.005,
+        "decision": "Re-route",
+        "decision_latency_ms": 0.001,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "engagement_state": "Dormant",
+          "is_dead_job": true,
+          "health_score": 15,
+          "action": "SKIP_DORMANT",
+          "ai_blocked": true
+        },
+        "notes": "Job engagement state is 'Dormant'. AI evaluation blocked (token_optimizer.py L131). Rerouted."
+      }
+    ],
+    "final_decision": "Re-route",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 0,
+    "ai_requests_count": 0,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Re-routed",
+    "simulated_components": [
+      "job engagement DB read [SIMULATED]",
+      "Celery task [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "fd76707a-b699-4b0d-911d-14a2b513caec",
+    "scenario_name": "14_Workflow_Reroute_Dormant_Job",
+    "workflow_type": "Applicant",
+    "trigger_event": "evaluate_job_for_user \u2192 job engagement gate \u2192 Dormant",
+    "start_ts": 1785745434.805954,
+    "end_ts": 1785745434.8149607,
+    "total_execution_time_ms": 9.006738662719727,
+    "agent_sequence": [
+      "agent_orchestrator",
+      "matching_engine"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "agent_orchestrator",
+        "start_ts": 1785745434.8059595,
+        "end_ts": 1785745434.8148694,
+        "latency_ms": 8.91,
+        "decision": "Continue",
+        "decision_latency_ms": 1.336,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "pre_filter_pass": true,
+          "action": "SCAN"
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "matching_engine",
+        "start_ts": 1785745434.814934,
+        "end_ts": 1785745434.8149388,
+        "latency_ms": 0.005,
+        "decision": "Re-route",
+        "decision_latency_ms": 0.001,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "engagement_state": "Dormant",
+          "is_dead_job": true,
+          "health_score": 15,
+          "action": "SKIP_DORMANT",
+          "ai_blocked": true
+        },
+        "notes": "Job engagement state is 'Dormant'. AI evaluation blocked (token_optimizer.py L131). Rerouted."
+      }
+    ],
+    "final_decision": "Re-route",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 0,
+    "ai_requests_count": 0,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Re-routed",
+    "simulated_components": [
+      "job engagement DB read [SIMULATED]",
+      "Celery task [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "068afd6e-7eff-4736-b06d-59f0047273c7",
+    "scenario_name": "14_Workflow_Reroute_Dormant_Job",
+    "workflow_type": "Applicant",
+    "trigger_event": "evaluate_job_for_user \u2192 job engagement gate \u2192 Dormant",
+    "start_ts": 1785745434.81502,
+    "end_ts": 1785745434.8227167,
+    "total_execution_time_ms": 7.696628570556641,
+    "agent_sequence": [
+      "agent_orchestrator",
+      "matching_engine"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "agent_orchestrator",
+        "start_ts": 1785745434.8150253,
+        "end_ts": 1785745434.822637,
+        "latency_ms": 7.612,
+        "decision": "Continue",
+        "decision_latency_ms": 1.142,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "pre_filter_pass": true,
+          "action": "SCAN"
+        },
+        "notes": ""
+      },
+      {
+        "agent_name": "matching_engine",
+        "start_ts": 1785745434.822689,
+        "end_ts": 1785745434.8226943,
+        "latency_ms": 0.005,
+        "decision": "Re-route",
+        "decision_latency_ms": 0.001,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 0,
+        "success": true,
+        "failure_reason": "",
+        "runtime_state": {
+          "engagement_state": "Dormant",
+          "is_dead_job": true,
+          "health_score": 15,
+          "action": "SKIP_DORMANT",
+          "ai_blocked": true
+        },
+        "notes": "Job engagement state is 'Dormant'. AI evaluation blocked (token_optimizer.py L131). Rerouted."
+      }
+    ],
+    "final_decision": "Re-route",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 0,
+    "ai_requests_count": 0,
+    "success": true,
+    "failure_reason": "",
+    "final_status": "Re-routed",
+    "simulated_components": [
+      "job engagement DB read [SIMULATED]",
+      "Celery task [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "4a8b9676-96a2-4792-8fed-1f47a13f6f7d",
+    "scenario_name": "15_Workflow_Rejection_Token_Limit",
+    "workflow_type": "Platform",
+    "trigger_event": "AIGateway call with oversized context \u2192 REJECT_CONTEXT",
+    "start_ts": 1785745434.8227808,
+    "end_ts": 1785745434.8228228,
+    "total_execution_time_ms": 0.041961669921875,
+    "agent_sequence": [
+      "budget_engine"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "budget_engine",
+        "start_ts": 1785745434.8227868,
+        "end_ts": 1785745434.8227944,
+        "latency_ms": 0.008,
+        "decision": "Reject",
+        "decision_latency_ms": 0.001,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 413,
+        "success": false,
+        "failure_reason": "REJECT_CONTEXT: estimated 25,000 tokens exceeds hard limit 20,000",
+        "runtime_state": {
+          "estimated_tokens": 25000,
+          "limit": 20000,
+          "decision_code": "REJECT_CONTEXT",
+          "shadow_mode": false,
+          "reduction_strategies_attempted": [
+            "REMOVE_OPTIONAL_CONTEXT",
+            "COMPRESS_HISTORY",
+            "CLEAR_HISTORY",
+            "STRIP_CANDIDATE_DETAILS",
+            "REDUCE_BATCH_SIZE"
+          ],
+          "wallet_refunded": "[SIMULATED]"
+        },
+        "notes": "All 5 context reduction strategies applied. Token count still exceeds limit. Hard reject."
+      }
+    ],
+    "final_decision": "Reject",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 0,
+    "ai_requests_count": 0,
+    "success": false,
+    "failure_reason": "REJECT_CONTEXT: all reduction strategies exhausted",
+    "final_status": "Rejected",
+    "simulated_components": [
+      "oversized_context [SIMULATED]",
+      "BudgetEngine REJECT_CONTEXT [SIMULATED]",
+      "wallet refund [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "d894e901-a142-47ac-ab23-4cd647415207",
+    "scenario_name": "15_Workflow_Rejection_Token_Limit",
+    "workflow_type": "Platform",
+    "trigger_event": "AIGateway call with oversized context \u2192 REJECT_CONTEXT",
+    "start_ts": 1785745434.8228457,
+    "end_ts": 1785745434.822876,
+    "total_execution_time_ms": 0.030279159545898438,
+    "agent_sequence": [
+      "budget_engine"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "budget_engine",
+        "start_ts": 1785745434.8228495,
+        "end_ts": 1785745434.822854,
+        "latency_ms": 0.005,
+        "decision": "Reject",
+        "decision_latency_ms": 0.001,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 413,
+        "success": false,
+        "failure_reason": "REJECT_CONTEXT: estimated 25,000 tokens exceeds hard limit 20,000",
+        "runtime_state": {
+          "estimated_tokens": 25000,
+          "limit": 20000,
+          "decision_code": "REJECT_CONTEXT",
+          "shadow_mode": false,
+          "reduction_strategies_attempted": [
+            "REMOVE_OPTIONAL_CONTEXT",
+            "COMPRESS_HISTORY",
+            "CLEAR_HISTORY",
+            "STRIP_CANDIDATE_DETAILS",
+            "REDUCE_BATCH_SIZE"
+          ],
+          "wallet_refunded": "[SIMULATED]"
+        },
+        "notes": "All 5 context reduction strategies applied. Token count still exceeds limit. Hard reject."
+      }
+    ],
+    "final_decision": "Reject",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 0,
+    "ai_requests_count": 0,
+    "success": false,
+    "failure_reason": "REJECT_CONTEXT: all reduction strategies exhausted",
+    "final_status": "Rejected",
+    "simulated_components": [
+      "oversized_context [SIMULATED]",
+      "BudgetEngine REJECT_CONTEXT [SIMULATED]",
+      "wallet refund [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "aaf9c438-83cd-4769-8ad6-81ef63e99266",
+    "scenario_name": "15_Workflow_Rejection_Token_Limit",
+    "workflow_type": "Platform",
+    "trigger_event": "AIGateway call with oversized context \u2192 REJECT_CONTEXT",
+    "start_ts": 1785745434.8228931,
+    "end_ts": 1785745434.8229198,
+    "total_execution_time_ms": 0.026702880859375,
+    "agent_sequence": [
+      "budget_engine"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "budget_engine",
+        "start_ts": 1785745434.8228962,
+        "end_ts": 1785745434.8228993,
+        "latency_ms": 0.003,
+        "decision": "Reject",
+        "decision_latency_ms": 0.0,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 413,
+        "success": false,
+        "failure_reason": "REJECT_CONTEXT: estimated 25,000 tokens exceeds hard limit 20,000",
+        "runtime_state": {
+          "estimated_tokens": 25000,
+          "limit": 20000,
+          "decision_code": "REJECT_CONTEXT",
+          "shadow_mode": false,
+          "reduction_strategies_attempted": [
+            "REMOVE_OPTIONAL_CONTEXT",
+            "COMPRESS_HISTORY",
+            "CLEAR_HISTORY",
+            "STRIP_CANDIDATE_DETAILS",
+            "REDUCE_BATCH_SIZE"
+          ],
+          "wallet_refunded": "[SIMULATED]"
+        },
+        "notes": "All 5 context reduction strategies applied. Token count still exceeds limit. Hard reject."
+      }
+    ],
+    "final_decision": "Reject",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 0,
+    "ai_requests_count": 0,
+    "success": false,
+    "failure_reason": "REJECT_CONTEXT: all reduction strategies exhausted",
+    "final_status": "Rejected",
+    "simulated_components": [
+      "oversized_context [SIMULATED]",
+      "BudgetEngine REJECT_CONTEXT [SIMULATED]",
+      "wallet refund [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "71b27edf-5972-4bf9-8c7c-e9456947987c",
+    "scenario_name": "15_Workflow_Rejection_Token_Limit",
+    "workflow_type": "Platform",
+    "trigger_event": "AIGateway call with oversized context \u2192 REJECT_CONTEXT",
+    "start_ts": 1785745434.8229365,
+    "end_ts": 1785745434.8229623,
+    "total_execution_time_ms": 0.02574920654296875,
+    "agent_sequence": [
+      "budget_engine"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "budget_engine",
+        "start_ts": 1785745434.8229396,
+        "end_ts": 1785745434.8229425,
+        "latency_ms": 0.003,
+        "decision": "Reject",
+        "decision_latency_ms": 0.0,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 413,
+        "success": false,
+        "failure_reason": "REJECT_CONTEXT: estimated 25,000 tokens exceeds hard limit 20,000",
+        "runtime_state": {
+          "estimated_tokens": 25000,
+          "limit": 20000,
+          "decision_code": "REJECT_CONTEXT",
+          "shadow_mode": false,
+          "reduction_strategies_attempted": [
+            "REMOVE_OPTIONAL_CONTEXT",
+            "COMPRESS_HISTORY",
+            "CLEAR_HISTORY",
+            "STRIP_CANDIDATE_DETAILS",
+            "REDUCE_BATCH_SIZE"
+          ],
+          "wallet_refunded": "[SIMULATED]"
+        },
+        "notes": "All 5 context reduction strategies applied. Token count still exceeds limit. Hard reject."
+      }
+    ],
+    "final_decision": "Reject",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 0,
+    "ai_requests_count": 0,
+    "success": false,
+    "failure_reason": "REJECT_CONTEXT: all reduction strategies exhausted",
+    "final_status": "Rejected",
+    "simulated_components": [
+      "oversized_context [SIMULATED]",
+      "BudgetEngine REJECT_CONTEXT [SIMULATED]",
+      "wallet refund [SIMULATED]"
+    ]
+  },
+  {
+    "workflow_id": "47f329c2-93b1-41a2-b06b-e8902287b5b9",
+    "scenario_name": "15_Workflow_Rejection_Token_Limit",
+    "workflow_type": "Platform",
+    "trigger_event": "AIGateway call with oversized context \u2192 REJECT_CONTEXT",
+    "start_ts": 1785745434.8229804,
+    "end_ts": 1785745434.8230052,
+    "total_execution_time_ms": 0.0247955322265625,
+    "agent_sequence": [
+      "budget_engine"
+    ],
+    "agent_executions": [
+      {
+        "agent_name": "budget_engine",
+        "start_ts": 1785745434.8229833,
+        "end_ts": 1785745434.8229866,
+        "latency_ms": 0.003,
+        "decision": "Reject",
+        "decision_latency_ms": 0.001,
+        "retry_count": 0,
+        "human_review": false,
+        "ai_provider_used": "none",
+        "tokens_consumed": 0,
+        "api_status": 413,
+        "success": false,
+        "failure_reason": "REJECT_CONTEXT: estimated 25,000 tokens exceeds hard limit 20,000",
+        "runtime_state": {
+          "estimated_tokens": 25000,
+          "limit": 20000,
+          "decision_code": "REJECT_CONTEXT",
+          "shadow_mode": false,
+          "reduction_strategies_attempted": [
+            "REMOVE_OPTIONAL_CONTEXT",
+            "COMPRESS_HISTORY",
+            "CLEAR_HISTORY",
+            "STRIP_CANDIDATE_DETAILS",
+            "REDUCE_BATCH_SIZE"
+          ],
+          "wallet_refunded": "[SIMULATED]"
+        },
+        "notes": "All 5 context reduction strategies applied. Token count still exceeds limit. Hard reject."
+      }
+    ],
+    "final_decision": "Reject",
+    "total_retry_count": 0,
+    "human_review_triggered": false,
+    "total_tokens": 0,
+    "ai_requests_count": 0,
+    "success": false,
+    "failure_reason": "REJECT_CONTEXT: all reduction strategies exhausted",
+    "final_status": "Rejected",
+    "simulated_components": [
+      "oversized_context [SIMULATED]",
+      "BudgetEngine REJECT_CONTEXT [SIMULATED]",
+      "wallet refund [SIMULATED]"
+    ]
+  }
+]

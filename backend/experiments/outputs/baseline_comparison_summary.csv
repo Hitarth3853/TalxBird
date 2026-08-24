@@ -1,0 +1,16 @@
+metric,FAOM,Baseline,FAOM_Improvement
+Workflow Completion Rate (%),86.67,73.33,+18.19%
+Successful Workflows,13,11,+2
+Failed Workflows,2,4,-2
+Avg Execution Time (ms),82.73,118.97,-30.46%
+Median Execution Time (ms),122.833,122.723,
+Max Execution Time (ms),213.824,453.809,
+Total AI Requests,8,11,-27.27%
+Total Token Consumption,8120,11730,-30.78%
+Avg Tokens per Workflow,541.3,782.0,
+Total Agent Activations,35,35,-0.0%
+Avg Agents per Workflow,2.33,2.33,
+Retry Count,7,0,
+Human Review Count,1,0,+1
+Early Terminated Workflows,8,0,
+Duplicate/Wasted AI Calls,0,3,-3

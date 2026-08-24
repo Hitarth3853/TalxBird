@@ -1,0 +1,51 @@
+{
+  "faom": {
+    "n": 15,
+    "successful": 13,
+    "failed": 2,
+    "completion_rate_pct": 86.67,
+    "avg_exec_time_ms": 82.73,
+    "median_exec_time_ms": 122.833,
+    "max_exec_time_ms": 213.824,
+    "total_ai_requests": 8,
+    "total_tokens": 8120,
+    "avg_tokens_per_workflow": 541.3,
+    "total_agent_activations": 35,
+    "avg_agents_per_workflow": 2.33,
+    "retry_count": 7,
+    "human_review_count": 1,
+    "early_terminated": 8,
+    "duplicate_ai_calls": 0,
+    "computational_overhead_ms": 1241.0
+  },
+  "baseline": {
+    "n": 15,
+    "successful": 11,
+    "failed": 4,
+    "completion_rate_pct": 73.33,
+    "avg_exec_time_ms": 118.97,
+    "median_exec_time_ms": 122.723,
+    "max_exec_time_ms": 453.809,
+    "total_ai_requests": 11,
+    "total_tokens": 11730,
+    "avg_tokens_per_workflow": 782.0,
+    "total_agent_activations": 35,
+    "avg_agents_per_workflow": 2.33,
+    "retry_count": 0,
+    "human_review_count": 0,
+    "early_terminated": 0,
+    "duplicate_ai_calls": 3,
+    "computational_overhead_ms": 1784.5
+  },
+  "improvements": {
+    "ai_request_reduction_pct": 27.27,
+    "token_consumption_reduction_pct": 30.78,
+    "avg_exec_time_reduction_pct": 30.46,
+    "agent_activation_reduction_pct": 0.0,
+    "completion_rate_increase_pct": 18.19,
+    "redundant_ai_calls_eliminated": 3,
+    "retry_overhead_reduction_pct": "N/A",
+    "human_review_improvement": 1
+  },
+  "timestamp": "2026-08-07T03:31:20.114678+00:00"
+}

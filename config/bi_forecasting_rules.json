@@ -1,0 +1,23 @@
+{
+    "_metadata": {
+        "version": "1.0",
+        "description": "Business Intelligence & Forecasting Configuration. Values are PLACEHOLDERs to be finalized in Phase 8 Production Config."
+    },
+    "profit_analytics": {
+        "target_gross_margin_percent": "PLACEHOLDER",
+        "infrastructure_overhead_usd_per_1k_tokens": "PLACEHOLDER"
+    },
+    "forecasting": {
+        "rolling_window_days": "PLACEHOLDER",
+        "exponential_smoothing_alpha": "PLACEHOLDER"
+    },
+    "anomaly_detection": {
+        "spike_threshold_percent": "PLACEHOLDER",
+        "latency_threshold_ms": "PLACEHOLDER",
+        "high_rejection_rate_percent": "PLACEHOLDER"
+    },
+    "historical_retention": {
+        "raw_telemetry_retention_days": "PLACEHOLDER",
+        "snapshot_retention_days": "PLACEHOLDER"
+    }
+}

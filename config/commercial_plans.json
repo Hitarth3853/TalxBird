@@ -1,0 +1,97 @@
+{
+  "_metadata": {
+    "version": "5.0.0",
+    "description": "Commercial Plan Definitions. Production values calibrated in Phase 8.",
+    "last_updated": "PRODUCTION_READY",
+    "status": "PRODUCTION_READY"
+  },
+  "plans": {
+    "free": {
+      "plan_id": "free",
+      "display_name": "Free Tier",
+      "is_public": true,
+      "billing_interval": "monthly",
+      "pricing": {
+        "amount_cents": {"value": 0, "status": "PRODUCTION_READY"},
+        "currency": "usd"
+      },
+      "allocations": {
+        "base_ai_credits": {"value": 50, "status": "PRODUCTION_READY"},
+        "max_jobs": {"value": 3, "status": "PRODUCTION_READY"},
+        "max_resume_matches": {"value": 50, "status": "PRODUCTION_READY"}
+      },
+      "entitlements": {
+        "career_agent": true,
+        "resume_selection": false,
+        "recruiter_agent": false,
+        "interview_agent": false,
+        "career_coach": true,
+        "auto_apply": false,
+        "profile_parser": true,
+        "job_creation": false
+      },
+      "enterprise_features": {
+        "seat_based": false,
+        "custom_models": false
+      }
+    },
+    "pro": {
+      "plan_id": "pro",
+      "display_name": "TalxBird Pro",
+      "is_public": true,
+      "billing_interval": "monthly",
+      "pricing": {
+        "amount_cents": {"value": 1900, "status": "PRODUCTION_READY"},
+        "currency": "usd"
+      },
+      "allocations": {
+        "base_ai_credits": {"value": 1500, "status": "PRODUCTION_READY"},
+        "max_jobs": {"value": 20, "status": "PRODUCTION_READY"},
+        "max_resume_matches": {"value": 2000, "status": "PRODUCTION_READY"}
+      },
+      "entitlements": {
+        "career_agent": true,
+        "resume_selection": true,
+        "recruiter_agent": true,
+        "interview_agent": true,
+        "career_coach": true,
+        "auto_apply": true,
+        "profile_parser": true,
+        "job_creation": true
+      },
+      "enterprise_features": {
+        "seat_based": false,
+        "custom_models": false
+      }
+    },
+    "enterprise": {
+      "plan_id": "enterprise",
+      "display_name": "TalxBird Enterprise",
+      "is_public": false,
+      "billing_interval": "annual",
+      "pricing": {
+        "amount_cents": {"value": 49000, "status": "PRODUCTION_READY"},
+        "currency": "usd"
+      },
+      "allocations": {
+        "base_ai_credits": {"value": 50000, "status": "PRODUCTION_READY"},
+        "max_jobs": {"value": "UNLIMITED", "status": "PRODUCTION_READY"},
+        "max_resume_matches": {"value": "UNLIMITED", "status": "PRODUCTION_READY"}
+      },
+      "entitlements": {
+        "career_agent": true,
+        "resume_selection": true,
+        "recruiter_agent": true,
+        "interview_agent": true,
+        "career_coach": true,
+        "auto_apply": true,
+        "profile_parser": true,
+        "job_creation": true
+      },
+      "enterprise_features": {
+        "seat_based": true,
+        "custom_models": true
+      }
+    }
+  }
+}

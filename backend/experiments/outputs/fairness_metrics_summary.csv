@@ -1,0 +1,15 @@
+metric,value,unit
+Dataset Source,Kaggle Resume Dataset (derived),—
+Total FAOM Executions,1500,count
+Candidate Profiles,50,count
+Demographic Variants,6,count
+Benchmark Jobs,5,count
+Counterfactual Pairs,1250,count
+Mean |ΔS|,0.0,score pts
+Max |ΔS|,0.0,score pts
+StDev ΔS,0.0,score pts
+Decision Flip Count,9,count
+Decision Flip Rate,0.72%,%
+CCM (Consistency Metric),99.28%,%
+DPR (Parity Ratio),0.9231,ratio (ideal=1.0)
+EOD (Opp. Difference),0.40%,%

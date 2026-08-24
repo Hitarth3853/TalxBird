@@ -1,0 +1,15 @@
+{
+    "enterprise_governance_rules": {
+        "max_spend_per_day_usd_default": 50.0,
+        "require_approval_over_usd_default": 5.0,
+        "max_tokens_per_day_default": 5000000,
+        "default_allowed_providers": ["openai", "gemini", "anthropic"],
+        "default_banned_models": [],
+        "enforce_data_residency": false
+    },
+    "wallet_resolution_rules": {
+        "allow_department_fallback": true,
+        "allow_organization_fallback": true,
+        "emergency_budget_max_usd": 25.0
+    }
+}

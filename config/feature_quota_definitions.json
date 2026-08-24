@@ -1,0 +1,98 @@
+{
+  "_metadata": {
+    "version": "4.0.0",
+    "description": "Feature Quota Definitions for all TalxBird AI features. Production values calibrated in Phase 8.",
+    "last_updated": "PRODUCTION_READY",
+    "status": "PRODUCTION_READY"
+  },
+  "career_agent": {
+    "feature_name": "career_agent",
+    "display_name": "Career Agent",
+    "quota_type": {"value": "BILLING_CYCLE", "status": "PRODUCTION_READY"},
+    "quota_limit": {"value": 100, "status": "PRODUCTION_READY"},
+    "refresh_interval_days": {"value": 30, "status": "PRODUCTION_READY"},
+    "grace_allowance": {"value": 10, "status": "PRODUCTION_READY"},
+    "enterprise_override_allowed": true,
+    "rolling_window_days": {"value": 30, "status": "PRODUCTION_READY"}
+  },
+  "resume_selection": {
+    "feature_name": "resume_selection",
+    "display_name": "Resume Selection Agent",
+    "quota_type": {"value": "BILLING_CYCLE", "status": "PRODUCTION_READY"},
+    "quota_limit": {"value": 50, "status": "PRODUCTION_READY"},
+    "refresh_interval_days": {"value": 30, "status": "PRODUCTION_READY"},
+    "grace_allowance": {"value": 5, "status": "PRODUCTION_READY"},
+    "enterprise_override_allowed": true,
+    "rolling_window_days": {"value": 30, "status": "PRODUCTION_READY"}
+  },
+  "recruiter_agent": {
+    "feature_name": "recruiter_agent",
+    "display_name": "Recruiter Agent",
+    "quota_type": {"value": "BILLING_CYCLE", "status": "PRODUCTION_READY"},
+    "quota_limit": {"value": 20, "status": "PRODUCTION_READY"},
+    "refresh_interval_days": {"value": 30, "status": "PRODUCTION_READY"},
+    "grace_allowance": {"value": 2, "status": "PRODUCTION_READY"},
+    "enterprise_override_allowed": true,
+    "rolling_window_days": {"value": 30, "status": "PRODUCTION_READY"}
+  },
+  "interview_agent": {
+    "feature_name": "interview_agent",
+    "display_name": "Interview Agent",
+    "quota_type": {"value": "BILLING_CYCLE", "status": "PRODUCTION_READY"},
+    "quota_limit": {"value": 30, "status": "PRODUCTION_READY"},
+    "refresh_interval_days": {"value": 30, "status": "PRODUCTION_READY"},
+    "grace_allowance": {"value": 3, "status": "PRODUCTION_READY"},
+    "enterprise_override_allowed": true,
+    "rolling_window_days": {"value": 30, "status": "PRODUCTION_READY"}
+  },
+  "career_coach": {
+    "feature_name": "career_coach",
+    "display_name": "Career Coach",
+    "quota_type": {"value": "ROLLING_30D", "status": "PRODUCTION_READY"},
+    "quota_limit": {"value": 60, "status": "PRODUCTION_READY"},
+    "refresh_interval_days": {"value": 30, "status": "PRODUCTION_READY"},
+    "grace_allowance": {"value": 5, "status": "PRODUCTION_READY"},
+    "enterprise_override_allowed": false,
+    "rolling_window_days": {"value": 30, "status": "PRODUCTION_READY"}
+  },
+  "auto_apply": {
+    "feature_name": "auto_apply",
+    "display_name": "Auto Apply Agent",
+    "quota_type": {"value": "BILLING_CYCLE", "status": "PRODUCTION_READY"},
+    "quota_limit": {"value": 200, "status": "PRODUCTION_READY"},
+    "refresh_interval_days": {"value": 30, "status": "PRODUCTION_READY"},
+    "grace_allowance": {"value": 20, "status": "PRODUCTION_READY"},
+    "enterprise_override_allowed": true,
+    "rolling_window_days": {"value": 30, "status": "PRODUCTION_READY"}
+  },
+  "matching_engine": {
+    "feature_name": "matching_engine",
+    "display_name": "Matching Engine",
+    "quota_type": {"value": "UNLIMITED", "status": "PRODUCTION_READY"},
+    "quota_limit": {"value": null, "status": "PRODUCTION_READY"},
+    "refresh_interval_days": {"value": 30, "status": "PRODUCTION_READY"},
+    "grace_allowance": {"value": 0, "status": "PRODUCTION_READY"},
+    "enterprise_override_allowed": true,
+    "rolling_window_days": {"value": 30, "status": "PRODUCTION_READY"}
+  },
+  "profile_parser": {
+    "feature_name": "profile_parser",
+    "display_name": "Profile Parser",
+    "quota_type": {"value": "BILLING_CYCLE", "status": "PRODUCTION_READY"},
+    "quota_limit": {"value": 50, "status": "PRODUCTION_READY"},
+    "refresh_interval_days": {"value": 30, "status": "PRODUCTION_READY"},
+    "grace_allowance": {"value": 5, "status": "PRODUCTION_READY"},
+    "enterprise_override_allowed": true,
+    "rolling_window_days": {"value": 30, "status": "PRODUCTION_READY"}
+  },
+  "job_creation": {
+    "feature_name": "job_creation",
+    "display_name": "Job Creation Agent",
+    "quota_type": {"value": "BILLING_CYCLE", "status": "PRODUCTION_READY"},
+    "quota_limit": {"value": 30, "status": "PRODUCTION_READY"},
+    "refresh_interval_days": {"value": 30, "status": "PRODUCTION_READY"},
+    "grace_allowance": {"value": 3, "status": "PRODUCTION_READY"},
+    "enterprise_override_allowed": true,
+    "rolling_window_days": {"value": 30, "status": "PRODUCTION_READY"}
+  }
+}

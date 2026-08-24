@@ -1,0 +1,1185 @@
+{
+  "_metadata": {
+    "version": "2.0",
+    "schema_version": "phase2",
+    "description": "TalxBird AI Resource Profile Registry. All 'PLACEHOLDER' values must be resolved using Phase 8 telemetry before production deployment.",
+    "placeholder_resolution_required_by": "Phase 8 \u00e2\u20ac\u201d Production AI Configuration document"
+  },
+  "matching_engine": {
+    "version": "2.0",
+    "display_name": "Matching Engine",
+    "execution_priority": "high",
+    "preferred": {
+      "provider": {
+        "value": "openai",
+        "status": "PRODUCTION_READY",
+        "calibration_notes": "Locked to OpenAI for Phase 8 Beta"
+      },
+      "model": {
+        "value": "gpt-4o-mini",
+        "status": "PRODUCTION_READY",
+        "calibration_notes": "Calibrated for high throughput"
+      }
+    },
+    "fallback": {
+      "provider": {
+        "value": "openai",
+        "status": "PRODUCTION_READY"
+      },
+      "model": {
+        "value": "gpt-4o-mini",
+        "status": "PRODUCTION_READY"
+      }
+    },
+    "limits": {
+      "max_input_tokens": {
+        "value": 8192,
+        "status": "PRODUCTION_READY",
+        "calibration_notes": "Input bounds to protect context margins"
+      },
+      "max_output_tokens": {
+        "value": 1024,
+        "status": "PRODUCTION_READY",
+        "calibration_notes": "Output bounds for structured reports"
+      },
+      "max_execution_cost_usd": {
+        "value": 0.02,
+        "status": "PRODUCTION_READY",
+        "calibration_notes": "Wallet limit per call"
+      },
+      "timeout_ms": {
+        "value": 15000,
+        "status": "PRODUCTION_READY",
+        "calibration_notes": "HTTP request timeout SLA"
+      },
+      "retries": {
+        "value": 3,
+        "status": "PRODUCTION_READY"
+      },
+      "cache_ttl_seconds": {
+        "value": 86400,
+        "status": "PRODUCTION_READY"
+      }
+    },
+    "context_requirements": {
+      "career_dna_components": {
+        "value": [
+          "skills",
+          "experience",
+          "education",
+          "projects",
+          "certifications"
+        ],
+        "status": "PRODUCTION_READY"
+      },
+      "job_dna_components": {
+        "value": [
+          "title",
+          "requirements",
+          "responsibilities",
+          "department",
+          "experience_level"
+        ],
+        "status": "PRODUCTION_READY"
+      },
+      "shared_artifacts": {
+        "value": [],
+        "status": "PRODUCTION_READY"
+      }
+    },
+    "permissions": {
+      "minimum_subscription_tier": {
+        "value": "free",
+        "status": "PRODUCTION_READY"
+      },
+      "enterprise_override_allowed": true,
+      "concurrent_executions_max": {
+        "value": 10,
+        "status": "PRODUCTION_READY"
+      }
+    },
+    "cache_policy": {
+      "enabled": true,
+      "strategy": {
+        "value": "exact_hash",
+        "status": "PRODUCTION_READY"
+      }
+    },
+    "retry_policy": {
+      "max_retries": {
+        "value": 3,
+        "status": "PRODUCTION_READY"
+      },
+      "backoff_strategy": "exponential"
+    },
+    "grace_policy": {
+      "eligible_for_grace": true,
+      "overdraft_limit_usd": {
+        "value": 0.0,
+        "status": "PRODUCTION_READY"
+      },
+      "tolerance_percentage": {
+        "value": 0.0,
+        "status": "PRODUCTION_READY"
+      },
+      "enterprise_override": {
+        "value": false,
+        "status": "PRODUCTION_READY"
+      }
+    },
+    "recommendation_policy": {
+      "eligible_for_feature_packs": {
+        "value": true,
+        "status": "PRODUCTION_READY"
+      },
+      "upgrade_paths": {
+        "value": [
+          "pro",
+          "enterprise"
+        ],
+        "status": "PRODUCTION_READY"
+      }
+    }
+  },
+  "resume_selection": {
+    "version": "2.0",
+    "display_name": "Resume Selection Agent",
+    "execution_priority": "high",
+    "preferred": {
+      "provider": {
+        "value": "openai",
+        "status": "PRODUCTION_READY",
+        "calibration_notes": "Locked to OpenAI for Phase 8 Beta"
+      },
+      "model": {
+        "value": "gpt-4o",
+        "status": "PRODUCTION_READY",
+        "calibration_notes": "Calibrated for high reasoning"
+      }
+    },
+    "fallback": {
+      "provider": {
+        "value": "openai",
+        "status": "PRODUCTION_READY"
+      },
+      "model": {
+        "value": "gpt-4o-mini",
+        "status": "PRODUCTION_READY"
+      }
+    },
+    "limits": {
+      "max_input_tokens": {
+        "value": 24576,
+        "status": "PRODUCTION_READY",
+        "calibration_notes": "Input bounds to protect context margins"
+      },
+      "max_output_tokens": {
+        "value": 4096,
+        "status": "PRODUCTION_READY",
+        "calibration_notes": "Output bounds for structured reports"
+      },
+      "max_execution_cost_usd": {
+        "value": 0.1,
+        "status": "PRODUCTION_READY",
+        "calibration_notes": "Wallet limit per call"
+      },
+      "timeout_ms": {
+        "value": 45000,
+        "status": "PRODUCTION_READY",
+        "calibration_notes": "HTTP request timeout SLA"
+      },
+      "retries": {
+        "value": 3,
+        "status": "PRODUCTION_READY"
+      },
+      "cache_ttl_seconds": {
+        "value": 86400,
+        "status": "PRODUCTION_READY"
+      }
+    },
+    "context_requirements": {
+      "career_dna_components": {
+        "value": [
+          "skills",
+          "experience",
+          "education",
+          "projects",
+          "certifications"
+        ],
+        "status": "PRODUCTION_READY"
+      },
+      "job_dna_components": {
+        "value": [
+          "title",
+          "requirements",
+          "responsibilities",
+          "department",
+          "experience_level"
+        ],
+        "status": "PRODUCTION_READY"
+      },
+      "shared_artifacts": {
+        "value": [],
+        "status": "PRODUCTION_READY"
+      }
+    },
+    "permissions": {
+      "minimum_subscription_tier": {
+        "value": "pro",
+        "status": "PRODUCTION_READY"
+      },
+      "enterprise_override_allowed": true,
+      "concurrent_executions_max": {
+        "value": 3,
+        "status": "PRODUCTION_READY"
+      }
+    },
+    "cache_policy": {
+      "enabled": true,
+      "strategy": {
+        "value": "exact_hash",
+        "status": "PRODUCTION_READY"
+      }
+    },
+    "retry_policy": {
+      "max_retries": {
+        "value": 3,
+        "status": "PRODUCTION_READY"
+      },
+      "backoff_strategy": "exponential"
+    },
+    "grace_policy": {
+      "eligible_for_grace": true,
+      "overdraft_limit_usd": {
+        "value": 10.0,
+        "status": "PRODUCTION_READY"
+      },
+      "tolerance_percentage": {
+        "value": 10.0,
+        "status": "PRODUCTION_READY"
+      },
+      "enterprise_override": {
+        "value": true,
+        "status": "PRODUCTION_READY"
+      }
+    },
+    "recommendation_policy": {
+      "eligible_for_feature_packs": {
+        "value": true,
+        "status": "PRODUCTION_READY"
+      },
+      "upgrade_paths": {
+        "value": [
+          "enterprise"
+        ],
+        "status": "PRODUCTION_READY"
+      }
+    }
+  },
+  "applicant_portfolio_agent": {
+    "version": "2.0",
+    "display_name": "Applicant Portfolio Agent / Career Agent",
+    "execution_priority": "medium",
+    "preferred": {
+      "provider": {
+        "value": "openai",
+        "status": "PRODUCTION_READY",
+        "calibration_notes": "Locked to OpenAI for Phase 8 Beta"
+      },
+      "model": {
+        "value": "gpt-4o-mini",
+        "status": "PRODUCTION_READY",
+        "calibration_notes": "Calibrated for high throughput"
+      }
+    },
+    "fallback": {
+      "provider": {
+        "value": "openai",
+        "status": "PRODUCTION_READY"
+      },
+      "model": {
+        "value": "gpt-4o-mini",
+        "status": "PRODUCTION_READY"
+      }
+    },
+    "limits": {
+      "max_input_tokens": {
+        "value": 16384,
+        "status": "PRODUCTION_READY",
+        "calibration_notes": "Input bounds to protect context margins"
+      },
+      "max_output_tokens": {
+        "value": 4096,
+        "status": "PRODUCTION_READY",
+        "calibration_notes": "Output bounds for structured reports"
+      },
+      "max_execution_cost_usd": {
+        "value": 0.02,
+        "status": "PRODUCTION_READY",
+        "calibration_notes": "Wallet limit per call"
+      },
+      "timeout_ms": {
+        "value": 15000,
+        "status": "PRODUCTION_READY",
+        "calibration_notes": "HTTP request timeout SLA"
+      },
+      "retries": {
+        "value": 3,
+        "status": "PRODUCTION_READY"
+      },
+      "cache_ttl_seconds": {
+        "value": 86400,
+        "status": "PRODUCTION_READY"
+      }
+    },
+    "context_requirements": {
+      "career_dna_components": {
+        "value": [
+          "skills",
+          "experience",
+          "education",
+          "projects",
+          "certifications"
+        ],
+        "status": "PRODUCTION_READY"
+      },
+      "job_dna_components": {
+        "value": [],
+        "status": "PRODUCTION_READY"
+      },
+      "shared_artifacts": {
+        "value": [],
+        "status": "PRODUCTION_READY"
+      }
+    },
+    "permissions": {
+      "minimum_subscription_tier": {
+        "value": "free",
+        "status": "PRODUCTION_READY"
+      },
+      "enterprise_override_allowed": true,
+      "concurrent_executions_max": {
+        "value": 10,
+        "status": "PRODUCTION_READY"
+      }
+    },
+    "cache_policy": {
+      "enabled": true,
+      "strategy": {
+        "value": "exact_hash",
+        "status": "PRODUCTION_READY"
+      }
+    },
+    "retry_policy": {
+      "max_retries": {
+        "value": 3,
+        "status": "PRODUCTION_READY"
+      },
+      "backoff_strategy": "exponential"
+    },
+    "grace_policy": {
+      "eligible_for_grace": false,
+      "overdraft_limit_usd": {
+        "value": 0.0,
+        "status": "PRODUCTION_READY"
+      },
+      "tolerance_percentage": {
+        "value": 0.0,
+        "status": "PRODUCTION_READY"
+      },
+      "enterprise_override": {
+        "value": false,
+        "status": "PRODUCTION_READY"
+      }
+    },
+    "recommendation_policy": {
+      "eligible_for_feature_packs": {
+        "value": true,
+        "status": "PRODUCTION_READY"
+      },
+      "upgrade_paths": {
+        "value": [
+          "pro",
+          "enterprise"
+        ],
+        "status": "PRODUCTION_READY"
+      }
+    }
+  },
+  "recruiter_agent": {
+    "version": "2.0",
+    "display_name": "Recruiter Agent",
+    "execution_priority": "medium",
+    "preferred": {
+      "provider": {
+        "value": "openai",
+        "status": "PRODUCTION_READY",
+        "calibration_notes": "Locked to OpenAI for Phase 8 Beta"
+      },
+      "model": {
+        "value": "gpt-4o",
+        "status": "PRODUCTION_READY",
+        "calibration_notes": "Calibrated for high reasoning"
+      }
+    },
+    "fallback": {
+      "provider": {
+        "value": "openai",
+        "status": "PRODUCTION_READY"
+      },
+      "model": {
+        "value": "gpt-4o-mini",
+        "status": "PRODUCTION_READY"
+      }
+    },
+    "limits": {
+      "max_input_tokens": {
+        "value": 24576,
+        "status": "PRODUCTION_READY",
+        "calibration_notes": "Input bounds to protect context margins"
+      },
+      "max_output_tokens": {
+        "value": 4096,
+        "status": "PRODUCTION_READY",
+        "calibration_notes": "Output bounds for structured reports"
+      },
+      "max_execution_cost_usd": {
+        "value": 0.1,
+        "status": "PRODUCTION_READY",
+        "calibration_notes": "Wallet limit per call"
+      },
+      "timeout_ms": {
+        "value": 45000,
+        "status": "PRODUCTION_READY",
+        "calibration_notes": "HTTP request timeout SLA"
+      },
+      "retries": {
+        "value": 3,
+        "status": "PRODUCTION_READY"
+      },
+      "cache_ttl_seconds": {
+        "value": 86400,
+        "status": "PRODUCTION_READY"
+      }
+    },
+    "context_requirements": {
+      "career_dna_components": {
+        "value": [
+          "skills",
+          "experience",
+          "education",
+          "projects",
+          "certifications"
+        ],
+        "status": "PRODUCTION_READY"
+      },
+      "job_dna_components": {
+        "value": [
+          "title",
+          "requirements",
+          "responsibilities",
+          "department",
+          "experience_level"
+        ],
+        "status": "PRODUCTION_READY"
+      },
+      "shared_artifacts": {
+        "value": [],
+        "status": "PRODUCTION_READY"
+      }
+    },
+    "permissions": {
+      "minimum_subscription_tier": {
+        "value": "enterprise",
+        "status": "PRODUCTION_READY"
+      },
+      "enterprise_override_allowed": true,
+      "concurrent_executions_max": {
+        "value": 3,
+        "status": "PRODUCTION_READY"
+      }
+    },
+    "cache_policy": {
+      "enabled": true,
+      "strategy": {
+        "value": "exact_hash",
+        "status": "PRODUCTION_READY"
+      }
+    },
+    "retry_policy": {
+      "max_retries": {
+        "value": 3,
+        "status": "PRODUCTION_READY"
+      },
+      "backoff_strategy": "exponential"
+    },
+    "grace_policy": {
+      "eligible_for_grace": false,
+      "overdraft_limit_usd": {
+        "value": 50.0,
+        "status": "PRODUCTION_READY"
+      },
+      "tolerance_percentage": {
+        "value": 10.0,
+        "status": "PRODUCTION_READY"
+      },
+      "enterprise_override": {
+        "value": true,
+        "status": "PRODUCTION_READY"
+      }
+    },
+    "recommendation_policy": {
+      "eligible_for_feature_packs": {
+        "value": false,
+        "status": "PRODUCTION_READY"
+      },
+      "upgrade_paths": {
+        "value": [],
+        "status": "PRODUCTION_READY"
+      }
+    }
+  },
+  "profile_parser": {
+    "version": "2.0",
+    "display_name": "Profile Parser",
+    "execution_priority": "medium",
+    "preferred": {
+      "provider": {
+        "value": "openai",
+        "status": "PRODUCTION_READY",
+        "calibration_notes": "Locked to OpenAI for Phase 8 Beta"
+      },
+      "model": {
+        "value": "gpt-4o-mini",
+        "status": "PRODUCTION_READY",
+        "calibration_notes": "Calibrated for high throughput"
+      }
+    },
+    "fallback": {
+      "provider": {
+        "value": "openai",
+        "status": "PRODUCTION_READY"
+      },
+      "model": {
+        "value": "gpt-4o-mini",
+        "status": "PRODUCTION_READY"
+      }
+    },
+    "limits": {
+      "max_input_tokens": {
+        "value": 8192,
+        "status": "PRODUCTION_READY",
+        "calibration_notes": "Input bounds to protect context margins"
+      },
+      "max_output_tokens": {
+        "value": 1024,
+        "status": "PRODUCTION_READY",
+        "calibration_notes": "Output bounds for structured reports"
+      },
+      "max_execution_cost_usd": {
+        "value": 0.02,
+        "status": "PRODUCTION_READY",
+        "calibration_notes": "Wallet limit per call"
+      },
+      "timeout_ms": {
+        "value": 15000,
+        "status": "PRODUCTION_READY",
+        "calibration_notes": "HTTP request timeout SLA"
+      },
+      "retries": {
+        "value": 3,
+        "status": "PRODUCTION_READY"
+      },
+      "cache_ttl_seconds": {
+        "value": 86400,
+        "status": "PRODUCTION_READY"
+      }
+    },
+    "context_requirements": {
+      "career_dna_components": {
+        "value": [],
+        "status": "PRODUCTION_READY"
+      },
+      "job_dna_components": {
+        "value": [],
+        "status": "PRODUCTION_READY"
+      },
+      "shared_artifacts": {
+        "value": [],
+        "status": "PRODUCTION_READY"
+      }
+    },
+    "permissions": {
+      "minimum_subscription_tier": {
+        "value": "free",
+        "status": "PRODUCTION_READY"
+      },
+      "enterprise_override_allowed": true,
+      "concurrent_executions_max": {
+        "value": 10,
+        "status": "PRODUCTION_READY"
+      }
+    },
+    "cache_policy": {
+      "enabled": false,
+      "strategy": {
+        "value": "exact_hash",
+        "status": "PRODUCTION_READY"
+      }
+    },
+    "retry_policy": {
+      "max_retries": {
+        "value": 3,
+        "status": "PRODUCTION_READY"
+      },
+      "backoff_strategy": "exponential"
+    },
+    "grace_policy": {
+      "eligible_for_grace": false,
+      "overdraft_limit_usd": {
+        "value": 0.0,
+        "status": "PRODUCTION_READY"
+      },
+      "tolerance_percentage": {
+        "value": 0.0,
+        "status": "PRODUCTION_READY"
+      },
+      "enterprise_override": {
+        "value": false,
+        "status": "PRODUCTION_READY"
+      }
+    },
+    "recommendation_policy": {
+      "eligible_for_feature_packs": {
+        "value": true,
+        "status": "PRODUCTION_READY"
+      },
+      "upgrade_paths": {
+        "value": [
+          "pro",
+          "enterprise"
+        ],
+        "status": "PRODUCTION_READY"
+      }
+    }
+  },
+  "job_creation_agent": {
+    "version": "2.0",
+    "display_name": "Job Creation Agent",
+    "execution_priority": "low",
+    "preferred": {
+      "provider": {
+        "value": "openai",
+        "status": "PRODUCTION_READY",
+        "calibration_notes": "Locked to OpenAI for Phase 8 Beta"
+      },
+      "model": {
+        "value": "gpt-4o-mini",
+        "status": "PRODUCTION_READY",
+        "calibration_notes": "Calibrated for high throughput"
+      }
+    },
+    "fallback": {
+      "provider": {
+        "value": "openai",
+        "status": "PRODUCTION_READY"
+      },
+      "model": {
+        "value": "gpt-4o-mini",
+        "status": "PRODUCTION_READY"
+      }
+    },
+    "limits": {
+      "max_input_tokens": {
+        "value": 8192,
+        "status": "PRODUCTION_READY",
+        "calibration_notes": "Input bounds to protect context margins"
+      },
+      "max_output_tokens": {
+        "value": 2048,
+        "status": "PRODUCTION_READY",
+        "calibration_notes": "Output bounds for structured reports"
+      },
+      "max_execution_cost_usd": {
+        "value": 0.02,
+        "status": "PRODUCTION_READY",
+        "calibration_notes": "Wallet limit per call"
+      },
+      "timeout_ms": {
+        "value": 15000,
+        "status": "PRODUCTION_READY",
+        "calibration_notes": "HTTP request timeout SLA"
+      },
+      "retries": {
+        "value": 3,
+        "status": "PRODUCTION_READY"
+      },
+      "cache_ttl_seconds": {
+        "value": 86400,
+        "status": "PRODUCTION_READY"
+      }
+    },
+    "context_requirements": {
+      "career_dna_components": {
+        "value": [],
+        "status": "PRODUCTION_READY"
+      },
+      "job_dna_components": {
+        "value": [
+          "title",
+          "requirements",
+          "responsibilities",
+          "department",
+          "experience_level"
+        ],
+        "status": "PRODUCTION_READY"
+      },
+      "shared_artifacts": {
+        "value": [],
+        "status": "PRODUCTION_READY"
+      }
+    },
+    "permissions": {
+      "minimum_subscription_tier": {
+        "value": "free",
+        "status": "PRODUCTION_READY"
+      },
+      "enterprise_override_allowed": true,
+      "concurrent_executions_max": {
+        "value": 10,
+        "status": "PRODUCTION_READY"
+      }
+    },
+    "cache_policy": {
+      "enabled": false,
+      "strategy": {
+        "value": "exact_hash",
+        "status": "PRODUCTION_READY"
+      }
+    },
+    "retry_policy": {
+      "max_retries": {
+        "value": 3,
+        "status": "PRODUCTION_READY"
+      },
+      "backoff_strategy": "exponential"
+    },
+    "grace_policy": {
+      "eligible_for_grace": false,
+      "overdraft_limit_usd": {
+        "value": 0.0,
+        "status": "PRODUCTION_READY"
+      },
+      "tolerance_percentage": {
+        "value": 0.0,
+        "status": "PRODUCTION_READY"
+      },
+      "enterprise_override": {
+        "value": false,
+        "status": "PRODUCTION_READY"
+      }
+    },
+    "recommendation_policy": {
+      "eligible_for_feature_packs": {
+        "value": true,
+        "status": "PRODUCTION_READY"
+      },
+      "upgrade_paths": {
+        "value": [
+          "pro",
+          "enterprise"
+        ],
+        "status": "PRODUCTION_READY"
+      }
+    }
+  },
+  "company_intelligence_agent": {
+    "version": "2.0",
+    "display_name": "Company Intelligence Agent",
+    "execution_priority": "low",
+    "preferred": {
+      "provider": {
+        "value": "openai",
+        "status": "PRODUCTION_READY",
+        "calibration_notes": "Locked to OpenAI for Phase 8 Beta"
+      },
+      "model": {
+        "value": "gpt-4o-mini",
+        "status": "PRODUCTION_READY",
+        "calibration_notes": "Calibrated for high throughput"
+      }
+    },
+    "fallback": {
+      "provider": {
+        "value": "openai",
+        "status": "PRODUCTION_READY"
+      },
+      "model": {
+        "value": "gpt-4o-mini",
+        "status": "PRODUCTION_READY"
+      }
+    },
+    "limits": {
+      "max_input_tokens": {
+        "value": 16384,
+        "status": "PRODUCTION_READY",
+        "calibration_notes": "Input bounds to protect context margins"
+      },
+      "max_output_tokens": {
+        "value": 2048,
+        "status": "PRODUCTION_READY",
+        "calibration_notes": "Output bounds for structured reports"
+      },
+      "max_execution_cost_usd": {
+        "value": 0.02,
+        "status": "PRODUCTION_READY",
+        "calibration_notes": "Wallet limit per call"
+      },
+      "timeout_ms": {
+        "value": 15000,
+        "status": "PRODUCTION_READY",
+        "calibration_notes": "HTTP request timeout SLA"
+      },
+      "retries": {
+        "value": 3,
+        "status": "PRODUCTION_READY"
+      },
+      "cache_ttl_seconds": {
+        "value": 86400,
+        "status": "PRODUCTION_READY"
+      }
+    },
+    "context_requirements": {
+      "career_dna_components": {
+        "value": [],
+        "status": "PRODUCTION_READY"
+      },
+      "job_dna_components": {
+        "value": [],
+        "status": "PRODUCTION_READY"
+      },
+      "shared_artifacts": {
+        "value": [],
+        "status": "PRODUCTION_READY"
+      }
+    },
+    "permissions": {
+      "minimum_subscription_tier": {
+        "value": "free",
+        "status": "PRODUCTION_READY"
+      },
+      "enterprise_override_allowed": true,
+      "concurrent_executions_max": {
+        "value": 10,
+        "status": "PRODUCTION_READY"
+      }
+    },
+    "cache_policy": {
+      "enabled": true,
+      "strategy": {
+        "value": "exact_hash",
+        "status": "PRODUCTION_READY"
+      }
+    },
+    "retry_policy": {
+      "max_retries": {
+        "value": 3,
+        "status": "PRODUCTION_READY"
+      },
+      "backoff_strategy": "exponential"
+    },
+    "grace_policy": {
+      "eligible_for_grace": false,
+      "overdraft_limit_usd": {
+        "value": 0.0,
+        "status": "PRODUCTION_READY"
+      },
+      "tolerance_percentage": {
+        "value": 0.0,
+        "status": "PRODUCTION_READY"
+      },
+      "enterprise_override": {
+        "value": false,
+        "status": "PRODUCTION_READY"
+      }
+    },
+    "recommendation_policy": {
+      "eligible_for_feature_packs": {
+        "value": true,
+        "status": "PRODUCTION_READY"
+      },
+      "upgrade_paths": {
+        "value": [
+          "pro",
+          "enterprise"
+        ],
+        "status": "PRODUCTION_READY"
+      }
+    }
+  },
+  "interview_agent": {
+    "version": "2.0",
+    "display_name": "Interview Agent",
+    "execution_priority": "high",
+    "preferred": {
+      "provider": {
+        "value": "openai",
+        "status": "PRODUCTION_READY",
+        "calibration_notes": "Locked to OpenAI for Phase 8 Beta"
+      },
+      "model": {
+        "value": "gpt-4o",
+        "status": "PRODUCTION_READY",
+        "calibration_notes": "Calibrated for high reasoning"
+      }
+    },
+    "fallback": {
+      "provider": {
+        "value": "openai",
+        "status": "PRODUCTION_READY"
+      },
+      "model": {
+        "value": "gpt-4o-mini",
+        "status": "PRODUCTION_READY"
+      }
+    },
+    "limits": {
+      "max_input_tokens": {
+        "value": 24576,
+        "status": "PRODUCTION_READY",
+        "calibration_notes": "Input bounds to protect context margins"
+      },
+      "max_output_tokens": {
+        "value": 2048,
+        "status": "PRODUCTION_READY",
+        "calibration_notes": "Output bounds for structured reports"
+      },
+      "max_execution_cost_usd": {
+        "value": 0.1,
+        "status": "PRODUCTION_READY",
+        "calibration_notes": "Wallet limit per call"
+      },
+      "timeout_ms": {
+        "value": 15000,
+        "status": "PRODUCTION_READY",
+        "calibration_notes": "HTTP request timeout SLA"
+      },
+      "retries": {
+        "value": 3,
+        "status": "PRODUCTION_READY"
+      },
+      "cache_ttl_seconds": {
+        "value": 86400,
+        "status": "PRODUCTION_READY"
+      }
+    },
+    "context_requirements": {
+      "career_dna_components": {
+        "value": [
+          "skills",
+          "experience",
+          "education",
+          "projects",
+          "certifications"
+        ],
+        "status": "PRODUCTION_READY"
+      },
+      "job_dna_components": {
+        "value": [
+          "title",
+          "requirements",
+          "responsibilities",
+          "department",
+          "experience_level"
+        ],
+        "status": "PRODUCTION_READY"
+      },
+      "shared_artifacts": {
+        "value": [],
+        "status": "PRODUCTION_READY"
+      }
+    },
+    "permissions": {
+      "minimum_subscription_tier": {
+        "value": "pro",
+        "status": "PRODUCTION_READY"
+      },
+      "enterprise_override_allowed": true,
+      "concurrent_executions_max": {
+        "value": 10,
+        "status": "PRODUCTION_READY"
+      }
+    },
+    "cache_policy": {
+      "enabled": false,
+      "strategy": {
+        "value": "exact_hash",
+        "status": "PRODUCTION_READY"
+      }
+    },
+    "retry_policy": {
+      "max_retries": {
+        "value": 3,
+        "status": "PRODUCTION_READY"
+      },
+      "backoff_strategy": "exponential"
+    },
+    "grace_policy": {
+      "eligible_for_grace": false,
+      "overdraft_limit_usd": {
+        "value": 10.0,
+        "status": "PRODUCTION_READY"
+      },
+      "tolerance_percentage": {
+        "value": 10.0,
+        "status": "PRODUCTION_READY"
+      },
+      "enterprise_override": {
+        "value": true,
+        "status": "PRODUCTION_READY"
+      }
+    },
+    "recommendation_policy": {
+      "eligible_for_feature_packs": {
+        "value": true,
+        "status": "PRODUCTION_READY"
+      },
+      "upgrade_paths": {
+        "value": [
+          "enterprise"
+        ],
+        "status": "PRODUCTION_READY"
+      }
+    }
+  },
+  "career_coach": {
+    "version": "2.0",
+    "display_name": "Career Coach",
+    "execution_priority": "medium",
+    "preferred": {
+      "provider": {
+        "value": "openai",
+        "status": "PRODUCTION_READY",
+        "calibration_notes": "Locked to OpenAI for Phase 8 Beta"
+      },
+      "model": {
+        "value": "gpt-4o-mini",
+        "status": "PRODUCTION_READY",
+        "calibration_notes": "Calibrated for high throughput"
+      }
+    },
+    "fallback": {
+      "provider": {
+        "value": "openai",
+        "status": "PRODUCTION_READY"
+      },
+      "model": {
+        "value": "gpt-4o-mini",
+        "status": "PRODUCTION_READY"
+      }
+    },
+    "limits": {
+      "max_input_tokens": {
+        "value": 16384,
+        "status": "PRODUCTION_READY",
+        "calibration_notes": "Input bounds to protect context margins"
+      },
+      "max_output_tokens": {
+        "value": 2048,
+        "status": "PRODUCTION_READY",
+        "calibration_notes": "Output bounds for structured reports"
+      },
+      "max_execution_cost_usd": {
+        "value": 0.02,
+        "status": "PRODUCTION_READY",
+        "calibration_notes": "Wallet limit per call"
+      },
+      "timeout_ms": {
+        "value": 15000,
+        "status": "PRODUCTION_READY",
+        "calibration_notes": "HTTP request timeout SLA"
+      },
+      "retries": {
+        "value": 3,
+        "status": "PRODUCTION_READY"
+      },
+      "cache_ttl_seconds": {
+        "value": 86400,
+        "status": "PRODUCTION_READY"
+      }
+    },
+    "context_requirements": {
+      "career_dna_components": {
+        "value": [
+          "skills",
+          "experience",
+          "education",
+          "projects",
+          "certifications"
+        ],
+        "status": "PRODUCTION_READY"
+      },
+      "job_dna_components": {
+        "value": [],
+        "status": "PRODUCTION_READY"
+      },
+      "shared_artifacts": {
+        "value": [],
+        "status": "PRODUCTION_READY"
+      }
+    },
+    "permissions": {
+      "minimum_subscription_tier": {
+        "value": "free",
+        "status": "PRODUCTION_READY"
+      },
+      "enterprise_override_allowed": true,
+      "concurrent_executions_max": {
+        "value": 10,
+        "status": "PRODUCTION_READY"
+      }
+    },
+    "cache_policy": {
+      "enabled": true,
+      "strategy": {
+        "value": "exact_hash",
+        "status": "PRODUCTION_READY"
+      }
+    },
+    "retry_policy": {
+      "max_retries": {
+        "value": 3,
+        "status": "PRODUCTION_READY"
+      },
+      "backoff_strategy": "exponential"
+    },
+    "grace_policy": {
+      "eligible_for_grace": false,
+      "overdraft_limit_usd": {
+        "value": 0.0,
+        "status": "PRODUCTION_READY"
+      },
+      "tolerance_percentage": {
+        "value": 0.0,
+        "status": "PRODUCTION_READY"
+      },
+      "enterprise_override": {
+        "value": false,
+        "status": "PRODUCTION_READY"
+      }
+    },
+    "recommendation_policy": {
+      "eligible_for_feature_packs": {
+        "value": true,
+        "status": "PRODUCTION_READY"
+      },
+      "upgrade_paths": {
+        "value": [
+          "pro",
+          "enterprise"
+        ],
+        "status": "PRODUCTION_READY"
+      }
+    }
+  }
+}

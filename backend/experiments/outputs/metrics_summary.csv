@@ -1,0 +1,35 @@
+metric,value,unit
+Total Workflows Executed,75,count
+Successful Workflows,65,count
+Failed Workflows,10,count
+Workflow Completion Rate,0.8667,ratio (0-1)
+Workflow Success Rate (%),86.67,%
+Failure Rate (%),13.33,%
+Average Execution Time,82.938,ms
+Median Execution Time,95.631,ms
+Min Execution Time,0.025,ms
+Max Execution Time,281.057,ms
+P95 Execution Time,235.046,ms
+Stdev Execution Time,78.823,ms
+Total Computation Time,6220.386,ms
+Average Decision Latency,6.850,ms
+Median Decision Latency,1.335,ms
+Min Decision Latency,0.001,ms
+Max Decision Latency,40.805,ms
+Total Retries,35,count
+Retry Rate,0.1333,ratio
+Retry Rate (%),13.33,%
+Avg Retries per Workflow,0.4667,retries
+Max Retries in Single Workflow,5,count
+Human Review Triggers,5,count
+Human Review Rate,0.0667,ratio
+Human Review Rate (%),6.67,%
+Total AI Requests,40,count
+Total Tokens Consumed,39460,tokens
+Avg Tokens per Workflow,526.13,tokens
+Avg Tokens per AI Request,986.50,tokens
+Max Tokens in Single Workflow,2280,tokens
+Total Agent Activations,175,count
+Avg Agents per Workflow,2.333,agents
+Max Agents in Single Workflow,6,count
+Computational Overhead (AI %),77.17,%

@@ -1,0 +1,19 @@
+Total occurrences found: 18
+docker-compose.yml:L5 -> POSTGRES_DB: talentbridge
+docker-compose.yml:L11 -> - talentbridge_postgres:/var/lib/postgresql/data
+docker-compose.yml:L13 -> test: ["CMD-SHELL", "pg_isready -U postgres -d talentbridge"]
+docker-compose.yml:L24 -> - talentbridge_redis:/data
+docker-compose.yml:L37 -> - DATABASE_URL=postgresql://postgres:password@postgres:5432/talentbridge
+docker-compose.yml:L58 -> - DATABASE_URL=postgresql://postgres:password@postgres:5432/talentbridge
+docker-compose.yml:L72 -> talentbridge_postgres:
+docker-compose.yml:L73 -> talentbridge_redis:
+backend\.env:L2 -> DATABASE_URL=postgresql://postgres:password@localhost:5432/talentbridge
+backend\.env.example:L2 -> DATABASE_URL=postgresql+asyncpg://username:password@localhost:5432/talentbridge
+backend\app\verify_recovery_system.py:L11 -> DATABASE_URL = "postgresql+asyncpg://postgres:password@localhost:5432/talentbridge"
+backend\maintenance\check_branches_db.py:L7 -> # DATABASE_URL is postgresql+asyncpg://postgres:password@localhost:5432/talentbridge
+backend\maintenance\check_branches_db.py:L9 -> DATABASE_URL = "postgresql+asyncpg://postgres:password@localhost:5432/talentbridge"
+backend\maintenance\debug_auth.py:L9 -> DATABASE_URL = "postgresql+asyncpg://postgres:password@localhost:5432/talentbridge"
+backend\maintenance\test_list_branches.py:L8 -> DATABASE_URL = "postgresql+asyncpg://postgres:password@localhost:5432/talentbridge"
+backend\maintenance\test_wallets.py:L8 -> DATABASE_URL = "postgresql+asyncpg://postgres:password@localhost:5432/talentbridge"
+scratch\create_admin.py:L14 -> DATABASE_URL = 'postgresql+asyncpg://postgres:password@localhost:5432/talentbridge'
+scratch\update_user.py:L7 -> conn = await asyncpg.connect('postgresql://postgres:password@localhost:5432/talentbridge')

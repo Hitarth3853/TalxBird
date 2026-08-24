@@ -1,0 +1,58 @@
+{
+  "_metadata": {
+    "version": "6.0.0",
+    "description": "Configurable placeholders for Optimization Scoring, Anomaly Detection, and AI Learning Engine Rules. Kept as placeholders until Phase 8 Production Calibration.",
+    "last_updated": "2026-07-18T19:06:27Z",
+    "status": "PRODUCTION_READY"
+  },
+  "efficiency_scoring": {
+    "token_efficiency_target_ratio": {
+      "value": 0.85,
+      "status": "PRODUCTION_READY"
+    },
+    "latency_target_ms": {
+      "value": 2500,
+      "status": "PRODUCTION_READY"
+    },
+    "cache_hit_ratio_target": {
+      "value": 0.25,
+      "status": "PRODUCTION_READY"
+    },
+    "max_acceptable_cost_usd_per_exec": {
+      "value": 0.015,
+      "status": "PRODUCTION_READY"
+    }
+  },
+  "anomaly_detection": {
+    "token_spike_threshold_percent": {
+      "value": 150.0,
+      "status": "PRODUCTION_READY"
+    },
+    "latency_spike_threshold_percent": {
+      "value": 200.0,
+      "status": "PRODUCTION_READY"
+    },
+    "failure_rate_alert_threshold": {
+      "value": 0.05,
+      "status": "PRODUCTION_READY"
+    }
+  },
+  "learning_engine": {
+    "aggregation_window_minutes": {
+      "value": 60,
+      "status": "PRODUCTION_READY"
+    },
+    "minimum_samples_for_recommendation": {
+      "value": 50,
+      "status": "PRODUCTION_READY"
+    },
+    "recommendation_confidence_threshold": {
+      "value": 0.9,
+      "status": "PRODUCTION_READY"
+    },
+    "auto_apply_optimizations": {
+      "value": false,
+      "status": "PRODUCTION_READY"
+    }
+  }
+}

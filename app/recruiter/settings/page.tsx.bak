@@ -1,0 +1,2429 @@
+"use client"
+
+import { useEffect, useState } from "react"
+import { useRouter, useSearchParams } from "next/navigation"
+import { useUser, RecruiterProfile } from "@/lib/user-context"
+import { DashboardHeader } from "@/components/dashboard-header"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { Switch } from "@/components/ui/switch"
+import { Textarea } from "@/components/ui/textarea"
+import { 
+  Building2, 
+  Bell, 
+  Shield, 
+  Mail,
+  Smartphone,
+  Trash2,
+  CheckCircle2,
+  AlertTriangle,
+  CreditCard,
+  Key,
+  Globe,
+  Plus,
+  Eye,
+  EyeOff,
+  Phone,
+  Briefcase,
+  Users,
+  Award,
+  ShieldCheck,
+  FileText,
+  User as UserIcon,
+  Sparkles,
+  MapPin,
+  Star,
+  MessageSquare,
+  Clock,
+  ExternalLink,
+  X,
+  ArrowRight,
+  BarChart3,
+  Cpu,
+  Layers,
+  HelpCircle,
+  UserCheck,
+  Calendar,
+  ArrowUpRight,
+  ArrowDownRight,
+  Check,
+  Settings,
+  Sliders,
+  Send,
+  UserX,
+  ChevronDown,
+  PlusCircle,
+  Download,
+  UserPlus,
+  Info,
+  Heart
+} from "lucide-react"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
+
+const INDUSTRIES = [
+  "Technology",
+  "Healthcare",
+  "Finance",
+  "Education",
+  "Manufacturing",
+  "Retail",
+  "Construction",
+  "Hospitality",
+  "Transportation",
+  "Real Estate",
+  "Media & Entertainment",
+  "Agriculture",
+  "Energy",
+  "Legal",
+  "Non-Profit",
+  "Government",
+  "Consulting",
+  "Marketing & Advertising",
+  "Telecommunications",
+  "Other"
+]
+
+const COMPANY_SIZES = [
+  "1-10 employees",
+  "11-50 employees",
+  "51-200 employees",
+  "201-500 employees",
+  "501-1000 employees",
+  "1001-5000 employees",
+  "5000+ employees"
+]
+
+const COMPANY_TYPES = [
+  "Startup",
+  "Enterprise",
+  "Agency",
+  "Non-Profit",
+  "Open Source",
+  "Freelance Team"
+]
+
+export default function RecruiterSettingsPage() {
+  const router = useRouter()
+  const searchParams = useSearchParams()
+  const { currentUser, token, updateProfile, refreshUser, logout } = useUser()
+  
+  // Navigation tabs state
+  const [activeTab, setActiveTab] = useState<string>("info")
+  const [showWorkspaceSwitcher, setShowWorkspaceSwitcher] = useState(false)
+
+  // Sponsored Ads Recruiter Setup State
+  const [recruiterAdsList, setRecruiterAdsList] = useState<any[]>([])
+  const [loadingRecruiterAds, setLoadingRecruiterAds] = useState(false)
+  const [creatingAdCampaign, setCreatingAdCampaign] = useState(false)
+  const [adSuccessMsg, setAdSuccessMsg] = useState<string | null>(null)
+  
+  const [newAdForm, setNewAdForm] = useState({
+    title: "",
+    company: (currentUser?.profile as any)?.company_name || (currentUser?.profile as any)?.company || "My Company",
+    description: "",
+    cta: "Learn More",
+    target_url: "",
+    image: (currentUser?.profile as any)?.logo || "https://img.logo.dev/google.com?token=pk_Y9QGv4XmS06z1bT5-A",
+    start_date: new Date().toISOString().split('T')[0],
+    end_date: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+    budget: 500
+  })
+
+  const fetchRecruiterAds = async () => {
+    if (!currentUser) return
+    setLoadingRecruiterAds(true)
+    try {
+      const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4001/api"
+      const res = await fetch(`${API_URL}/ads/recruiter/${currentUser.id}`)
+      if (res.ok) {
+        const data = await res.json()
+        setRecruiterAdsList(data || [])
+      }
+    } catch (err) {
+      console.error("Failed to load recruiter ads:", err)
+    } finally {
+      setLoadingRecruiterAds(false)
+    }
+  }
+
+  useEffect(() => {
+    if (activeTab === "ads" && currentUser) {
+      fetchRecruiterAds()
+    }
+  }, [activeTab, currentUser])
+
+  const handleLaunchAdCampaign = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!token) return
+    setCreatingAdCampaign(true)
+    setAdSuccessMsg(null)
+    try {
+      const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4001/api"
+      const res = await fetch(`${API_URL}/ads`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify(newAdForm)
+      })
+      if (res.ok) {
+        setAdSuccessMsg("Your sponsored advertisement campaign has been launched successfully!")
+        setNewAdForm({
+          title: "",
+          company: (currentUser?.profile as any)?.company_name || (currentUser?.profile as any)?.company || "My Company",
+          description: "",
+          cta: "Learn More",
+          target_url: "",
+          image: (currentUser?.profile as any)?.logo || "https://img.logo.dev/google.com?token=pk_Y9QGv4XmS06z1bT5-A",
+          start_date: new Date().toISOString().split('T')[0],
+          end_date: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+          budget: 500
+        })
+        fetchRecruiterAds()
+        setTimeout(() => setAdSuccessMsg(null), 5000)
+      } else {
+        const error = await res.text()
+        console.error("Failed to launch ad campaign:", error)
+      }
+    } catch (err) {
+      console.error("Failed to post ad campaign:", err)
+    } finally {
+      setCreatingAdCampaign(false)
+    }
+  }
+
+  // Live preview and AI Assistant states
+  const [openAiAssistant, setOpenAiAssistant] = useState(false)
+  const [assistantTab, setAssistantTab] = useState<string>("analyzer")
+  const [isEditingBranding, setIsEditingBranding] = useState(false)
+  const [selectedCandidate, setSelectedCandidate] = useState("Priya Sharma")
+  const [selectedJob, setSelectedJob] = useState("Senior React Developer")
+  const [analysisResult, setAnalysisResult] = useState<any>(null)
+  const [matchResult, setMatchResult] = useState<any>(null)
+  const [rankingResult, setRankingResult] = useState<any[] | null>(null)
+  const [parsedResumeResult, setParsedResumeResult] = useState<any>(null)
+  const [isAnalyzing, setIsAnalyzing] = useState(false)
+  const [isCalculating, setIsCalculating] = useState(false)
+  const [isRanking, setIsRanking] = useState(false)
+  const [isParsing, setIsParsing] = useState(false)
+  const [resumeText, setResumeText] = useState("")
+  const [showMoreAbout, setShowMoreAbout] = useState(false)
+
+  // Masking states
+  const [isEmailMasked, setIsEmailMasked] = useState(true)
+  const [isNameMasked, setIsNameMasked] = useState(false)
+
+  // Form edit states
+  const [isEditingAccount, setIsEditingAccount] = useState(false)
+  const [isEditingCompany, setIsEditingCompany] = useState(false)
+
+  // Account details form
+  const [accountName, setAccountName] = useState("")
+  const [accountEmail, setAccountEmail] = useState("")
+
+  // Company details form
+  const [companyData, setCompanyData] = useState<RecruiterProfile>({
+    companyName: "",
+    companySize: "",
+    industry: "",
+    location: "",
+    website: "",
+    about: "",
+    logo: "",
+    companyEmail: "",
+    companyPhone: "",
+    registrationNumber: "",
+    foundedYear: "",
+    linkedIn: "",
+    verified: false,
+    verificationStatus: "pending",
+    banner: "",
+    mission: "",
+    vision: "",
+    culture: "",
+    techStack: "",
+    hiringPhilosophy: "",
+    workEnvironment: "",
+    benefits: "",
+    growthOpportunities: "",
+    establishedYear: ""
+  })
+
+  // Standalone Company creation form state (if no companyId is set)
+  const [createCompanyData, setCreateCompanyData] = useState({
+    name: "",
+    website: "",
+    logo: "",
+    description: "",
+    industry: "Technology",
+    location: "",
+    company_type: "Startup",
+    team_size: "1-10 employees",
+    founders: ""
+  })
+
+  // API states
+  const [company, setCompany] = useState<any>(null)
+  const [isLoadingCompany, setIsLoadingCompany] = useState(false)
+  const [isSaving, setIsSaving] = useState(false)
+  const [savedMessage, setSavedMessage] = useState("")
+  const [errorMsg, setErrorMsg] = useState("")
+
+  // Security settings form
+  const [currentPassword, setCurrentPassword] = useState("")
+  const [newPassword, setNewPassword] = useState("")
+  const [confirmPassword, setConfirmPassword] = useState("")
+  const [securityStatus, setSecurityStatus] = useState<{ success: boolean; message: string } | null>(null)
+  const [savingSecurity, setSavingSecurity] = useState(false)
+
+  // Notification toggles
+  const [emailNotifications, setEmailNotifications] = useState(true)
+  const [pushNotifications, setPushNotifications] = useState(true)
+  const [newApplications, setNewApplications] = useState(true)
+  const [applicationUpdates, setApplicationUpdates] = useState(true)
+  const [marketingEmails, setMarketingEmails] = useState(false)
+
+  // Danger zone
+  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false)
+
+  // Teams & Members state
+  const [teamMembers, setTeamMembers] = useState([
+    { id: "1", name: "Sarah Jenkins", email: "sarah.j@company.com", role: "Owner", status: "Active" },
+    { id: "2", name: "Mike Ross", email: "mike.r@company.com", role: "Recruiter", status: "Active" },
+    { id: "3", name: "Rachel Zane", email: "rachel.z@company.com", role: "Hiring Manager", status: "Pending Invite" }
+  ])
+  const [inviteEmail, setInviteEmail] = useState("")
+  const [inviteRole, setInviteRole] = useState("Recruiter")
+
+  // Tax Info state
+  const [taxClassification, setTaxClassification] = useState("C-Corporation")
+  const [taxLegalName, setTaxLegalName] = useState("TalxBird Corporate Corp")
+  const [taxId, setTaxId] = useState("88-9876543")
+  const [isTaxIdMasked, setIsTaxIdMasked] = useState(true)
+  const [taxAddress, setTaxAddress] = useState("500 Innovation Way, Suite 100, San Francisco, CA 94107")
+
+  // Connected Services state
+  const [connectedServices, setConnectedServices] = useState({
+    google: true,
+    slack: true,
+    linkedin: false,
+    zoom: true
+  })
+  const [connectingService, setConnectingService] = useState<string | null>(null)
+
+  const handleInviteMember = (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!inviteEmail) return
+    const newMember = {
+      id: Date.now().toString(),
+      name: inviteEmail.split("@")[0].toUpperCase(),
+      email: inviteEmail,
+      role: inviteRole,
+      status: "Pending Invite"
+    }
+    setTeamMembers([...teamMembers, newMember])
+    setInviteEmail("")
+    setSavedMessage(`Invitation sent to ${inviteEmail}!`)
+    setTimeout(() => setSavedMessage(""), 3000)
+  }
+
+  const handleRevokeMember = (id: string) => {
+    setTeamMembers(teamMembers.filter(m => m.id !== id))
+    setSavedMessage("Team member access revoked.")
+    setTimeout(() => setSavedMessage(""), 3000)
+  }
+
+  const handleSaveTaxInfo = () => {
+    setSavedMessage("Corporate tax information updated.")
+    setTimeout(() => setSavedMessage(""), 3000)
+  }
+
+  const handleToggleService = (serviceId: keyof typeof connectedServices) => {
+    setConnectingService(serviceId)
+    setTimeout(() => {
+      setConnectedServices(prev => ({
+        ...prev,
+        [serviceId]: !prev[serviceId]
+      }))
+      setConnectingService(null)
+      setSavedMessage(`${serviceId.charAt(0).toUpperCase() + serviceId.slice(1)} integration updated successfully!`)
+      setTimeout(() => setSavedMessage(""), 3000)
+    }, 800)
+  }
+
+  const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4001/api"
+
+  // Fetch company details if user has companyId
+  const loadCompanyDetails = async () => {
+    if (!currentUser?.companyId || !token) return
+    setIsLoadingCompany(true)
+    setErrorMsg("")
+    try {
+      const res = await fetch(`${API_URL}/companies/${currentUser.companyId}`, {
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
+      })
+      if (res.ok) {
+        const data = await res.json()
+        setCompany(data)
+        setCompanyData({
+          companyName: data.name || "",
+          companySize: data.team_size || "",
+          industry: data.industry || "",
+          location: data.location || "",
+          website: data.website || "",
+          about: data.description || "",
+          logo: data.logo || "",
+          companyEmail: data.email || currentUser.email,
+          companyPhone: (currentUser.profile as RecruiterProfile)?.companyPhone || "",
+          registrationNumber: (currentUser.profile as RecruiterProfile)?.registrationNumber || "",
+          foundedYear: (currentUser.profile as RecruiterProfile)?.foundedYear || "2020",
+          linkedIn: (currentUser.profile as RecruiterProfile)?.linkedIn || "",
+          verified: data.verification_status !== "COMMUNITY",
+          verificationStatus: data.verification_status.toLowerCase() as any,
+          banner: data.banner || "",
+          mission: data.mission || "",
+          vision: data.vision || "",
+          culture: data.culture || "",
+          techStack: data.tech_stack || "",
+          hiringPhilosophy: data.hiring_philosophy || "",
+          workEnvironment: data.work_environment || "",
+          benefits: data.benefits || "",
+          growthOpportunities: data.growth_opportunities || "",
+          establishedYear: data.established_year ? String(data.established_year) : "",
+          showSymbolPublicly: data.show_symbol_publicly !== undefined ? data.show_symbol_publicly : true
+        })
+      } else {
+        const err = await res.json().catch(() => null)
+        setErrorMsg(err?.detail || "Failed to load company profile details")
+      }
+    } catch (err) {
+      setErrorMsg("Network error occurred loading company details.")
+    } finally {
+      setIsLoadingCompany(false)
+    }
+  }
+
+  useEffect(() => {
+    const tabParam = searchParams.get("tab")
+    if (tabParam && ["info", "branding", "teams", "analytics", "jobs", "applicants", "interviews", "hires", "billing", "documents", "integrations", "notifications", "security", "tax", "services", "danger"].includes(tabParam)) {
+      setActiveTab(tabParam)
+    }
+  }, [searchParams])
+
+  useEffect(() => {
+    if (!currentUser) {
+      router.push("/login")
+    } else if (currentUser.role === "admin") {
+      router.push("/admin")
+    } else if (currentUser.role !== "recruiter") {
+      router.push("/applicant")
+    } else {
+      setAccountName(currentUser.name)
+      setAccountEmail(currentUser.email)
+      loadCompanyDetails()
+    }
+  }, [currentUser, router])
+
+  if (!currentUser || currentUser.role !== "recruiter") {
+    return null
+  }
+
+  const maskEmail = (email: string) => {
+    if (!email) return ""
+    const [username, domain] = email.split("@")
+    if (!username || !domain) return email
+    return `${username[0]}${"*".repeat(10)}@${domain}`
+  }
+
+  const maskName = (name: string) => {
+    if (!name) return ""
+    const parts = name.split(" ")
+    return parts.map(p => p[0] + "*".repeat(Math.max(1, p.length - 1))).join(" ")
+  }
+
+  const handleSaveAccountInfo = async () => {
+    setIsSaving(true)
+    try {
+      await updateProfile({
+        ...companyData
+      })
+      currentUser.name = accountName
+      setSavedMessage("Account details updated successfully!")
+      setIsEditingAccount(false)
+      setTimeout(() => setSavedMessage(""), 3000)
+    } catch (err: any) {
+      setErrorMsg(err?.message || "Failed to update profile details.")
+    } finally {
+      setIsSaving(false)
+    }
+  }
+
+  const handleSaveCompanyInfo = async () => {
+    setIsSaving(true)
+    setErrorMsg("")
+    try {
+      await updateProfile(companyData)
+      setSavedMessage("Company profile details updated successfully!")
+      setIsEditingCompany(false)
+      setTimeout(() => setSavedMessage(""), 3000)
+      await loadCompanyDetails()
+    } catch (err: any) {
+      setErrorMsg(err?.message || "Failed to save company details.")
+    } finally {
+      setIsSaving(false)
+    }
+  }
+
+  const handleCreateCompany = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setIsSaving(true)
+    setErrorMsg("")
+    try {
+      const res = await fetch(`${API_URL}/companies`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify(createCompanyData)
+      })
+
+      if (res.ok) {
+        setSavedMessage("Company profile created successfully!")
+        setTimeout(() => setSavedMessage(""), 3000)
+        await refreshUser()
+      } else {
+        const err = await res.json().catch(() => null)
+        setErrorMsg(err?.detail || "Failed to create company profile.")
+      }
+    } catch (err) {
+      setErrorMsg("Network error during company registration.")
+    } finally {
+      setIsSaving(false)
+    }
+  }
+
+  const handlePasswordChange = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (newPassword !== confirmPassword) {
+      setSecurityStatus({ success: false, message: "New passwords do not match" })
+      return
+    }
+    setSavingSecurity(true)
+    setSecurityStatus(null)
+
+    try {
+      const response = await fetch(`${API_URL}/auth/reset-password`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          token: token,
+          new_password: newPassword
+        })
+      })
+
+      if (response.ok) {
+        setSecurityStatus({ success: true, message: "Password updated successfully!" })
+        setCurrentPassword("")
+        setNewPassword("")
+        setConfirmPassword("")
+      } else {
+        const err = await response.json().catch(() => null)
+        setSecurityStatus({ success: false, message: err?.detail || "Failed to update password" })
+      }
+    } catch (err) {
+      setSecurityStatus({ success: false, message: "An error occurred. Please try again." })
+    } finally {
+      setSavingSecurity(false)
+    }
+  }
+
+  const handleSaveNotifications = () => {
+    setSavedMessage("Notification settings updated!")
+    setTimeout(() => setSavedMessage(""), 3000)
+  }
+
+  const handleDeleteAccount = async () => {
+    try {
+      const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4001/api"
+      await fetch(`${API_URL}/auth/profile`, {
+        method: "DELETE",
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
+      })
+    } catch (err) {
+      console.error("Failed to delete account on backend:", err)
+    }
+    logout()
+    router.push("/")
+  }
+
+  // Interactive AI Recruiter Assistant handlers
+  const handleAnalyzeCandidate = () => {
+    setIsAnalyzing(true)
+    setAnalysisResult(null)
+    setTimeout(() => {
+      setIsAnalyzing(false)
+      if (selectedCandidate === "Priya Sharma") {
+        setAnalysisResult({
+          name: "Priya Sharma",
+          score: 96,
+          strengths: "Deep React/Next.js experience (4+ years), solid portfolio in SaaS dashboards, excellent collaborative skills, open-source contributor.",
+          gaps: "Has limited exposure to large-scale data engineering tools or Kubernetes deployment models.",
+          recommendation: "Strong Hire. Highly recommended for React frontend roles. Moves fast and aligns perfectly with modern SaaS tech stacks."
+        })
+      } else if (selectedCandidate === "Damon Salvator") {
+        setAnalysisResult({
+          name: "Damon Salvator",
+          score: 88,
+          strengths: "5+ years backend software architecture, robust experience in Node.js/FastAPI, PostgreSQL database optimization, microservices.",
+          gaps: "Minimal experience with modern UI/UX design libraries or responsive CSS layout systems.",
+          recommendation: "Hire. Excellent addition to core systems backend development. Technically very sound."
+        })
+      } else if (selectedCandidate === "Alex Smith") {
+        setAnalysisResult({
+          name: "Alex Smith",
+          score: 74,
+          strengths: "3+ years HR management, strong team building capability, excellent interpersonal skills, interview coordination experience.",
+          gaps: "Lacks core technical coding skills required for developer match classifications.",
+          recommendation: "Consider. Great fit for HR, Recruiting Lead, or Talent Coordinator roles. Unsuitable for pure engineering positions."
+        })
+      } else {
+        setAnalysisResult({
+          name: "Sarah Johnson",
+          score: 48,
+          strengths: "Enthusiastic job seeker, completed web development bootcamp, basic understanding of HTML/CSS/JS.",
+          gaps: "Lacks production software deployment experience, limited portfolio, needs active technical mentoring.",
+          recommendation: "Hold / Intern. Suitable for junior internship or entry-level training tracks under senior guidance."
+        })
+      }
+    }, 1000)
+  }
+
+  const handleCalculateMatch = () => {
+    setIsCalculating(true)
+    setMatchResult(null)
+    setTimeout(() => {
+      setIsCalculating(false)
+      let score = 75
+      let skills = 70
+      let exp = 80
+      let culture = 85
+
+      if (selectedJob === "Senior React Developer") {
+        if (selectedCandidate === "Priya Sharma") { score = 96; skills = 98; exp = 92; culture = 98; }
+        else if (selectedCandidate === "Damon Salvator") { score = 68; skills = 50; exp = 85; culture = 75; }
+        else if (selectedCandidate === "Alex Smith") { score = 30; skills = 10; exp = 20; culture = 90; }
+        else { score = 55; skills = 60; exp = 40; culture = 75; }
+      } else if (selectedJob === "Backend Node.js Developer") {
+        if (selectedCandidate === "Priya Sharma") { score = 84; skills = 80; exp = 85; culture = 90; }
+        else if (selectedCandidate === "Damon Salvator") { score = 95; skills = 98; exp = 95; culture = 90; }
+        else if (selectedCandidate === "Alex Smith") { score = 25; skills = 10; exp = 15; culture = 90; }
+        else { score = 40; skills = 45; exp = 30; culture = 65; }
+      } else {
+        if (selectedCandidate === "Priya Sharma") { score = 88; skills = 90; exp = 80; culture = 95; }
+        else if (selectedCandidate === "Damon Salvator") { score = 55; skills = 40; exp = 65; culture = 70; }
+        else if (selectedCandidate === "Alex Smith") { score = 45; skills = 20; exp = 35; culture = 95; }
+        else { score = 68; skills = 70; exp = 55; culture = 80; }
+      }
+
+      setMatchResult({ score, skills, exp, culture })
+    }, 1000)
+  }
+
+  const handleRankCandidates = () => {
+    setIsRanking(true)
+    setRankingResult(null)
+    setTimeout(() => {
+      setIsRanking(false)
+      let list = []
+      if (selectedJob === "Senior React Developer") {
+        list = [
+          { name: "Priya Sharma", score: 96, fit: "Excellent" },
+          { name: "Sarah Johnson", score: 55, fit: "Moderate" },
+          { name: "Damon Salvator", score: 50, fit: "Low" },
+          { name: "Alex Smith", score: 30, fit: "Poor" }
+        ]
+      } else if (selectedJob === "Backend Node.js Developer") {
+        list = [
+          { name: "Damon Salvator", score: 95, fit: "Excellent" },
+          { name: "Priya Sharma", score: 84, fit: "Strong" },
+          { name: "Sarah Johnson", score: 40, fit: "Low" },
+          { name: "Alex Smith", score: 25, fit: "Poor" }
+        ]
+      } else {
+        list = [
+          { name: "Priya Sharma", score: 88, fit: "Strong" },
+          { name: "Sarah Johnson", score: 68, fit: "Moderate" },
+          { name: "Damon Salvator", score: 55, fit: "Low" },
+          { name: "Alex Smith", score: 45, fit: "Poor" }
+        ]
+      }
+      setRankingResult(list)
+    }, 1000)
+  }
+
+  const handleParseResume = () => {
+    if (!resumeText.trim()) return
+    setIsParsing(true)
+    setParsedResumeResult(null)
+    setTimeout(() => {
+      setIsParsing(false)
+      setParsedResumeResult({
+        name: "Arjun Patel",
+        email: "arjun.p@example.com",
+        phone: "+91 98765 43210",
+        skills: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Figma", "REST APIs"],
+        experience: "Senior Frontend Engineer at TechCorp (2022 - Present). Built responsive React platforms.",
+        education: "B.Tech in Computer Science & Engineering, Surat University (2021)"
+      })
+    }, 1200)
+  }
+
+  const navigationTabs = [
+    { id: "info", label: "My Info", icon: UserIcon },
+    { id: "ads", label: "Sponsored Ads", icon: Sparkles },
+    { id: "teams", label: "Team Members", icon: Users },
+    { id: "hires", label: "Hires", icon: Award },
+    { id: "billing", label: "Billing & Payments", icon: CreditCard },
+    { id: "pricing", label: "Upgrade Plan (Pricing)", icon: ExternalLink, href: "/pricing" },
+    { id: "documents", label: "Documents", icon: FileText },
+    { id: "integrations", label: "Integrations", icon: Cpu },
+    { id: "notifications", label: "Notification Settings", icon: Bell },
+    { id: "security", label: "Password & Security", icon: Shield },
+    { id: "tax", label: "Tax Information", icon: FileText },
+    { id: "services", label: "Connected Services", icon: Globe },
+    { id: "danger", label: "Danger Zone", icon: AlertTriangle },
+  ]
+
+  return (
+    <div className="min-h-screen bg-background">
+      <DashboardHeader type="recruiter" />
+
+      <main className="container mx-auto px-4 py-8 max-w-7xl">
+        <div className="mb-8">
+          <h1 className="text-3xl font-extrabold tracking-tight bg-gradient-to-r from-primary to-blue-600 bg-clip-text text-transparent">Settings</h1>
+          <p className="text-muted-foreground mt-1">Manage your recruiter profile details and company environment.</p>
+        </div>
+
+        {errorMsg && (
+          <div className="mb-6 p-4 rounded-xl border border-destructive/20 bg-destructive/10 text-destructive flex items-center gap-3">
+            <AlertTriangle className="w-5 h-5 flex-shrink-0" />
+            <p className="text-sm font-medium">{errorMsg}</p>
+          </div>
+        )}
+
+        {savedMessage && (
+          <div className="mb-6 p-4 rounded-xl border border-success/20 bg-success/10 text-success flex items-center gap-3">
+            <CheckCircle2 className="w-5 h-5 flex-shrink-0" />
+            <p className="text-sm font-medium">{savedMessage}</p>
+          </div>
+        )}
+
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+          {/* Left Column Sidebar */}
+          <div className="md:col-span-1 space-y-1">
+            {navigationTabs.map((tab) => {
+              const Icon = tab.icon
+              const isActive = activeTab === tab.id
+              return (
+                <button
+                  key={tab.id}
+                  onClick={() => {
+                    if (tab.href) {
+                      router.push(tab.href)
+                      return
+                    }
+                    setActiveTab(tab.id)
+                    setShowDeleteConfirm(false)
+                  }}
+                  className={`w-full flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl transition-all duration-200 text-left cursor-pointer ${
+                    isActive 
+                      ? "bg-primary text-primary-foreground shadow-md shadow-primary/10" 
+                      : "text-muted-foreground hover:bg-secondary hover:text-foreground"
+                  }`}
+                >
+                  <Icon className="w-4 h-4" />
+                  <span>{tab.label}</span>
+                  {tab.href && <ExternalLink className="w-3.5 h-3.5 ml-auto opacity-50" />}
+                  {isActive && <div className="ml-auto w-1.5 h-4 bg-primary-foreground rounded-full" />}
+                </button>
+              )
+            })}
+
+            {/* AI Assistant Sidebar Card */}
+            <div className="p-4 bg-emerald-500/[0.04] dark:bg-emerald-500/[0.02] border border-emerald-500/20 rounded-2xl space-y-3 mt-8">
+              <div className="flex items-center gap-2">
+                <div className="w-6 h-6 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+                  <Sparkles className="w-3.5 h-3.5" />
+                </div>
+                <span className="text-xs text-primary font-bold uppercase tracking-wider block">AI Assistant</span>
+              </div>
+              <p className="text-[11px] text-muted-foreground leading-relaxed">
+                Get AI insights to analyze candidates, calculate match strengths, and parse resumes instantly.
+              </p>
+              <Button 
+                onClick={() => setOpenAiAssistant(true)} 
+                variant="outline" 
+                className="w-full border-primary/20 hover:bg-primary/5 text-primary font-bold text-xs h-9 cursor-pointer"
+              >
+                Open Assistant
+              </Button>
+            </div>
+
+            {/* Company Switcher */}
+            <div className="relative mt-4 pt-4 border-t border-border/60">
+              <button
+                onClick={() => setShowWorkspaceSwitcher(!showWorkspaceSwitcher)}
+                className="w-full flex items-center justify-between p-3 rounded-2xl border border-border/80 bg-card hover:bg-secondary/40 hover:border-emerald-500/30 transition-all duration-200 shadow-sm cursor-pointer"
+              >
+                <div className="flex items-center gap-2.5">
+                  {companyData.logo ? (
+                    <img src={companyData.logo} alt="Company Logo" className="w-8 h-8 rounded-lg object-cover bg-background border border-border p-0.5" />
+                  ) : (
+                    <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center font-black text-sm text-emerald-600 select-none">
+                      {companyData.companyName ? companyData.companyName.charAt(0).toUpperCase() : "T"}
+                    </div>
+                  )}
+                  <div className="text-left">
+                    <p className="text-xs font-extrabold text-foreground truncate max-w-[120px]">{companyData.companyName || "TalxBird"}</p>
+                    <p className="text-[10px] text-muted-foreground font-semibold">Active Workspace</p>
+                  </div>
+                </div>
+                <ChevronDown className={`w-4 h-4 text-muted-foreground transition-transform duration-200 ${showWorkspaceSwitcher ? 'rotate-180' : ''}`} />
+              </button>
+
+              {showWorkspaceSwitcher && (
+                <div className="absolute bottom-full left-0 w-full mb-2 bg-card border border-border rounded-2xl shadow-xl p-2 z-30 animate-in fade-in slide-in-from-bottom-2 duration-200 space-y-1">
+                  <p className="text-[9px] font-bold text-muted-foreground uppercase px-2 py-1 tracking-wider">Switch Workspace</p>
+                  <button className="w-full flex items-center gap-2 p-2 rounded-xl bg-emerald-500/[0.04] border border-emerald-500/20 text-left text-xs font-bold text-emerald-600 cursor-pointer">
+                    <div className="w-5 h-5 rounded bg-emerald-500/10 flex items-center justify-center font-bold text-[10px]">T</div>
+                    <span className="truncate">{companyData.companyName || "TalxBird"}</span>
+                    <Check className="w-3.5 h-3.5 ml-auto text-emerald-500" />
+                  </button>
+                  <button className="w-full flex items-center gap-2 p-2 rounded-xl hover:bg-secondary/60 text-left text-xs font-semibold text-muted-foreground hover:text-foreground cursor-pointer">
+                    <div className="w-5 h-5 rounded bg-secondary flex items-center justify-center font-bold text-[10px]">G</div>
+                    <span className="truncate">Google Recruiting</span>
+                  </button>
+                  <button className="w-full flex items-center gap-2 p-2 rounded-xl hover:bg-secondary/60 text-left text-xs font-semibold text-muted-foreground hover:text-foreground cursor-pointer">
+                    <div className="w-5 h-5 rounded bg-secondary flex items-center justify-center font-bold text-[10px]">S</div>
+                    <span className="truncate">Stripe Payments</span>
+                  </button>
+                  <div className="border-t border-border/60 my-1 pt-1">
+                    <button onClick={() => { setActiveTab("info"); setShowWorkspaceSwitcher(false); }} className="w-full flex items-center gap-2 p-2 rounded-xl hover:bg-secondary/60 text-left text-xs font-bold text-primary cursor-pointer">
+                      <PlusCircle className="w-4 h-4 text-primary" />
+                      <span>Create Workspace</span>
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Right Column: Content Area */}
+          <div className="md:col-span-3 space-y-6">
+
+            {/* SPONSORED ADS TAB */}
+            {activeTab === "ads" && (
+              <div className="space-y-6 animate-in fade-in duration-200">
+                <Card className="border-slate-200 shadow-sm rounded-3xl overflow-hidden">
+                  <CardHeader className="bg-white border-b border-slate-100 p-6 md:p-8">
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-2xl bg-emerald-50 flex items-center justify-center text-emerald-655 shadow-sm">
+                        <Sparkles className="w-5 h-5" />
+                      </div>
+                      <div>
+                        <CardTitle className="text-xl font-bold text-slate-900">Sponsored Advertisements</CardTitle>
+                        <CardDescription className="text-slate-500 text-xs mt-1">
+                          Advertise your workspace or openings to matching candidates directly on their dashboard feed.
+                        </CardDescription>
+                      </div>
+                    </div>
+                  </CardHeader>
+                  <CardContent className="p-6 md:p-8 space-y-8">
+                    
+                    {/* Launch Form */}
+                    <form onSubmit={handleLaunchAdCampaign} className="space-y-6 bg-slate-50/55 p-6 rounded-3xl border border-slate-100">
+                      <h3 className="font-extrabold text-sm text-slate-800 uppercase tracking-widest flex items-center gap-2">
+                        <Plus className="w-4 h-4 text-emerald-600" />
+                        Create New Ad Campaign
+                      </h3>
+
+                      {adSuccessMsg && (
+                        <div className="p-4 bg-emerald-50 border border-emerald-150 text-emerald-700 text-xs font-bold rounded-2xl animate-in fade-in">
+                          {adSuccessMsg}
+                        </div>
+                      )}
+
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div className="space-y-2">
+                          <Label className="text-xs font-bold text-slate-550">Ad Title / Hook</Label>
+                          <Input 
+                            required 
+                            placeholder="e.g. Join the Stripe AI Platform Team" 
+                            value={newAdForm.title}
+                            onChange={(e) => setNewAdForm(prev => ({ ...prev, title: e.target.value }))}
+                            className="bg-white border-slate-200 focus:border-emerald-500 rounded-xl text-xs"
+                          />
+                        </div>
+
+                        <div className="space-y-2">
+                          <Label className="text-xs font-bold text-slate-550">Company Name</Label>
+                          <Input 
+                            required 
+                            placeholder="e.g. Stripe" 
+                            value={newAdForm.company}
+                            onChange={(e) => setNewAdForm(prev => ({ ...prev, company: e.target.value }))}
+                            className="bg-white border-slate-200 focus:border-emerald-500 rounded-xl text-xs"
+                          />
+                        </div>
+
+                        <div className="space-y-2 md:col-span-2">
+                          <Label className="text-xs font-bold text-slate-550">Ad Description / Body Copy</Label>
+                          <Textarea 
+                            required 
+                            rows={3}
+                            placeholder="Describe your workspace, work culture, or core hiring parameters in 2-3 lines..." 
+                            value={newAdForm.description}
+                            onChange={(e) => setNewAdForm(prev => ({ ...prev, description: e.target.value }))}
+                            className="bg-white border-slate-200 focus:border-emerald-500 rounded-xl text-xs leading-relaxed"
+                          />
+                        </div>
+
+                        <div className="space-y-2">
+                          <Label className="text-xs font-bold text-slate-550">Call to Action Label</Label>
+                          <Input 
+                            required 
+                            placeholder="e.g. Learn More, Apply Now" 
+                            value={newAdForm.cta}
+                            onChange={(e) => setNewAdForm(prev => ({ ...prev, cta: e.target.value }))}
+                            className="bg-white border-slate-200 focus:border-emerald-500 rounded-xl text-xs"
+                          />
+                        </div>
+
+                        <div className="space-y-2">
+                          <Label className="text-xs font-bold text-slate-550">Target Destination URL</Label>
+                          <Input 
+                            required 
+                            type="url"
+                            placeholder="https://company.com/careers" 
+                            value={newAdForm.target_url}
+                            onChange={(e) => setNewAdForm(prev => ({ ...prev, target_url: e.target.value }))}
+                            className="bg-white border-slate-200 focus:border-emerald-500 rounded-xl text-xs"
+                          />
+                        </div>
+
+                        <div className="space-y-2">
+                          <Label className="text-xs font-bold text-slate-550">Logo / Banner URL</Label>
+                          <Input 
+                            required 
+                            placeholder="https://logo.com/banner.png" 
+                            value={newAdForm.image}
+                            onChange={(e) => setNewAdForm(prev => ({ ...prev, image: e.target.value }))}
+                            className="bg-white border-slate-200 focus:border-emerald-500 rounded-xl text-xs"
+                          />
+                        </div>
+
+                        <div className="space-y-2">
+                          <Label className="text-xs font-bold text-slate-550">Total Budget ($)</Label>
+                          <Input 
+                            required 
+                            type="number"
+                            min="100"
+                            placeholder="500" 
+                            value={newAdForm.budget}
+                            onChange={(e) => setNewAdForm(prev => ({ ...prev, budget: Number(e.target.value) }))}
+                            className="bg-white border-slate-200 focus:border-emerald-500 rounded-xl text-xs"
+                          />
+                        </div>
+
+                        <div className="space-y-2">
+                          <Label className="text-xs font-bold text-slate-550">Campaign Start Date</Label>
+                          <Input 
+                            required 
+                            type="date"
+                            value={newAdForm.start_date}
+                            onChange={(e) => setNewAdForm(prev => ({ ...prev, start_date: e.target.value }))}
+                            className="bg-white border-slate-200 focus:border-emerald-500 rounded-xl text-xs"
+                          />
+                        </div>
+
+                        <div className="space-y-2">
+                          <Label className="text-xs font-bold text-slate-550">Campaign End Date</Label>
+                          <Input 
+                            required 
+                            type="date"
+                            value={newAdForm.end_date}
+                            onChange={(e) => setNewAdForm(prev => ({ ...prev, end_date: e.target.value }))}
+                            className="bg-white border-slate-200 focus:border-emerald-500 rounded-xl text-xs"
+                          />
+                        </div>
+                      </div>
+
+                      <Button 
+                        type="submit" 
+                        disabled={creatingAdCampaign}
+                        className="bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-extrabold px-6 py-2 shadow-md shadow-emerald-600/10 cursor-pointer border-none"
+                      >
+                        {creatingAdCampaign ? "Launching Campaign..." : "Launch Ad Campaign"}
+                      </Button>
+                    </form>
+
+                    {/* Active Campaigns List */}
+                    <div className="space-y-4">
+                      <h3 className="font-extrabold text-sm text-slate-800 uppercase tracking-widest">
+                        Your Active Ad Campaigns
+                      </h3>
+
+                      {loadingRecruiterAds ? (
+                        <div className="py-8 text-center text-xs text-slate-450 font-medium">
+                          Loading active campaigns...
+                        </div>
+                      ) : recruiterAdsList.length === 0 ? (
+                        <div className="border border-dashed border-slate-200 rounded-3xl p-8 text-center space-y-2">
+                          <p className="text-xs text-slate-500 font-bold">No active campaigns found.</p>
+                          <p className="text-[10px] text-slate-400">Launch a new campaign above to sponsor your company profile!</p>
+                        </div>
+                      ) : (
+                        <div className="grid grid-cols-1 gap-4">
+                          {recruiterAdsList.map((ad) => (
+                            <div key={ad.id} className="p-5 border border-slate-200 rounded-3xl bg-white flex flex-col md:flex-row md:items-center justify-between gap-4 hover:border-slate-300 transition shadow-sm">
+                              <div className="flex items-start gap-4 min-w-0">
+                                <div className="w-12 h-12 rounded-xl bg-slate-50 border border-slate-100 p-2 flex items-center justify-center shrink-0">
+                                  <img src={ad.image} alt={ad.company} className="max-w-full max-h-full object-contain" />
+                                </div>
+                                <div className="space-y-1 min-w-0">
+                                  <h4 className="font-bold text-sm text-slate-900 leading-snug truncate">{ad.title}</h4>
+                                  <p className="text-xs text-slate-500 font-medium">{ad.company}</p>
+                                  <div className="flex flex-wrap gap-x-3 gap-y-1 pt-1 text-[10px] text-slate-450 font-semibold">
+                                    <span>Timeline: {ad.start_date} to {ad.end_date}</span>
+                                    <span>•</span>
+                                    <span>Budget: ${ad.budget}</span>
+                                  </div>
+                                </div>
+                              </div>
+                              <span className="self-start md:self-auto text-[10px] px-3 py-1 bg-emerald-50 text-emerald-700 font-bold rounded-full border border-emerald-100">
+                                Active Campaign
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+
+                  </CardContent>
+                </Card>
+              </div>
+            )}
+
+
+
+
+
+            {/* HIRES TAB */}
+            {activeTab === "hires" && (
+              <div className="space-y-6 animate-in fade-in duration-200">
+                <div>
+                  <h2 className="text-2xl font-bold text-foreground">Historic Placements</h2>
+                  <p className="text-sm text-muted-foreground mt-0.5">Roster database of successfully onboarded developers.</p>
+                </div>
+
+                <Card className="bg-white border border-border shadow-sm rounded-2xl overflow-hidden">
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-sm text-left">
+                      <thead className="bg-secondary/40 text-muted-foreground uppercase text-[10px] font-bold tracking-wider border-b border-border">
+                        <tr>
+                          <th className="px-6 py-4">Developer</th>
+                          <th className="px-6 py-4">Job Title</th>
+                          <th className="px-6 py-4">Start Date</th>
+                          <th className="px-6 py-4">Onboarding Status</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-border">
+                        <tr className="hover:bg-secondary/10">
+                          <td className="px-6 py-4 font-bold text-foreground">Aditi Verma</td>
+                          <td className="px-6 py-4">Senior React Developer</td>
+                          <td className="px-6 py-4 text-muted-foreground">June 10, 2026</td>
+                          <td className="px-6 py-4">
+                            <span className="inline-flex px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-emerald-50 border border-emerald-200 text-emerald-600">Active</span>
+                          </td>
+                        </tr>
+                        <tr className="hover:bg-secondary/10">
+                          <td className="px-6 py-4 font-bold text-foreground">Rajesh Patel</td>
+                          <td className="px-6 py-4">Backend Node.js Lead</td>
+                          <td className="px-6 py-4 text-muted-foreground">June 08, 2026</td>
+                          <td className="px-6 py-4">
+                            <span className="inline-flex px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-blue-50 border border-blue-200 text-blue-600">Onboarding</span>
+                          </td>
+                        </tr>
+                        <tr className="hover:bg-secondary/10">
+                          <td className="px-6 py-4 font-bold text-foreground">Sarah Jenkins</td>
+                          <td className="px-6 py-4">Product Manager</td>
+                          <td className="px-6 py-4 text-muted-foreground">June 01, 2026</td>
+                          <td className="px-6 py-4">
+                            <span className="inline-flex px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-emerald-50 border border-emerald-200 text-emerald-600">Active</span>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </Card>
+              </div>
+            )}
+
+            {/* DOCUMENTS TAB */}
+            {activeTab === "documents" && (
+              <div className="space-y-6 animate-in fade-in duration-200">
+                <div>
+                  <h2 className="text-2xl font-bold text-foreground">Workspace Documents</h2>
+                  <p className="text-sm text-muted-foreground mt-0.5">Offer letters, NDAs, and corporate workspace policy templates.</p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <Card className="bg-white border border-border shadow-sm rounded-xl p-4 flex items-center justify-between gap-4 hover:border-emerald-500/20 transition-all">
+                    <div className="flex items-center gap-3">
+                      <div className="p-2.5 rounded bg-secondary text-foreground">
+                        <FileText className="w-5 h-5 text-emerald-600" />
+                      </div>
+                      <div>
+                        <p className="font-bold text-sm text-foreground">Offer Letter Template.docx</p>
+                        <p className="text-[10px] text-muted-foreground">1.2 MB • Updated June 02, 2026</p>
+                      </div>
+                    </div>
+                    <Button variant="outline" size="sm" className="h-8 w-8 p-0 cursor-pointer"><Download className="w-4 h-4" /></Button>
+                  </Card>
+
+                  <Card className="bg-white border border-border shadow-sm rounded-xl p-4 flex items-center justify-between gap-4 hover:border-emerald-500/20 transition-all">
+                    <div className="flex items-center gap-3">
+                      <div className="p-2.5 rounded bg-secondary text-foreground">
+                        <FileText className="w-5 h-5 text-emerald-600" />
+                      </div>
+                      <div>
+                        <p className="font-bold text-sm text-foreground">Employee Onboarding Handbook.pdf</p>
+                        <p className="text-[10px] text-muted-foreground">4.5 MB • Updated Jan 15, 2026</p>
+                      </div>
+                    </div>
+                    <Button variant="outline" size="sm" className="h-8 w-8 p-0 cursor-pointer"><Download className="w-4 h-4" /></Button>
+                  </Card>
+                </div>
+              </div>
+            )}
+
+            {/* INTEGRATIONS TAB */}
+            {activeTab === "integrations" && (
+              <div className="space-y-6 animate-in fade-in duration-200">
+                <div>
+                  <h2 className="text-2xl font-bold text-foreground">Connected Integrations</h2>
+                  <p className="text-sm text-muted-foreground mt-0.5">Manage pipelines between TalxBird and external productivity interfaces.</p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <Card className="bg-white border border-border shadow-sm rounded-xl p-5 flex items-start gap-4">
+                    <div className="p-2.5 rounded-lg bg-emerald-50 border border-emerald-100 text-emerald-600 select-none font-black text-sm">SL</div>
+                    <div className="space-y-1 flex-1">
+                      <div className="flex items-center justify-between">
+                        <h4 className="font-bold text-sm text-foreground">Slack Workspace</h4>
+                        <span className="inline-flex px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase bg-emerald-50 border border-emerald-200 text-emerald-600">Connected</span>
+                      </div>
+                      <p className="text-[10px] text-muted-foreground">Post pipeline alerts and vetting rankings directly to internal Slack channels.</p>
+                    </div>
+                  </Card>
+
+                  <Card className="bg-white border border-border shadow-sm rounded-xl p-5 flex items-start gap-4">
+                    <div className="p-2.5 rounded-lg bg-blue-50 border border-blue-100 text-blue-600 select-none font-black text-sm">ZM</div>
+                    <div className="space-y-1 flex-1">
+                      <div className="flex items-center justify-between">
+                        <h4 className="font-bold text-sm text-foreground">Zoom Rooms</h4>
+                        <span className="inline-flex px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase bg-emerald-50 border border-emerald-200 text-emerald-600">Connected</span>
+                      </div>
+                      <p className="text-[10px] text-muted-foreground">Automatically bundle unique Zoom Meet URLs to interviews scheduled inside the calendar.</p>
+                    </div>
+                  </Card>
+                </div>
+              </div>
+            )}
+
+            {/* 1. MY INFO TAB */}
+            {activeTab === "info" && (
+              <div className="space-y-6">
+                <div>
+                  <h2 className="text-2xl font-bold text-foreground">My Info</h2>
+                  <p className="text-sm text-muted-foreground mt-0.5">This is a recruiter client account</p>
+                </div>
+
+                {/* Account details Card */}
+                <Card className="bg-card border-border shadow-sm overflow-hidden relative">
+                  <div className="absolute top-4 right-4 z-10">
+                    <button
+                      onClick={() => {
+                        if (isEditingAccount) handleSaveAccountInfo()
+                        else setIsEditingAccount(true)
+                      }}
+                      className="w-9 h-9 rounded-full bg-secondary border border-border flex items-center justify-center text-muted-foreground hover:text-primary transition-colors hover:bg-secondary/85"
+                    >
+                      {isEditingAccount ? (
+                        <CheckCircle2 className="w-5 h-5 text-success" />
+                      ) : (
+                        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                        </svg>
+                      )}
+                    </button>
+                  </div>
+                  <CardHeader>
+                    <CardTitle className="text-lg font-bold text-foreground">Account</CardTitle>
+                  </CardHeader>
+                  <CardContent className="flex flex-col sm:flex-row items-start gap-6 pt-2">
+                    <div className="w-20 h-20 rounded-full bg-primary/10 border border-border flex items-center justify-center text-2xl font-black text-primary select-none flex-shrink-0">
+                      {currentUser.name.charAt(0).toUpperCase()}
+                    </div>
+                    
+                    <div className="space-y-4 w-full max-w-md">
+                      {isEditingAccount ? (
+                        <>
+                          <div className="space-y-1">
+                            <Label className="text-xs text-muted-foreground">Recruiter Name</Label>
+                            <Input
+                              value={accountName}
+                              onChange={(e) => setAccountName(e.target.value)}
+                              className="bg-input border-border text-foreground h-9"
+                            />
+                          </div>
+                          <div className="space-y-1">
+                            <Label className="text-xs text-muted-foreground">Email</Label>
+                            <Input
+                              value={accountEmail}
+                              onChange={(e) => setAccountEmail(e.target.value)}
+                              className="bg-input border-border text-foreground h-9"
+                            />
+                          </div>
+                        </>
+                      ) : (
+                        <div className="space-y-3">
+                          <div>
+                            <h3 className="text-xl font-bold flex items-center gap-2">
+                              {isNameMasked ? maskName(currentUser.name) : currentUser.name}
+                              <button 
+                                onClick={() => setIsNameMasked(!isNameMasked)} 
+                                className="text-muted-foreground hover:text-foreground transition"
+                                title="Toggle mask"
+                              >
+                                {isNameMasked ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
+                              </button>
+                            </h3>
+                            <span className="inline-flex px-2.5 py-0.5 mt-1 rounded-full text-xs font-semibold bg-primary/10 border border-primary/20 text-primary">
+                              Corporate Client
+                            </span>
+                          </div>
+
+                          <div className="pt-2">
+                            <Label className="text-xs text-muted-foreground uppercase tracking-wider">Email</Label>
+                            <p className="text-sm font-semibold text-foreground flex items-center gap-2 mt-0.5">
+                              {isEmailMasked ? maskEmail(currentUser.email) : currentUser.email}
+                              <button 
+                                onClick={() => setIsEmailMasked(!isEmailMasked)}
+                                className="text-muted-foreground hover:text-foreground transition"
+                              >
+                                {isEmailMasked ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
+                              </button>
+                            </p>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Company details Card */}
+                {!currentUser.companyId ? (
+                  /* Register new company form if recruiter has no companyId */
+                  <Card className="bg-card border-border shadow-sm">
+                    <CardHeader>
+                      <CardTitle className="text-lg font-bold flex items-center gap-2">
+                        <Building2 className="w-5 h-5 text-primary" />
+                        Register Company Details
+                      </CardTitle>
+                      <CardDescription>Setup your business environment to publish job listings.</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <form onSubmit={handleCreateCompany} className="space-y-4">
+                        <div className="grid md:grid-cols-2 gap-4">
+                          <div className="space-y-2">
+                            <Label>Company Name</Label>
+                            <Input
+                              value={createCompanyData.name}
+                              onChange={(e) => setCreateCompanyData(prev => ({ ...prev, name: e.target.value }))}
+                              required
+                              className="bg-input border-border"
+                            />
+                          </div>
+                          <div className="space-y-2">
+                            <Label>Website URL</Label>
+                            <Input
+                              value={createCompanyData.website}
+                              onChange={(e) => setCreateCompanyData(prev => ({ ...prev, website: e.target.value }))}
+                              required
+                              className="bg-input border-border"
+                            />
+                          </div>
+                        </div>
+
+                        <div className="grid md:grid-cols-3 gap-4">
+                          <div className="space-y-2">
+                            <Label>Industry</Label>
+                            <select
+                              value={createCompanyData.industry}
+                              onChange={(e) => setCreateCompanyData(prev => ({ ...prev, industry: e.target.value }))}
+                              className="w-full rounded-md border border-border bg-input px-3 py-2 text-sm text-foreground focus:outline-none"
+                            >
+                              {INDUSTRIES.map((ind) => (
+                                <option key={ind} value={ind}>{ind}</option>
+                              ))}
+                            </select>
+                          </div>
+
+                          <div className="space-y-2">
+                            <Label>Company Size</Label>
+                            <select
+                              value={createCompanyData.team_size}
+                              onChange={(e) => setCreateCompanyData(prev => ({ ...prev, team_size: e.target.value }))}
+                              className="w-full rounded-md border border-border bg-input px-3 py-2 text-sm text-foreground focus:outline-none"
+                            >
+                              {COMPANY_SIZES.map((sz) => (
+                                <option key={sz} value={sz}>{sz}</option>
+                              ))}
+                            </select>
+                          </div>
+
+                          <div className="space-y-2">
+                            <Label>Company Type</Label>
+                            <select
+                              value={createCompanyData.company_type}
+                              onChange={(e) => setCreateCompanyData(prev => ({ ...prev, company_type: e.target.value }))}
+                              className="w-full rounded-md border border-border bg-input px-3 py-2 text-sm text-foreground focus:outline-none"
+                            >
+                              {COMPANY_TYPES.map((t) => (
+                                <option key={t} value={t}>{t}</option>
+                              ))}
+                            </select>
+                          </div>
+                        </div>
+
+                        <div className="space-y-2">
+                          <Label>HQ Location</Label>
+                          <Input
+                            value={createCompanyData.location}
+                            onChange={(e) => setCreateCompanyData(prev => ({ ...prev, location: e.target.value }))}
+                            className="bg-input border-border"
+                          />
+                        </div>
+
+                        <div className="space-y-2">
+                          <Label>Company Description</Label>
+                          <Textarea
+                            value={createCompanyData.description}
+                            onChange={(e) => setCreateCompanyData(prev => ({ ...prev, description: e.target.value }))}
+                            rows={3}
+                            className="bg-input border-border"
+                          />
+                        </div>
+
+                        <Button type="submit" className="w-full">
+                          Register Company Profile
+                        </Button>
+                      </form>
+                    </CardContent>
+                  </Card>
+                ) : (
+                  /* Edit linked company profile */
+                  <Card className="bg-card border-border shadow-sm overflow-hidden relative">
+                    <div className="absolute top-4 right-4 z-10">
+                      <button
+                        onClick={() => {
+                          if (isEditingCompany) handleSaveCompanyInfo()
+                          else setIsEditingCompany(true)
+                        }}
+                        className="w-9 h-9 rounded-full bg-secondary border border-border flex items-center justify-center text-muted-foreground hover:text-primary transition-colors hover:bg-secondary/85"
+                      >
+                        {isEditingCompany ? (
+                          <CheckCircle2 className="w-5 h-5 text-success" />
+                        ) : (
+                          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                          </svg>
+                        )}
+                      </button>
+                    </div>
+                    <CardHeader>
+                      <CardTitle className="text-lg font-bold text-foreground">Company details</CardTitle>
+                    </CardHeader>
+                    <CardContent className="pt-2">
+                      {isEditingCompany ? (
+                        <div className="space-y-4">
+                          <div className="grid md:grid-cols-2 gap-4">
+                            <div className="space-y-2">
+                              <Label>Company Name</Label>
+                              <Input
+                                value={companyData.companyName}
+                                onChange={(e) => setCompanyData(prev => ({ ...prev, companyName: e.target.value }))}
+                                className="bg-input border-border"
+                                required
+                              />
+                            </div>
+                            <div className="space-y-2">
+                              <Label>Website URL</Label>
+                              <Input
+                                value={companyData.website}
+                                onChange={(e) => setCompanyData(prev => ({ ...prev, website: e.target.value }))}
+                                className="bg-input border-border"
+                                required
+                              />
+                            </div>
+                          </div>
+
+                          <div className="grid md:grid-cols-3 gap-4">
+                            <div className="space-y-2">
+                              <Label>Industry</Label>
+                              <select
+                                value={companyData.industry}
+                                onChange={(e) => setCompanyData(prev => ({ ...prev, industry: e.target.value }))}
+                                className="w-full rounded-md border border-border bg-input px-3 py-2 text-sm text-foreground focus:outline-none"
+                              >
+                                {INDUSTRIES.map((ind) => (
+                                  <option key={ind} value={ind}>{ind}</option>
+                                ))}
+                              </select>
+                            </div>
+
+                            <div className="space-y-2">
+                              <Label>Company Size</Label>
+                              <select
+                                value={companyData.companySize}
+                                onChange={(e) => setCompanyData(prev => ({ ...prev, companySize: e.target.value }))}
+                                className="w-full rounded-md border border-border bg-input px-3 py-2 text-sm text-foreground focus:outline-none"
+                              >
+                                {COMPANY_SIZES.map((sz) => (
+                                  <option key={sz} value={sz}>{sz}</option>
+                                ))}
+                              </select>
+                            </div>
+
+                            <div className="space-y-2">
+                              <Label>HQ Location</Label>
+                              <Input
+                                value={companyData.location}
+                                onChange={(e) => setCompanyData(prev => ({ ...prev, location: e.target.value }))}
+                                className="bg-input border-border"
+                              />
+                            </div>
+                          </div>
+
+                          <div className="grid md:grid-cols-2 gap-4">
+                            <div className="space-y-2">
+                              <Label>Company Phone</Label>
+                              <Input
+                                value={companyData.companyPhone}
+                                onChange={(e) => setCompanyData(prev => ({ ...prev, companyPhone: e.target.value }))}
+                                className="bg-input border-border"
+                              />
+                            </div>
+                            <div className="space-y-2">
+                              <Label>Company LinkedIn</Label>
+                              <Input
+                                value={companyData.linkedIn}
+                                onChange={(e) => setCompanyData(prev => ({ ...prev, linkedIn: e.target.value }))}
+                                className="bg-input border-border"
+                              />
+                            </div>
+                          </div>
+
+                          <div className="space-y-2">
+                            <Label>About Company</Label>
+                            <Textarea
+                              value={companyData.about}
+                              onChange={(e) => setCompanyData(prev => ({ ...prev, about: e.target.value }))}
+                              rows={4}
+                              className="bg-input border-border text-foreground"
+                            />
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="flex flex-col sm:flex-row items-start gap-6">
+                          {companyData.logo ? (
+                            <img src={companyData.logo} alt={companyData.companyName} className="w-16 h-16 rounded-xl object-contain bg-background border border-border p-1 flex-shrink-0" />
+                          ) : (
+                            <div className="w-16 h-16 rounded-xl bg-primary/10 border border-border flex items-center justify-center text-2xl font-bold text-primary flex-shrink-0 select-none">
+                              {companyData.companyName ? companyData.companyName.charAt(0).toUpperCase() : "C"}
+                            </div>
+                          )}
+                          
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4 text-sm w-full">
+                            <div className="sm:col-span-2 border-b border-border pb-1 mb-2">
+                              <h4 className="text-base font-bold text-foreground flex items-center gap-1">
+                                {companyData.companyName}
+                                {companyData.verified && <ShieldCheck className="w-4.5 h-4.5 text-emerald-400" />}
+                              </h4>
+                              <p className="text-xs text-muted-foreground font-mono mt-0.5">{companyData.website}</p>
+                            </div>
+
+                            <div className="space-y-1">
+                              <span className="text-xs text-muted-foreground uppercase">Industry</span>
+                              <p className="font-medium text-foreground">{companyData.industry}</p>
+                            </div>
+
+                            <div className="space-y-1">
+                              <span className="text-xs text-muted-foreground uppercase">Company Size</span>
+                              <p className="font-medium text-foreground">{companyData.companySize}</p>
+                            </div>
+
+                            <div className="space-y-1">
+                              <span className="text-xs text-muted-foreground uppercase">HQ Location</span>
+                              <p className="font-medium text-foreground">{companyData.location || "Not specified"}</p>
+                            </div>
+
+                            <div className="space-y-1">
+                              <span className="text-xs text-muted-foreground uppercase">Phone Number</span>
+                              <p className="font-medium text-foreground">{companyData.companyPhone || "Not specified"}</p>
+                            </div>
+
+                            {companyData.linkedIn && (
+                              <div className="sm:col-span-2 space-y-1">
+                                <span className="text-xs text-muted-foreground uppercase">LinkedIn Profile</span>
+                                <p className="font-medium text-primary hover:underline cursor-pointer">{companyData.linkedIn}</p>
+                              </div>
+                            )}
+
+                            <div className="sm:col-span-2 space-y-1">
+                              <span className="text-xs text-muted-foreground uppercase">About Company</span>
+                              <p className="text-muted-foreground leading-relaxed whitespace-pre-wrap">{companyData.about || "Write a brief description..."}</p>
+                            </div>
+                          </div>
+                        </div>
+                      )}
+                    </CardContent>
+                  </Card>
+                )}
+              </div>
+            )}
+
+            {/* 2. BILLING & PAYMENTS TAB */}
+            {activeTab === "billing" && (
+              <div className="space-y-6">
+                <div>
+                  <h2 className="text-2xl font-bold text-foreground">Billing & Payments</h2>
+                  <p className="text-sm text-muted-foreground mt-0.5">Manage corporate invoicing details and pricing plans.</p>
+                </div>
+
+                <Card className="bg-card border-border shadow-sm">
+                  <CardHeader>
+                    <CardTitle className="text-lg font-bold">Billing Details</CardTitle>
+                    <CardDescription>Payment configurations for active subscriptions</CardDescription>
+                  </CardHeader>
+                  <CardContent className="space-y-4 text-sm">
+                    <div className="p-4 rounded-xl border border-border bg-secondary/15 flex items-center gap-3">
+                      <CreditCard className="w-8 h-8 text-primary" />
+                      <div>
+                        <p className="font-bold text-foreground">No active payment card linked</p>
+                        <p className="text-xs text-muted-foreground mt-0.5">Link a card via checkout to automate future subscription renewals.</p>
+                      </div>
+                    </div>
+
+                    <div className="border-t border-border pt-4">
+                      <h4 className="font-bold text-foreground mb-3">Invoicing History</h4>
+                      <p className="text-xs text-muted-foreground italic">No invoice logs found for this account.</p>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            )}
+
+            {/* 3. PASSWORD & SECURITY TAB */}
+            {activeTab === "security" && (
+              <div className="space-y-6">
+                <div>
+                  <h2 className="text-2xl font-bold text-foreground">Password & Security</h2>
+                  <p className="text-sm text-muted-foreground mt-0.5">Manage credentials, audit sessions, and secondary auth layers.</p>
+                </div>
+
+                <Card className="bg-card border-border shadow-sm">
+                  <CardHeader>
+                    <CardTitle className="text-lg font-bold">Change Password</CardTitle>
+                    <CardDescription>Keep your account secure by rotating credentials regularly.</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    {securityStatus && (
+                      <div className={`mb-4 p-3 rounded-lg border text-sm ${
+                        securityStatus.success ? "bg-success/10 border-success/20 text-success" : "bg-destructive/10 border-destructive/20 text-destructive"
+                      }`}>
+                        {securityStatus.message}
+                      </div>
+                    )}
+
+                    <form onSubmit={handlePasswordChange} className="space-y-4">
+                      <div className="space-y-2">
+                        <Label>Current Password</Label>
+                        <Input
+                          type="password"
+                          required
+                          value={currentPassword}
+                          onChange={(e) => setCurrentPassword(e.target.value)}
+                          className="bg-input border-border text-foreground"
+                        />
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <Label>New Password</Label>
+                        <Input
+                          type="password"
+                          required
+                          value={newPassword}
+                          onChange={(e) => setNewPassword(e.target.value)}
+                          className="bg-input border-border text-foreground"
+                        />
+                      </div>
+
+                      <div className="space-y-2">
+                        <Label>Confirm New Password</Label>
+                        <Input
+                          type="password"
+                          required
+                          value={confirmPassword}
+                          onChange={(e) => setConfirmPassword(e.target.value)}
+                          className="bg-input border-border text-foreground"
+                        />
+                      </div>
+
+                      <Button type="submit" disabled={savingSecurity} className="w-full">
+                        {savingSecurity ? "Updating..." : "Change Password"}
+                      </Button>
+                    </form>
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-card border-border shadow-sm">
+                  <CardHeader>
+                    <CardTitle className="text-lg font-bold">Two-Factor Authentication</CardTitle>
+                    <CardDescription>Add a secondary verification step to secure logins.</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <Button variant="outline" className="w-full justify-start gap-2">
+                      <Key className="w-4 h-4 text-primary" />
+                      Configure Authenticator App (TOTP)
+                    </Button>
+                  </CardContent>
+                </Card>
+              </div>
+            )}
+
+            {/* Teams & Members TAB */}
+            {activeTab === "teams" && (
+              <div className="space-y-6">
+                <div>
+                  <h2 className="text-2xl font-bold text-foreground">Teams & Members</h2>
+                  <p className="text-sm text-muted-foreground mt-0.5">Manage team roles and collaborator workspaces in your corporate client environment.</p>
+                </div>
+
+                <Card className="bg-card border-border shadow-sm">
+                  <CardHeader>
+                    <CardTitle className="text-lg font-bold">Invite Team Member</CardTitle>
+                    <CardDescription>Invited members will receive an email linking them to this company profile space.</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <form onSubmit={handleInviteMember} className="flex flex-col sm:flex-row gap-3">
+                      <div className="flex-1 space-y-1">
+                        <Input
+                          placeholder="coworker@company.com"
+                          type="email"
+                          required
+                          value={inviteEmail}
+                          onChange={(e) => setInviteEmail(e.target.value)}
+                          className="bg-input border-border h-10"
+                        />
+                      </div>
+                      <div className="w-full sm:w-48 space-y-1">
+                        <select
+                          value={inviteRole}
+                          onChange={(e) => setInviteRole(e.target.value)}
+                          className="w-full rounded-md border border-border bg-input px-3 h-10 text-sm text-foreground focus:outline-none"
+                        >
+                          <option value="Admin">Admin</option>
+                          <option value="Recruiter">Recruiter</option>
+                          <option value="Hiring Manager">Hiring Manager</option>
+                        </select>
+                      </div>
+                      <Button type="submit" className="h-10">Invite Member</Button>
+                    </form>
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-card border-border shadow-sm">
+                  <CardHeader>
+                    <CardTitle className="text-lg font-bold">Company Roster</CardTitle>
+                  </CardHeader>
+                  <CardContent className="p-0">
+                    <div className="overflow-x-auto">
+                      <table className="w-full text-sm text-left">
+                        <thead className="bg-secondary/30 text-muted-foreground uppercase text-xs border-b border-border">
+                          <tr>
+                            <th className="px-6 py-3.5">Member</th>
+                            <th className="px-6 py-3.5">Workspace Role</th>
+                            <th className="px-6 py-3.5">Status</th>
+                            <th className="px-6 py-3.5 text-right">Action</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-border">
+                          {teamMembers.map((member) => (
+                            <tr key={member.id} className="hover:bg-secondary/10 transition-colors">
+                              <td className="px-6 py-4">
+                                <div className="flex items-center gap-3">
+                                  <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center font-bold text-primary text-xs">
+                                    {member.name.charAt(0)}
+                                  </div>
+                                  <div>
+                                    <p className="font-semibold text-foreground">{member.name}</p>
+                                    <p className="text-xs text-muted-foreground">{member.email}</p>
+                                  </div>
+                                </div>
+                              </td>
+                              <td className="px-6 py-4 font-medium text-foreground">{member.role}</td>
+                              <td className="px-6 py-4">
+                                <span className={`inline-flex px-2 py-0.5 rounded-full text-xs font-semibold ${
+                                  member.status === "Active" 
+                                    ? "bg-success/10 border border-success/20 text-success" 
+                                    : "bg-warning/10 border border-warning/20 text-warning"
+                                }`}>
+                                  {member.status}
+                                </span>
+                              </td>
+                              <td className="px-6 py-4 text-right">
+                                {member.role !== "Owner" && (
+                                  <Button
+                                    variant="ghost"
+                                    size="sm"
+                                    onClick={() => handleRevokeMember(member.id)}
+                                    className="text-destructive hover:text-destructive hover:bg-destructive/10"
+                                  >
+                                    Revoke
+                                  </Button>
+                                )}
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            )}
+
+            {/* 4. MEMBERSHIP TAB */}
+            {activeTab === "membership" && (
+              <div className="space-y-6">
+                <div>
+                  <h2 className="text-2xl font-bold text-foreground">Membership Plan</h2>
+                  <p className="text-sm text-muted-foreground mt-0.5">Control your TalxBird recruiter usage tier.</p>
+                </div>
+
+                <Card className="bg-card border-border shadow-sm">
+                  <CardHeader>
+                    <CardTitle className="text-lg font-bold">Current Tier: Recruiter Basic</CardTitle>
+                    <CardDescription>Upgrade to publish unlimited job postings, search matching metrics database, and message candidates directly.</CardDescription>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="p-4 rounded-xl border border-border bg-primary/5 flex items-center justify-between">
+                      <div>
+                        <p className="font-bold text-foreground">Upgrade to Recruiter Pro / Enterprise</p>
+                        <p className="text-xs text-muted-foreground mt-0.5">Unlock advanced match filters, applicant analytics, and team collaboration slots.</p>
+                      </div>
+                      <Button onClick={() => router.push("/pricing")} size="sm">
+                        View Upgrade Plans
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            )}
+
+            {/* 5. NOTIFICATION SETTINGS TAB */}
+            {activeTab === "notifications" && (
+              <div className="space-y-6">
+                <div>
+                  <h2 className="text-2xl font-bold text-foreground">Notification Settings</h2>
+                  <p className="text-sm text-muted-foreground mt-0.5">Configure alert parameters for active hiring events.</p>
+                </div>
+
+                <Card className="bg-card border-border shadow-sm">
+                  <CardHeader>
+                    <CardTitle className="text-lg font-bold">Alert Deliveries</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-6">
+                    <div className="flex items-center justify-between">
+                      <div className="space-y-0.5">
+                        <Label className="text-foreground">Email notifications</Label>
+                        <p className="text-xs text-muted-foreground">Receive updates when candidates submit interest pitches or apply to jobs.</p>
+                      </div>
+                      <Switch checked={emailNotifications} onCheckedChange={setEmailNotifications} />
+                    </div>
+
+                    <div className="flex items-center justify-between">
+                      <div className="space-y-0.5">
+                        <Label className="text-foreground">Push notifications</Label>
+                        <p className="text-xs text-muted-foreground">Receive real-time alerts in your active browser window.</p>
+                      </div>
+                      <Switch checked={pushNotifications} onCheckedChange={setPushNotifications} />
+                    </div>
+
+                    <div className="border-t border-border pt-6 space-y-4">
+                      <h4 className="font-bold text-foreground text-sm">Alert Types</h4>
+                      
+                      <div className="flex items-center justify-between">
+                        <div className="space-y-0.5">
+                          <Label className="text-foreground">New Applications</Label>
+                          <p className="text-xs text-muted-foreground">Get notified when a developer submits an application for your active job listings.</p>
+                        </div>
+                        <Switch checked={newApplications} onCheckedChange={setNewApplications} />
+                      </div>
+
+                      <div className="flex items-center justify-between">
+                        <div className="space-y-0.5">
+                          <Label className="text-foreground">Application Updates</Label>
+                          <p className="text-xs text-muted-foreground">Receive updates regarding vetting processes, interview bookings, or hiring milestones.</p>
+                        </div>
+                        <Switch checked={applicationUpdates} onCheckedChange={setApplicationUpdates} />
+                      </div>
+
+                      <div className="flex items-center justify-between">
+                        <div className="space-y-0.5">
+                          <Label className="text-foreground">Marketing & Product Tips</Label>
+                          <p className="text-xs text-muted-foreground">Occasional alerts with advice on sourcing candidates, drafting descriptions, and matching criteria.</p>
+                        </div>
+                        <Switch checked={marketingEmails} onCheckedChange={setMarketingEmails} />
+                      </div>
+                    </div>
+                  </CardContent>
+                  <CardFooter className="border-t border-border pt-4 flex justify-end">
+                    <Button onClick={handleSaveNotifications}>
+                      Save Alert Settings
+                    </Button>
+                  </CardFooter>
+                </Card>
+              </div>
+            )}
+
+            {/* Tax Information TAB */}
+            {activeTab === "tax" && (
+              <div className="space-y-6">
+                <div>
+                  <h2 className="text-2xl font-bold text-foreground">Tax Information</h2>
+                  <p className="text-sm text-muted-foreground mt-0.5">Manage tax forms, legal entity certificates, and corporate registrations.</p>
+                </div>
+
+                <Card className="bg-card border-border shadow-sm">
+                  <CardHeader>
+                    <CardTitle className="text-lg font-bold">Corporate Tax Registration</CardTitle>
+                    <CardDescription>Setup details required for payouts, invoice billing, and verification status.</CardDescription>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="grid md:grid-cols-2 gap-4">
+                      <div className="space-y-2">
+                        <Label>Tax Classification</Label>
+                        <select
+                          value={taxClassification}
+                          onChange={(e) => setTaxClassification(e.target.value)}
+                          className="w-full rounded-md border border-border bg-input px-3 py-2 text-sm text-foreground focus:outline-none"
+                        >
+                          <option value="C-Corporation">C-Corporation</option>
+                          <option value="S-Corporation">S-Corporation</option>
+                          <option value="LLC">LLC</option>
+                          <option value="Partnership">Partnership</option>
+                          <option value="Non-Profit">Non-Profit (501c3)</option>
+                        </select>
+                      </div>
+                      <div className="space-y-2">
+                        <Label>Legal Business Name</Label>
+                        <Input
+                          value={taxLegalName}
+                          onChange={(e) => setTaxLegalName(e.target.value)}
+                          className="bg-input border-border text-foreground"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid md:grid-cols-2 gap-4">
+                      <div className="space-y-2">
+                        <Label>Employer Identification Number (EIN)</Label>
+                        <div className="relative">
+                          <Input
+                            type={isTaxIdMasked ? "password" : "text"}
+                            value={taxId}
+                            onChange={(e) => setTaxId(e.target.value)}
+                            className="bg-input border-border text-foreground pr-10"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => setIsTaxIdMasked(!isTaxIdMasked)}
+                            className="absolute inset-y-0 right-0 pr-3 flex items-center text-muted-foreground hover:text-foreground"
+                          >
+                            {isTaxIdMasked ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
+                          </button>
+                        </div>
+                      </div>
+                      <div className="space-y-2">
+                        <Label>Registered Office Address</Label>
+                        <Input
+                          value={taxAddress}
+                          onChange={(e) => setTaxAddress(e.target.value)}
+                          className="bg-input border-border text-foreground"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="border-t border-border pt-4">
+                      <div className="flex justify-between items-center p-4 rounded-xl border border-border bg-secondary/15">
+                        <div className="flex items-center gap-3">
+                          <div className="w-9 h-9 rounded-lg bg-success/10 border border-success/20 flex items-center justify-center text-success">
+                            <CheckCircle2 className="w-5 h-5" />
+                          </div>
+                          <div>
+                            <p className="font-bold text-foreground">W-9 Form Completed</p>
+                            <p className="text-xs text-muted-foreground mt-0.5">Verified on {new Date().toLocaleDateString()}. Re-submit if company structure changes.</p>
+                          </div>
+                        </div>
+                        <Button variant="outline" size="sm">Download Form W-9</Button>
+                      </div>
+                    </div>
+                  </CardContent>
+                  <CardFooter className="border-t border-border pt-4 flex justify-end">
+                    <Button onClick={handleSaveTaxInfo}>Save Corporate Tax Details</Button>
+                  </CardFooter>
+                </Card>
+              </div>
+            )}
+
+            {/* Connected Services TAB */}
+            {activeTab === "services" && (
+              <div className="space-y-6">
+                <div>
+                  <h2 className="text-2xl font-bold text-foreground">Connected Services</h2>
+                  <p className="text-sm text-muted-foreground mt-0.5">Link corporate tools to enable easy logging, automated messaging, and video conferences.</p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {/* Google Workspace */}
+                  <Card className="bg-card border-border shadow-sm">
+                    <CardContent className="p-5 flex items-start gap-4">
+                      <div className="w-10 h-10 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-500 font-bold text-lg select-none flex-shrink-0">
+                        G
+                      </div>
+                      <div className="space-y-1.5 flex-1">
+                        <div className="flex justify-between items-center">
+                          <h4 className="font-bold text-foreground text-sm">Google Workspace</h4>
+                          <span className={`inline-flex px-2 py-0.5 rounded-full text-xs font-semibold ${
+                            connectedServices.google 
+                              ? "bg-success/10 border border-success/20 text-success" 
+                              : "bg-secondary text-muted-foreground"
+                          }`}>
+                            {connectedServices.google ? "Connected" : "Disconnected"}
+                          </span>
+                        </div>
+                        <p className="text-xs text-muted-foreground">Sync corporate calendars to check hiring manager availability and generate Google Meet rooms.</p>
+                        <div className="pt-2">
+                          <Button
+                            variant={connectedServices.google ? "outline" : "default"}
+                            size="sm"
+                            disabled={connectingService === "google"}
+                            onClick={() => handleToggleService("google")}
+                          >
+                            {connectingService === "google" ? "Syncing..." : connectedServices.google ? "Disconnect" : "Connect Account"}
+                          </Button>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Slack */}
+                  <Card className="bg-card border-border shadow-sm">
+                    <CardContent className="p-5 flex items-start gap-4">
+                      <div className="w-10 h-10 rounded-lg bg-purple-600/10 border border-purple-600/20 flex items-center justify-center text-purple-600 font-bold text-lg select-none flex-shrink-0">
+                        S
+                      </div>
+                      <div className="space-y-1.5 flex-1">
+                        <div className="flex justify-between items-center">
+                          <h4 className="font-bold text-foreground text-sm">Slack Integration</h4>
+                          <span className={`inline-flex px-2 py-0.5 rounded-full text-xs font-semibold ${
+                            connectedServices.slack 
+                              ? "bg-success/10 border border-success/20 text-success" 
+                              : "bg-secondary text-muted-foreground"
+                          }`}>
+                            {connectedServices.slack ? "Connected" : "Disconnected"}
+                          </span>
+                        </div>
+                        <p className="text-xs text-muted-foreground">Post notification alerts to internal channels when developers apply or interview updates occur.</p>
+                        <div className="pt-2">
+                          <Button
+                            variant={connectedServices.slack ? "outline" : "default"}
+                            size="sm"
+                            disabled={connectingService === "slack"}
+                            onClick={() => handleToggleService("slack")}
+                          >
+                            {connectingService === "slack" ? "Syncing..." : connectedServices.slack ? "Disconnect" : "Connect Account"}
+                          </Button>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Zoom */}
+                  <Card className="bg-card border-border shadow-sm">
+                    <CardContent className="p-5 flex items-start gap-4">
+                      <div className="w-10 h-10 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-500 font-bold text-lg select-none flex-shrink-0">
+                        Z
+                      </div>
+                      <div className="space-y-1.5 flex-1">
+                        <div className="flex justify-between items-center">
+                          <h4 className="font-bold text-foreground text-sm">Zoom Rooms</h4>
+                          <span className={`inline-flex px-2 py-0.5 rounded-full text-xs font-semibold ${
+                            connectedServices.zoom 
+                              ? "bg-success/10 border border-success/20 text-success" 
+                              : "bg-secondary text-muted-foreground"
+                          }`}>
+                            {connectedServices.zoom ? "Connected" : "Disconnected"}
+                          </span>
+                        </div>
+                        <p className="text-xs text-muted-foreground">Automatically link unique Zoom virtual rooms to scheduled applicant interview events.</p>
+                        <div className="pt-2">
+                          <Button
+                            variant={connectedServices.zoom ? "outline" : "default"}
+                            size="sm"
+                            disabled={connectingService === "zoom"}
+                            onClick={() => handleToggleService("zoom")}
+                          >
+                            {connectingService === "zoom" ? "Syncing..." : connectedServices.zoom ? "Disconnect" : "Connect Account"}
+                          </Button>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* LinkedIn Recruiter */}
+                  <Card className="bg-card border-border shadow-sm">
+                    <CardContent className="p-5 flex items-start gap-4">
+                      <div className="w-10 h-10 rounded-lg bg-blue-600/10 border border-blue-600/20 flex items-center justify-center text-blue-600 font-bold text-lg select-none flex-shrink-0">
+                        in
+                      </div>
+                      <div className="space-y-1.5 flex-1">
+                        <div className="flex justify-between items-center">
+                          <h4 className="font-bold text-foreground text-sm">LinkedIn Recruiter</h4>
+                          <span className={`inline-flex px-2 py-0.5 rounded-full text-xs font-semibold ${
+                            connectedServices.linkedin 
+                              ? "bg-success/10 border border-success/20 text-success" 
+                              : "bg-secondary text-muted-foreground"
+                          }`}>
+                            {connectedServices.linkedin ? "Connected" : "Disconnected"}
+                          </span>
+                        </div>
+                        <p className="text-xs text-muted-foreground">Sync corporate jobs, review applicant profile histories, and import credentials seamlessly.</p>
+                        <div className="pt-2">
+                          <Button
+                            variant={connectedServices.linkedin ? "outline" : "default"}
+                            size="sm"
+                            disabled={connectingService === "linkedin"}
+                            onClick={() => handleToggleService("linkedin")}
+                          >
+                            {connectingService === "linkedin" ? "Syncing..." : connectedServices.linkedin ? "Disconnect" : "Connect Account"}
+                          </Button>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+              </div>
+            )}
+
+            {/* 6. DANGER ZONE TAB */}
+            {activeTab === "danger" && (
+              <div className="space-y-6">
+                <div>
+                  <h2 className="text-2xl font-bold text-foreground text-destructive">Danger Zone</h2>
+                  <p className="text-sm text-muted-foreground mt-0.5">Irreversible actions that delete organizational details.</p>
+                </div>
+
+                <Card className="bg-destructive/5 border-destructive/20 shadow-sm">
+                  <CardHeader>
+                    <CardTitle className="text-lg font-bold text-destructive">Delete Recruiter Account</CardTitle>
+                    <CardDescription>Permanently remove your recruiter credentials and unlink your workspace from active companies.</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    {!showDeleteConfirm ? (
+                      <Button variant="destructive" onClick={() => setShowDeleteConfirm(true)}>
+                        Delete My Account
+                      </Button>
+                    ) : (
+                      <div className="p-4 bg-destructive/10 rounded-xl border border-destructive/20">
+                        <p className="text-sm text-foreground mb-4">
+                          Are you sure you want to delete your account? This action is permanent and unlinks your credentials.
+                        </p>
+                        <div className="flex gap-3">
+                          <Button variant="destructive" onClick={handleDeleteAccount}>
+                            Yes, delete my profile
+                          </Button>
+                          <Button variant="outline" onClick={() => setShowDeleteConfirm(false)}>
+                            Cancel
+                          </Button>
+                        </div>
+                      </div>
+                    )}
+                  </CardContent>
+                </Card>
+              </div>
+            )}
+
+          </div>
+        </div>
+      </main>
+
+      {/* Floating AI Recruiter Assistant Drawer */}
+      {openAiAssistant && (
+        <div className="fixed inset-y-0 right-0 z-50 w-full max-w-md bg-card border-l border-border shadow-2xl flex flex-col animate-in slide-in-from-right duration-300">
+          {/* Header */}
+          <div className="p-5 border-b border-border flex items-center justify-between bg-primary/[0.02] shrink-0">
+            <div className="flex items-center gap-2">
+              <div className="w-7 h-7 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+                <Sparkles className="w-4 h-4 animate-pulse" />
+              </div>
+              <div>
+                <h3 className="font-bold text-sm text-foreground">AI Recruiter Assistant</h3>
+                <p className="text-[10px] text-muted-foreground leading-none mt-0.5">TalxBird AI Vetting Engine</p>
+              </div>
+            </div>
+            <button 
+              onClick={() => setOpenAiAssistant(false)} 
+              className="p-1.5 rounded-full hover:bg-secondary text-muted-foreground hover:text-foreground cursor-pointer transition"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+
+          {/* Selector Tabs */}
+          <div className="flex border-b border-border bg-secondary/10 shrink-0">
+            {(["analyzer", "calculator", "rankings", "parser"] as const).map((t) => (
+              <button
+                key={t}
+                onClick={() => setAssistantTab(t)}
+                className={`flex-1 py-3 text-[10px] uppercase font-bold tracking-wider border-b-2 transition-all cursor-pointer ${
+                  assistantTab === t 
+                    ? "border-primary text-primary bg-background animate-fade-in" 
+                    : "border-transparent text-muted-foreground hover:text-foreground hover:bg-secondary/20"
+                }`}
+              >
+                {t === "analyzer" ? "Analyzer" : t === "calculator" ? "Score" : t === "rankings" ? "Rankings" : "Parser"}
+              </button>
+            ))}
+          </div>
+
+          {/* Body */}
+          <div className="flex-1 overflow-y-auto p-5 space-y-4">
+            {/* Analyzer tab */}
+            {assistantTab === "analyzer" && (
+              <div className="space-y-4 animate-in fade-in duration-200">
+                <div className="space-y-1.5">
+                  <Label className="text-xs text-muted-foreground uppercase font-bold">Select Candidate</Label>
+                  <select
+                    value={selectedCandidate}
+                    onChange={(e) => setSelectedCandidate(e.target.value)}
+                    className="w-full h-10 rounded-lg border border-border bg-input px-3 py-2 text-sm text-foreground focus:outline-none"
+                  >
+                    <option value="Priya Sharma">Priya Sharma (Talent Partner)</option>
+                    <option value="Damon Salvator">Damon Salvator (Senior Recruiter)</option>
+                    <option value="Alex Smith">Alex Smith (HR Manager)</option>
+                    <option value="Sarah Johnson">Sarah Johnson (Tech Recruiter)</option>
+                  </select>
+                </div>
+
+                <Button 
+                  onClick={handleAnalyzeCandidate} 
+                  disabled={isAnalyzing}
+                  className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold h-10 cursor-pointer"
+                >
+                  {isAnalyzing ? "AI Engine Running..." : "Run AI Candidate Analysis"}
+                </Button>
+
+                {isAnalyzing && (
+                  <div className="flex flex-col items-center justify-center p-8 space-y-3">
+                    <div className="w-8 h-8 border-3 border-primary border-t-transparent rounded-full animate-spin" />
+                    <p className="text-xs text-muted-foreground animate-pulse font-medium">Analyzing candidate resume & experience...</p>
+                  </div>
+                )}
+
+                {analysisResult && !isAnalyzing && (
+                  <div className="space-y-4 p-4 bg-secondary/5 rounded-2xl border border-border/80 animate-in fade-in duration-200">
+                    <div className="flex justify-between items-center pb-2 border-b border-border/40">
+                      <div>
+                        <h4 className="font-bold text-sm text-foreground">{analysisResult.name}</h4>
+                        <p className="text-[10px] text-muted-foreground mt-0.5">Profile Match Rating</p>
+                      </div>
+                      <span className="inline-flex px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 text-xs font-extrabold uppercase">
+                        {analysisResult.score}% AI Match
+                      </span>
+                    </div>
+                    
+                    <div className="space-y-3 text-xs">
+                      <div className="space-y-0.5">
+                        <span className="font-bold text-emerald-600 uppercase tracking-wider text-[9px] block">Top Match Strengths</span>
+                        <p className="text-muted-foreground leading-relaxed">{analysisResult.strengths}</p>
+                      </div>
+                      
+                      <div className="space-y-0.5">
+                        <span className="font-bold text-amber-500 uppercase tracking-wider text-[9px] block">Key Gaps / Shortcomings</span>
+                        <p className="text-muted-foreground leading-relaxed">{analysisResult.gaps}</p>
+                      </div>
+
+                      <div className="pt-2 border-t border-border/50 space-y-0.5">
+                        <span className="font-bold text-foreground uppercase tracking-wider text-[9px] block">AI Recommendation Summary</span>
+                        <p className="text-muted-foreground leading-relaxed italic font-medium">"{analysisResult.recommendation}"</p>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* Calculator Tab */}
+            {assistantTab === "calculator" && (
+              <div className="space-y-4 animate-in fade-in duration-200">
+                <div className="space-y-3">
+                  <div className="space-y-1.5">
+                    <Label className="text-xs text-muted-foreground uppercase font-bold">Select Active Opening</Label>
+                    <select
+                      value={selectedJob}
+                      onChange={(e) => setSelectedJob(e.target.value)}
+                      className="w-full h-10 rounded-lg border border-border bg-input px-3 py-2 text-sm text-foreground focus:outline-none"
+                    >
+                      <option value="Senior React Developer">Senior React Developer (Remote)</option>
+                      <option value="Backend Node.js Developer">Backend Node.js Developer (Hybrid)</option>
+                      <option value="UI/UX Designer">UI/UX Designer (Remote)</option>
+                    </select>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <Label className="text-xs text-muted-foreground uppercase font-bold">Select Candidate</Label>
+                    <select
+                      value={selectedCandidate}
+                      onChange={(e) => setSelectedCandidate(e.target.value)}
+                      className="w-full h-10 rounded-lg border border-border bg-input px-3 py-2 text-sm text-foreground focus:outline-none"
+                    >
+                      <option value="Priya Sharma">Priya Sharma</option>
+                      <option value="Damon Salvator">Damon Salvator</option>
+                      <option value="Alex Smith">Alex Smith</option>
+                      <option value="Sarah Johnson">Sarah Johnson</option>
+                    </select>
+                  </div>
+                </div>
+
+                <Button 
+                  onClick={handleCalculateMatch} 
+                  disabled={isCalculating}
+                  className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold h-10 cursor-pointer"
+                >
+                  {isCalculating ? "Calculating Match score..." : "Calculate Match score"}
+                </Button>
+
+                {isCalculating && (
+                  <div className="flex flex-col items-center justify-center p-8 space-y-3">
+                    <div className="w-8 h-8 border-3 border-primary border-t-transparent rounded-full animate-spin" />
+                    <p className="text-xs text-muted-foreground animate-pulse font-medium">Running match algorithms & matrix profiles...</p>
+                  </div>
+                )}
+
+                {matchResult && !isCalculating && (
+                  <div className="p-4 bg-secondary/5 rounded-2xl border border-border space-y-4 animate-in fade-in duration-200">
+                    <div className="text-center py-2">
+                      <div className="inline-flex items-center justify-center w-24 h-24 rounded-full border-8 border-primary/10 bg-primary/5 relative">
+                        <span className="text-2xl font-black text-foreground">{matchResult.score}%</span>
+                        <span className="text-[8px] font-bold text-muted-foreground uppercase absolute bottom-4">Score</span>
+                      </div>
+                      <p className="text-xs font-bold text-foreground mt-2">{selectedCandidate} vs {selectedJob}</p>
+                    </div>
+
+                    <div className="space-y-3.5 text-xs font-semibold">
+                      {/* Skill Match */}
+                      <div className="space-y-1">
+                        <div className="flex justify-between items-center text-[10px] text-muted-foreground uppercase">
+                          <span>Skill Match</span>
+                          <span className="text-foreground">{matchResult.skills}%</span>
+                        </div>
+                        <div className="w-full bg-secondary rounded-full h-1.5">
+                          <div className="bg-emerald-500 h-1.5 rounded-full" style={{ width: `${matchResult.skills}%` }} />
+                        </div>
+                      </div>
+
+                      {/* Experience Match */}
+                      <div className="space-y-1">
+                        <div className="flex justify-between items-center text-[10px] text-muted-foreground uppercase">
+                          <span>Experience Match</span>
+                          <span className="text-foreground">{matchResult.exp}%</span>
+                        </div>
+                        <div className="w-full bg-secondary rounded-full h-1.5">
+                          <div className="bg-emerald-500 h-1.5 rounded-full" style={{ width: `${matchResult.exp}%` }} />
+                        </div>
+                      </div>
+
+                      {/* Culture Fit */}
+                      <div className="space-y-1">
+                        <div className="flex justify-between items-center text-[10px] text-muted-foreground uppercase">
+                          <span>Culture Fit</span>
+                          <span className="text-foreground">{matchResult.culture}%</span>
+                        </div>
+                        <div className="w-full bg-secondary rounded-full h-1.5">
+                          <div className="bg-emerald-500 h-1.5 rounded-full" style={{ width: `${matchResult.culture}%` }} />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* Rankings Tab */}
+            {assistantTab === "rankings" && (
+              <div className="space-y-4 animate-in fade-in duration-200">
+                <div className="space-y-1.5">
+                  <Label className="text-xs text-muted-foreground uppercase font-bold">Select Active Opening</Label>
+                  <select
+                    value={selectedJob}
+                    onChange={(e) => setSelectedJob(e.target.value)}
+                    className="w-full h-10 rounded-lg border border-border bg-input px-3 py-2 text-sm text-foreground focus:outline-none"
+                  >
+                    <option value="Senior React Developer">Senior React Developer (Remote)</option>
+                    <option value="Backend Node.js Developer">Backend Node.js Developer (Hybrid)</option>
+                    <option value="UI/UX Designer">UI/UX Designer (Remote)</option>
+                  </select>
+                </div>
+
+                <Button 
+                  onClick={handleRankCandidates} 
+                  disabled={isRanking}
+                  className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold h-10 cursor-pointer"
+                >
+                  {isRanking ? "Ranking Applicants..." : "Rank Applicants"}
+                </Button>
+
+                {isRanking && (
+                  <div className="flex flex-col items-center justify-center p-8 space-y-3">
+                    <div className="w-8 h-8 border-3 border-primary border-t-transparent rounded-full animate-spin" />
+                    <p className="text-xs text-muted-foreground animate-pulse font-medium">Ordering applicant database profiles...</p>
+                  </div>
+                )}
+
+                {rankingResult && !isRanking && (
+                  <div className="space-y-2.5 animate-in fade-in duration-200">
+                    <h4 className="text-xs font-bold text-foreground">AI Vetting Rankings</h4>
+                    <div className="space-y-2">
+                      {rankingResult.map((c, index) => (
+                        <div key={index} className="p-3 rounded-xl border border-border bg-secondary/5 flex items-center justify-between gap-4">
+                          <div className="flex items-center gap-2">
+                            <span className="w-5 h-5 rounded-full bg-primary/10 flex items-center justify-center text-primary text-[10px] font-bold">
+                              {index + 1}
+                            </span>
+                            <span className="text-xs font-bold text-foreground">{c.name}</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <span className={`px-2 py-0.5 rounded text-[8px] font-extrabold uppercase ${
+                              c.fit === "Excellent" ? "bg-emerald-500/10 text-emerald-600" :
+                              c.fit === "Strong" ? "bg-blue-500/10 text-blue-600" :
+                              c.fit === "Moderate" ? "bg-amber-500/10 text-amber-600" : "bg-red-500/10 text-red-500"
+                            }`}>
+                              {c.fit}
+                            </span>
+                            <span className="text-xs font-black text-foreground">{c.score}%</span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* Parser Tab */}
+            {assistantTab === "parser" && (
+              <div className="space-y-4 animate-in fade-in duration-200">
+                <div className="space-y-1.5">
+                  <Label className="text-xs text-muted-foreground uppercase font-bold">Paste Resume Text</Label>
+                  <Textarea
+                    placeholder="Paste candidate resume text or copy-paste bio details here..."
+                    rows={6}
+                    value={resumeText}
+                    onChange={(e) => setResumeText(e.target.value)}
+                    className="bg-input border-border text-xs text-foreground placeholder:text-muted-foreground"
+                  />
+                </div>
+
+                <Button 
+                  onClick={handleParseResume} 
+                  disabled={isParsing || !resumeText.trim()}
+                  className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold h-10 cursor-pointer"
+                >
+                  {isParsing ? "AI Vetting Parser active..." : "Parse Resume text"}
+                </Button>
+
+                {isParsing && (
+                  <div className="flex flex-col items-center justify-center p-8 space-y-3">
+                    <div className="w-8 h-8 border-3 border-primary border-t-transparent rounded-full animate-spin" />
+                    <p className="text-xs text-muted-foreground animate-pulse font-medium">Extracting qualifications & parsing layout...</p>
+                  </div>
+                )}
+
+                {parsedResumeResult && !isParsing && (
+                  <div className="p-4 bg-secondary/5 rounded-2xl border border-border space-y-3.5 text-xs animate-in fade-in duration-200">
+                    <div className="pb-2 border-b border-border/40">
+                      <h4 className="font-bold text-foreground text-sm">{parsedResumeResult.name}</h4>
+                      <p className="text-[10px] text-muted-foreground mt-0.5">{parsedResumeResult.email} | {parsedResumeResult.phone}</p>
+                    </div>
+
+                    <div className="space-y-1">
+                      <span className="font-bold text-primary text-[9px] uppercase tracking-wider block">Extracted Skills</span>
+                      <div className="flex flex-wrap gap-1">
+                        {parsedResumeResult.skills.map((s: string, idx: number) => (
+                          <span key={idx} className="px-2 py-0.5 rounded bg-secondary text-[10px] font-semibold">
+                            {s}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="space-y-1 pt-1.5 border-t border-border/40">
+                      <span className="font-bold text-foreground text-[9px] uppercase tracking-wider block">Parsed Work Experience</span>
+                      <p className="text-muted-foreground leading-relaxed">{parsedResumeResult.experience}</p>
+                    </div>
+
+                    <div className="space-y-1 pt-1.5 border-t border-border/40">
+                      <span className="font-bold text-foreground text-[9px] uppercase tracking-wider block">Parsed Education</span>
+                      <p className="text-muted-foreground leading-relaxed">{parsedResumeResult.education}</p>
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
